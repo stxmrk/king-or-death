@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2536dd8d63aac4fada6bf2c89ed692, type: 3}
+  m_Name: quarry
+  m_EditorClassIdentifier: KingOrDeath::KingOrDeath.BuildingDef
+  id: quarry
+  icon: bld_quarry
+  hotkey: 103
+  prefab: {fileID: 4110915563439214353, guid: bf75e15bbb79c9b4f9d8e485c63f26fb, type: 3}
+  footprint: {x: 8, y: 8}
+  wood: 50
+  stone: 0
+  food: 0
+  buildSeconds: 18
+  health: 400
+  housing: 0
+  territory: 14
+  onlyOne: 1
+  accepts: 1
+  produceAmount: 0
+  produces: 2
+  produceSeconds: 20
+  trains: 
+  range: 0
+  damage: 10
+  interval: 1.5

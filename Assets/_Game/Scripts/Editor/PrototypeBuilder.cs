@@ -155,6 +155,7 @@ namespace KingOrDeath.Editor
         {
             "Assets/_Game/Scenes/MainMenu.unity",
             "Assets/_Game/Scenes/Prototype_01.unity",
+            "Assets/_Game/Scenes/StoneFord.unity",
         };
 
         static PanelSettings Panel()
@@ -190,7 +191,7 @@ namespace KingOrDeath.Editor
             return go;
         }
 
-        static void AddPauseMenu() // and the HUD under it
+        public static void AddPauseMenu() // and the HUD under it
         {
             var hud = Document("Hud", "Hud.uxml");
             if (!hud.GetComponent<Hud>())

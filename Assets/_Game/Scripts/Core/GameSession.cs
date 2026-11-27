@@ -25,7 +25,8 @@ namespace KingOrDeath
     {
         public const int LogSize = 6;
         public const float AutosaveSeconds = 180;
-        public static readonly string[] Objectives =
+        // The tutorial's objectives; a level with a Story uses its beats instead.
+        public static readonly string[] Tutorial =
         {
             "orders",
             "capture",
@@ -40,6 +41,11 @@ namespace KingOrDeath
         };
 
         public static GameSession I { get; private set; }
+
+        public static string[] Objectives => I && I.story ? I.story.Keys : Tutorial;
+
+        [NonSerialized]
+        public Story story;
         public static event Action<Outcome> Ended;
         // Big centre-screen headline: title Loc key, already localized subtitle, HUD icon key (Hud.uss "icon-*").
         public static event Action<string, string, string> Announced;
@@ -64,6 +70,9 @@ namespace KingOrDeath
 
         // A fresh match (not a load, not a restart) opens with the briefing; set before any Start runs.
         public bool FreshStart { get; private set; }
+
+        // This scene was opened to apply a save; scenario spawns skip themselves.
+        public bool Loaded { get; private set; }
         static bool restarting;
         float nextCheck,
             nextAutosave;
@@ -73,6 +82,8 @@ namespace KingOrDeath
             I = this;
             Time.timeScale = 1;
             FreshStart = SaveSystem.Pending == null && !restarting;
+            Loaded = SaveSystem.Pending != null;
+            story = FindAnyObjectByType<Story>();
             restarting = false;
         }
 
@@ -104,8 +115,8 @@ namespace KingOrDeath
             nextCheck = Time.time + 1;
             if (Array.TrueForAll(Objectives, milestones.Contains))
                 End(Outcome.Victory);
-            else if (!Unit.All.Exists(u => u.faction == Faction.Player && u.kind != UnitKind.Wagon))
-                End(Outcome.Defeat);
+            else if (!Unit.All.Exists(u => u.faction == Faction.Player && u.kind != UnitKind.Wagon) || Level.I && !keep)
+                End(Outcome.Defeat); // everyone fell, or on a level map the keep was razed
             else if (playTime >= nextAutosave)
             {
                 nextAutosave = playTime + AutosaveSeconds;

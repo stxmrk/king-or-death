@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd4cc0d7333b16146a0b0e165457c6b1, type: 3}
+  m_Name: UnitCatalog
+  m_EditorClassIdentifier: KingOrDeath::KingOrDeath.UnitCatalog
+  entries:
+  - kind: 1
+    faction: 1
+    prefab: {fileID: 6949065388768088811, guid: ca75c25a2b2f4264fbc8dc2f95109092, type: 3}
+    title: Frontier worker
+    icon: unit_worker
+    wood: 0
+    stone: 0
+    food: 50
+    seconds: 10
+  - kind: 0
+    faction: 1
+    prefab: {fileID: 2276050698180811405, guid: 96f123b610ec7b440ade72749b16badf, type: 3}
+    title: Crown swordsman
+    icon: unit_swordsman
+    wood: 20
+    stone: 0
+    food: 40
+    seconds: 15
+  - kind: 4
+    faction: 1
+    prefab: {fileID: 3493197663030881161, guid: 953549ef5c7e2ce459876607049380d9, type: 3}
+    title: Crown archer
+    icon: unit_archer
+    wood: 40
+    stone: 0
+    food: 30
+    seconds: 15
+  - kind: 2
+    faction: 1
+    prefab: {fileID: 3776088243118475614, guid: f16cc7eed25a2dc4885f532852dc4e2b, type: 3}
+    title: Crown caravan
+    icon: unit_wagon
+    wood: 80
+    stone: 0
+    food: 0
+    seconds: 20
+  - kind: 0
+    faction: 2
+    prefab: {fileID: 4239525319078689149, guid: ff519c5c3bb5a934d8ab46e80becfd80, type: 3}
+    title: Ashen raider
+    icon: unit_ashen
+    wood: 0
+    stone: 0
+    food: 0
+    seconds: 15
+  - kind: 4
+    faction: 2
+    prefab: {fileID: 1591757333266297672, guid: 2e11bd4cc9604dc449c4708f21f15900, type: 3}
+    title: Ashen archer
+    icon: unit_ashen
+    wood: 0
+    stone: 0
+    food: 0
+    seconds: 15
+  - kind: 3
+    faction: 3
+    prefab: {fileID: 3204602746392362495, guid: 4f35ae3f6dcce274eaa3ba20597f82c9, type: 3}
+    title: Greyfang wolf
+    icon: unit_wolf
+    wood: 0
+    stone: 0
+    food: 0
+    seconds: 10

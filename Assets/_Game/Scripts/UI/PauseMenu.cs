@@ -257,7 +257,7 @@ namespace KingOrDeath
             resultsStats.Clear();
             var s = g.stats;
             Stat("results.time", Loc.Clock(g.playTime));
-            Stat("results.objectives", g.milestones.Count + " / " + GameSession.Objectives.Length);
+            Stat("results.objectives", System.Array.FindAll(GameSession.Objectives, g.milestones.Contains).Length + " / " + GameSession.Objectives.Length);
             Stat("results.slain", s.enemiesSlain.ToString());
             Stat("results.lost", s.unitsLost.ToString());
             Stat("results.recruited", s.recruited.ToString());

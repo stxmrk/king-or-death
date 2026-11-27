@@ -35,7 +35,7 @@ namespace KingOrDeath
                 enemy = false;
             foreach (var u in Unit.All)
                 if (
-                    u.kind == UnitKind.Swordsman
+                    u.Soldier
                     && Vector3.Distance(u.transform.position, transform.position) < 7
                 )
                 {

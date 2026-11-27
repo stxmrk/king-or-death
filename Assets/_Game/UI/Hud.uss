@@ -239,6 +239,11 @@
     min-width: 30px;
 }
 
+/* population at the cap */
+.root .hud-res-value--full {
+    color: rgb(230, 120, 90);
+}
+
 .hud-sep {
     width: 1px;
     height: 26px;
@@ -1085,4 +1090,9 @@
     -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
     color: rgb(214, 226, 140);
     background-color: rgba(10, 14, 15, 0.8);
+}
+
+/* the help card wraps long lines (level maps have longer tips) */
+.hud-help .hud-line {
+    white-space: normal;
 }

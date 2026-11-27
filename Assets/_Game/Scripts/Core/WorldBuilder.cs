@@ -6,6 +6,16 @@ namespace KingOrDeath
     {
         public static Unit SpawnUnit(UnitKind kind, Faction faction, Vector3 p, string name)
         {
+            // level maps spawn the catalog's prefabs; the tutorial keeps its procedural models
+            var entry = Level.I && UnitCatalog.I ? UnitCatalog.I.Find(kind, faction) : null;
+            if (entry != null && entry.prefab)
+            {
+                var made = Object.Instantiate(entry.prefab, Level.Ground(p), Quaternion.identity);
+                made.name = name;
+                var unit = made.GetComponent<Unit>();
+                unit.title = name;
+                return unit;
+            }
             var go = ModelFactory.UnitModel(kind, faction, p, name);
             var u = go.AddComponent<Unit>();
             u.kind = kind;

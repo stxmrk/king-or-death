@@ -16,6 +16,7 @@ namespace KingOrDeath
         Worker,
         Wagon,
         Wolf,
+        Archer, // appended: scenes and saves store kinds by number
     }
 
     public enum ResourceKind

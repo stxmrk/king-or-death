@@ -11,7 +11,7 @@ namespace KingOrDeath
             foreach (var s in FindObjectsByType<ResourceStore>())
             {
                 float dist = Vector3.Distance(s.transform.position, position);
-                if (s.owner == Faction.Player && dist + margin <= s.radius && dist < d)
+                if (s.owner == Faction.Player && s.isActiveAndEnabled && dist + margin <= s.radius && dist < d)
                 {
                     best = s;
                     d = dist;
@@ -20,32 +20,50 @@ namespace KingOrDeath
             return best;
         }
 
-        public static bool Valid(Vector3 p, out ResourceStore store, out string reason)
+        public static bool Valid(Vector3 p, out ResourceStore store, out string reason) => Valid(p, null, out store, out reason);
+
+        // Can def go at p: inside our territory, on dry, even, open ground clear of buildings and deposits, and
+        // affordable. Without a def it is the tutorial's 6 x 6 house for 50 wood and 20 stone.
+        public static bool Valid(Vector3 p, BuildingDef def, out ResourceStore store, out string reason)
         {
+            var size = def ? def.footprint : new Vector2(6, 6);
             store = At(p, 4);
             reason = Loc.T("pl.outside");
             if (!store)
                 return false;
             reason = Loc.T("pl.blocked");
-            if (Mathf.Abs(p.z + 5) < 5 || Mathf.Abs(p.x) > 59 || Mathf.Abs(p.z) > 43)
-                return false;
-            for (float x = -3; x <= 3; x += 2)
-            for (float z = -3; z <= 3; z += 2)
-                if (!NavGrid.I.Walkable(p + new Vector3(x, 0, z)))
+            if (!Level.I && (Mathf.Abs(p.z + 5) < 5 || Mathf.Abs(p.x) > 59 || Mathf.Abs(p.z) > 43))
+                return false; // the tutorial's road and map edge
+            float low = float.MaxValue,
+                high = float.MinValue;
+            for (float x = -size.x / 2; x <= size.x / 2 + .01f; x += 2)
+            for (float z = -size.y / 2; z <= size.y / 2 + .01f; z += 2)
+            {
+                var q = p + new Vector3(x, 0, z);
+                if (!NavGrid.I.Walkable(q))
                     return false;
+                float h = Level.Height(q);
+                low = Mathf.Min(low, h);
+                high = Mathf.Max(high, h);
+            }
+            if (high - low > 2.5f)
+                return false; // too uneven to set a building on
             foreach (var b in FindObjectsByType<Building>())
                 if (
-                    Mathf.Abs(p.x - b.transform.position.x) < b.footprint.x / 2 + 4
-                    && Mathf.Abs(p.z - b.transform.position.z) < b.footprint.y / 2 + 4
+                    Mathf.Abs(p.x - b.transform.position.x) < (b.footprint.x + size.x) / 2 + 1
+                    && Mathf.Abs(p.z - b.transform.position.z) < (b.footprint.y + size.y) / 2 + 1
                 )
                     return false;
             foreach (var n in FindObjectsByType<ResourceNode>())
-                if (Vector3.Distance(p, n.transform.position) < 4)
+                if (!n.tree && Vector3.Distance(p, n.transform.position) < Mathf.Max(size.x, size.y) / 2 + n.reach)
                     return false;
+            int wood = def ? def.wood : 50,
+                stone = def ? def.stone : 20,
+                food = def ? def.food : 0;
             reason = Loc.F("pl.cost", Loc.Name(store.title));
-            if (store.wood < 50 || store.stone < 20)
+            if (store.Amount(ResourceKind.Wood) < wood || store.Amount(ResourceKind.Stone) < stone || store.Amount(ResourceKind.Food) < food)
                 return false;
-            reason = Loc.F("pl.from", Loc.Name(store.title));
+            reason = Level.I && Level.I.sharedStock ? Loc.T("pl.town") : Loc.F("pl.from", Loc.Name(store.title));
             return true;
         }
     }

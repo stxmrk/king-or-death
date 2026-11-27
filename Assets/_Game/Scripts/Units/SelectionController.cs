@@ -8,6 +8,7 @@ namespace KingOrDeath
         public static SelectionController I;
         public List<Unit> selected = new List<Unit>();
         public ResourceStore selectedStore;
+        public Building selectedBuilding;
         public CorpseAction corpseAction = CorpseAction.Bury;
         public Rect dragRect;
         public bool dragging;
@@ -28,15 +29,7 @@ namespace KingOrDeath
 
         public static bool GroundPoint(out Vector3 point)
         {
-            var ray = UnityEngine.Camera.main.ScreenPointToRay(Input.mousePosition);
-            var plane = new Plane(Vector3.up, Vector3.zero);
-            if (plane.Raycast(ray, out float enter))
-            {
-                point = ray.GetPoint(enter);
-                return true;
-            }
-            point = default;
-            return false;
+            return Level.Pick(UnityEngine.Camera.main.ScreenPointToRay(Input.mousePosition), out point);
         }
 
         public void Clear()
@@ -46,6 +39,7 @@ namespace KingOrDeath
                     u.selected = false;
             selected.Clear();
             selectedStore = null;
+            selectedBuilding = null;
         }
 
         public void Select(Unit unit)
@@ -60,7 +54,7 @@ namespace KingOrDeath
         {
             Clear();
             foreach (var u in Unit.All)
-                if (u.faction == Faction.Player && u.kind == UnitKind.Swordsman)
+                if (u.faction == Faction.Player && u.Soldier)
                     Select(u);
         }
 
@@ -81,7 +75,7 @@ namespace KingOrDeath
         {
             var cam = UnityEngine.Camera.main;
             if (cam)
-                cam.GetComponent<RtsCamera>().focus = new Vector3(at.x, 0, at.z);
+                cam.GetComponent<RtsCamera>().focus = Level.Ground(at);
         }
 
         public void Assign(int group)
@@ -187,8 +181,15 @@ namespace KingOrDeath
             )
             {
                 var unit = hit.collider.GetComponentInParent<Unit>();
+                var building = hit.collider.GetComponentInParent<Building>();
                 if (unit)
                     Select(unit);
+                else if (building && building.def)
+                {
+                    selectedBuilding = building;
+                    var store = building.GetComponent<ResourceStore>();
+                    selectedStore = store && store.owner == Faction.Player ? store : null;
+                }
                 else
                     selectedStore = hit.collider.GetComponentInParent<ResourceStore>();
             }
@@ -257,8 +258,17 @@ namespace KingOrDeath
                 var victim = hit.collider ? hit.collider.GetComponentInParent<Unit>() : null;
                 var node = hit.collider ? hit.collider.GetComponentInParent<ResourceNode>() : null;
                 var corpse = hit.collider ? hit.collider.GetComponentInParent<Corpse>() : null;
-                bool attack = victim && selected.Exists(u => u && u.IsHostile(victim) && u.GetComponent<CombatAgent>());
-                if (!attack && !node && !corpse)
+                var building = hit.collider ? hit.collider.GetComponentInParent<Building>() : null;
+                if (building && (!building.def || !building.Alive))
+                    building = null;
+                bool workers = selected.Exists(u => u && u.GetComponent<WorkerAgent>());
+                // a right-click on a painted tree sends workers to fell it
+                if (!victim && !node && !corpse && !building && workers && Forest.I)
+                    node = Forest.I.Stand(goal, 2.2f);
+                bool siege = building && building.owner != Faction.Player && building.owner != Faction.Neutral && selected.Exists(u => u && u.GetComponent<CombatAgent>());
+                bool site = building && building.owner == Faction.Player && !building.Finished && workers;
+                bool attack = siege || victim && selected.Exists(u => u && u.IsHostile(victim) && u.GetComponent<CombatAgent>());
+                if (!attack && !node && !corpse && !site)
                 {
                     MoveSelected(goal, Shift, Ctrl);
                     return;
@@ -273,6 +283,10 @@ namespace KingOrDeath
                     unit.waypoints.Clear();
                     if (victim && unit.IsHostile(victim) && fighter)
                         fighter.Attack(victim);
+                    else if (siege && fighter)
+                        fighter.Attack(building);
+                    else if (site && worker)
+                        worker.Build(building);
                     else if (node && worker)
                         worker.Gather(node);
                     else if (corpse && worker)
@@ -285,7 +299,13 @@ namespace KingOrDeath
                 if (selected.Count > 0)
                 {
                     UiAudio.Play("ui_tab", .6f);
-                    Hud.Order(victim ? victim.transform.position : node ? node.transform.position : corpse.transform.position, attack);
+                    Hud.Order(
+                        victim ? victim.transform.position
+                            : building ? building.transform.position
+                            : node ? node.transform.position
+                            : corpse.transform.position,
+                        attack
+                    );
                 }
                 GameSession.I.Mark("orders");
             }

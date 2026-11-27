@@ -8,8 +8,9 @@ namespace KingOrDeath
     // with the voice. The not-yet-typed tail stays in the label as transparent rich text, so lines never re-wrap.
     public class BriefingView
     {
-        const string Voice = "vo_briefing";
         const float VoiceDelay = .9f;
+        string voice = "vo_briefing",
+            textKey = "brief.text";
         readonly VisualElement root,
             art;
         readonly Label text;
@@ -29,16 +30,35 @@ namespace KingOrDeath
             text.enableRichText = true;
             root.Q<Button>("briefingStart").clicked += Finish;
             root.AddToClassList("hidden");
+            // a level's Story brings its own chapter, title, goals, art, text and voice
+            var story = GameSession.I ? GameSession.I.story : null;
+            if (!story)
+                return;
+            root.Q<Label>(className: "briefing-chapter").userData = story.chapterKey;
+            root.Q<Label>(className: "briefing-title").userData = story.titleKey;
+            int i = 0;
+            root.Query(className: "briefing-goal").ForEach(goal =>
+            {
+                var label = goal.Q<Label>();
+                if (label != null && i < story.goalKeys.Length)
+                    label.userData = story.goalKeys[i];
+                i++;
+            });
+            art.AddToClassList(story.art);
+            textKey = story.briefingKey;
+            voice = story.voice;
+            Loc.Apply(root);
         }
 
         public void Show()
         {
             Active = true;
-            full = Loc.T("brief.text");
-            float voice = UiAudio.VoiceLength(Voice);
-            duration = voice > 0 ? voice * .97f : full.Length * .045f;
+            full = Loc.T(textKey);
+            float length = string.IsNullOrEmpty(voice) ? 0 : UiAudio.VoiceLength(voice);
+            duration = length > 0 ? length * .97f : full.Length * .045f;
             started = Time.unscaledTime + VoiceDelay;
-            UiAudio.Voice(Voice, VoiceDelay);
+            if (length > 0)
+                UiAudio.Voice(voice, VoiceDelay);
             UiFx.Reveal(root);
             art.schedule.Execute(() => art.AddToClassList("art--drift")).StartingIn(100);
             Update();

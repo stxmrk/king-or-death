@@ -16,7 +16,10 @@ namespace KingOrDeath
         // One button of the command card. Visible commands fill the card in list order; the hotkey works while visible.
         class Command
         {
-            public string id;
+            public string id,
+                icon,
+                title,
+                desc;
             public KeyCode key;
             public int wood,
                 stone,
@@ -104,6 +107,11 @@ namespace KingOrDeath
         readonly List<Command> commands = new List<Command>();
         BuildingPlacement placement;
         EcologySystem ecology;
+        // B opens the level's build menu; a selected building shows its training card.
+        bool buildMenu;
+        Label popValue;
+        VisualElement popBox;
+
         bool help,
             showObjectives = true,
             hasWorker,
@@ -220,6 +228,14 @@ namespace KingOrDeath
             ecology = FindAnyObjectByType<EcologySystem>();
 
             var session = GameSession.I;
+            if (session.story)
+                L("scenarioTitle").text = session.story.hudTitleKey; // a key, translated by Loc.Apply below
+            if (Level.I) // the help card teaches the town, not the tutorial's flags and caravan
+                helpPanel.Query<Label>().ForEach(l =>
+                {
+                    if (l.text.StartsWith("hud.help."))
+                        l.text = l.text.Replace("hud.help.", "hud.help.lvl.");
+                });
             var list = root.Q("objectiveList");
             foreach (var key in GameSession.Objectives)
             {
@@ -305,6 +321,9 @@ namespace KingOrDeath
             routeMenu = root.Q("routeMenu");
             routeFromButton.clicked += () => OpenRouteMenu(true);
             routeToButton.clicked += () => OpenRouteMenu(false);
+            popBox = root.Q("popBox");
+            popValue = L("popValue");
+            Show(popBox, Level.I);
             BuildCommands();
             Wire();
             uiTip = root.Q("uiTip");
@@ -315,6 +334,9 @@ namespace KingOrDeath
             UiAudio.Music("music_match");
             UiAudio.Ambience("amb_frontier");
             Unit.Damaged += OnDamaged;
+            // the frame takes the map's shape: 176 px high, as wide as the level's bounds ask
+            var bounds = Level.Bounds;
+            minimap.parent.style.width = (176 - 8) * bounds.width / bounds.height + 8;
             minimap.Bake();
             Loc.Apply(root);
             Loc.Changed += Relocalize;
@@ -442,7 +464,7 @@ namespace KingOrDeath
                 if (u && u.faction == Faction.Player && u.kind == UnitKind.Worker)
                 {
                     var w = u.GetComponent<WorkerAgent>();
-                    if (w && !w.node && !w.corpse)
+                    if (w && !w.node && !w.corpse && !w.building)
                         idle.Add(u);
                 }
             return idle;
@@ -482,7 +504,7 @@ namespace KingOrDeath
             int idle = IdleWorkers().Count,
                 army = 0;
             foreach (var u in Unit.All)
-                army += u && u.faction == Faction.Player && u.kind == UnitKind.Swordsman ? 1 : 0;
+                army += u && u.faction == Faction.Player && u.Soldier ? 1 : 0;
             quickIdleCount.text = idle > 0 ? idle.ToString() : "";
             quickIdle.EnableInClassList("quick-button--alert", idle > 0);
             quickIdle.EnableInClassList("quick-button--pulse", idle > 0 && Time.unscaledTime % 1.2f < .6f);
@@ -547,9 +569,24 @@ namespace KingOrDeath
                 var corpse = hit.collider.GetComponentInParent<Corpse>();
                 var node = hit.collider.GetComponentInParent<ResourceNode>();
                 var store = hit.collider.GetComponentInParent<ResourceStore>();
+                var building = hit.collider.GetComponentInParent<Building>();
                 float health = -1;
                 show = true;
-                if (unit)
+                if (building && (!building.def || !building.Alive))
+                    building = null;
+                if (building && !unit)
+                {
+                    hoverTitle.text = Loc.T("bld." + building.def.id);
+                    hoverMeta.text = Loc.T("faction." + building.owner)
+                        + (building.Finished ? "" : " · " + Loc.F("bld.state.rising", Mathf.FloorToInt(building.progress * 100)));
+                    health = building.health / building.MaxHealth;
+                    hoverFill.EnableInClassList("hover-fill--foe", building.owner != Faction.Player);
+                    if (building.owner != Faction.Player && building.owner != Faction.Neutral && hasSoldier)
+                        kind = "attack";
+                    else if (building.owner == Faction.Player && !building.Finished && hasWorker)
+                        kind = "interact";
+                }
+                else if (unit)
                 {
                     HoverUnit = unit;
                     hoverTitle.text = Loc.Name(unit.title);
@@ -584,6 +621,13 @@ namespace KingOrDeath
                 {
                     hoverTitle.text = Loc.Name(store.title);
                     hoverMeta.text = Loc.T(store == GameSession.I.keep ? "store.keep" : "store.post") + " · " + Loc.T("faction." + store.owner);
+                }
+                else if (Forest.I && Forest.I.Nearest(hit.point, 2.2f, out _))
+                {
+                    hoverTitle.text = Loc.T("hover.tree");
+                    hoverMeta.text = string.Format(Loc.T("hover.left"), Forest.I.woodPerTree);
+                    if (hasWorker)
+                        kind = "interact";
                 }
                 else
                     show = false;
@@ -620,11 +664,17 @@ namespace KingOrDeath
             postTags.Add((post, tag, text, fill));
         }
 
-        void Add(string id, KeyCode key, Func<bool> visible, Action run, Func<bool> on = null, int wood = 0, int stone = 0, int food = 0)
+        void Add(string id, KeyCode key, Func<bool> visible, Action run, Func<bool> on = null, int wood = 0, int stone = 0, int food = 0) =>
+            Add(id, "cmd_" + id, "cmd." + id, "cmd." + id + ".desc", key, visible, run, on, wood, stone, food);
+
+        void Add(string id, string icon, string title, string desc, KeyCode key, Func<bool> visible, Action run, Func<bool> on = null, int wood = 0, int stone = 0, int food = 0)
         {
             var c = new Command
             {
                 id = id,
+                icon = icon,
+                title = title,
+                desc = desc,
                 key = key,
                 visible = visible,
                 run = run,
@@ -635,8 +685,8 @@ namespace KingOrDeath
             };
             c.button = new Button(() => c.run());
             c.button.AddToClassList("cmd");
-            c.button.AddToClassList("icon-cmd_" + id);
-            var badge = new Label(key.ToString()) { pickingMode = PickingMode.Ignore };
+            c.button.AddToClassList("icon-" + icon);
+            var badge = new Label(key.ToString()) { name = "key", pickingMode = PickingMode.Ignore };
             badge.AddToClassList("cmd-key");
             c.button.Add(badge);
             c.button.RegisterCallback<PointerEnterEvent>(_ => ShowTip(c));
@@ -649,27 +699,106 @@ namespace KingOrDeath
         {
             var select = SelectionController.I;
             var session = GameSession.I;
-            Func<bool> worker = () => hasWorker;
+            var level = Level.I;
+            bool levelMap = level;
+            Func<bool> plain = () => !buildMenu && !Trainer();
+            Func<bool> worker = () => plain() && hasWorker;
             Add("bury", KeyCode.Z, worker, () => select.corpseAction = CorpseAction.Bury, () => select.corpseAction == CorpseAction.Bury);
             Add("burn", KeyCode.X, worker, () => select.corpseAction = CorpseAction.Burn, () => select.corpseAction == CorpseAction.Burn);
             Add("hide", KeyCode.C, worker, () => select.corpseAction = CorpseAction.Hide, () => select.corpseAction == CorpseAction.Hide);
             Add("carry", KeyCode.V, worker, () => select.corpseAction = CorpseAction.Carry, () => select.corpseAction == CorpseAction.Carry);
             Add("drop", KeyCode.G, worker, DropBodies);
-            Add("escort", KeyCode.F, () => hasSoldier, Escort);
-            Add("halt", KeyCode.H, () => selectedCount > 0, Halt);
-            Add("build", KeyCode.B, () => true, () => placement.Begin(), null, 50, 20);
-            Add("recruit", KeyCode.R, () => !hasWorker, Recruit, null, 20, 0, 25);
-            Add("crew", KeyCode.T, () => selectedCount == 0, AssignCrew);
-            Add("raid", KeyCode.N, () => selectedCount == 0 && !session.raidCalled, session.Raid);
+            Add("escort", KeyCode.F, () => plain() && hasSoldier && Caravan(), Escort);
+            Add("halt", KeyCode.H, () => plain() && selectedCount > 0, Halt);
+            bool menu = levelMap && level.buildings != null && level.buildings.Length > 0;
+            if (menu)
+                Add("build", KeyCode.B, () => !buildMenu && !Trainer(), () => buildMenu = true);
+            else
+                Add("build", KeyCode.B, () => true, () => placement.Begin(), null, 50, 20);
+            if (!levelMap)
+            {
+                Add("recruit", KeyCode.R, () => !hasWorker, Recruit, null, 20, 0, 25);
+                Add("crew", KeyCode.T, () => selectedCount == 0, AssignCrew);
+                Add("raid", KeyCode.N, () => selectedCount == 0 && !session.raidCalled, session.Raid);
+            }
+            if (menu)
+            {
+                foreach (var d in level.buildings)
+                {
+                    if (!d)
+                        continue;
+                    var def = d;
+                    Add("bld_" + def.id, def.icon, "bld." + def.id, "bld." + def.id + ".desc", def.hotkey, () => buildMenu,
+                        () =>
+                        {
+                            buildMenu = false;
+                            placement.Begin(def);
+                        }, null, def.wood, def.stone, def.food);
+                }
+                Add("back", "cmd_halt", "cmd.back", "cmd.back.desc", KeyCode.B, () => buildMenu, () => buildMenu = false);
+            }
+            // training cards for every kind some building trains, in Z X C V order per building
+            var kinds = new List<UnitKind>();
+            foreach (var b in FindObjectsByType<Building>())
+                if (b.def)
+                    foreach (var k in b.def.trains)
+                        if (!kinds.Contains(k))
+                            kinds.Add(k);
+            if (level)
+                foreach (var d in level.buildings ?? new BuildingDef[0])
+                    if (d)
+                        foreach (var k in d.trains)
+                            if (!kinds.Contains(k))
+                                kinds.Add(k);
+            var keys = new[] { KeyCode.Z, KeyCode.X, KeyCode.C, KeyCode.V };
+            foreach (var k in kinds)
+            {
+                var kind = k;
+                var entry = UnitCatalog.I ? UnitCatalog.I.Find(kind, Faction.Player) : null;
+                if (entry == null)
+                    continue;
+                Func<int> slot = () => Trainer() ? Array.IndexOf(Trainer().def.trains, kind) : -1;
+                Add("train_" + kind, entry.icon, "train." + kind, "train." + kind + ".desc", keys[Mathf.Min(kinds.IndexOf(kind), 3)],
+                    () => slot() >= 0, () => Train(kind), null, entry.wood, entry.stone, entry.food);
+                var c = commands[commands.Count - 1];
+                // the hotkey follows the unit's place on this building's card
+                c.visible = () =>
+                {
+                    int i = slot();
+                    if (i >= 0)
+                        c.key = keys[Mathf.Min(i, 3)];
+                    return i >= 0;
+                };
+            }
         }
 
-        ResourceStore ActiveStore => SelectionController.I.selectedStore ? SelectionController.I.selectedStore : GameSession.I.keep;
+        // The selected finished building of ours that trains units, if any.
+        Building Trainer()
+        {
+            var b = SelectionController.I.selectedBuilding;
+            return b && b.def && b.owner == Faction.Player && b.Finished && b.def.trains.Length > 0 && SelectionController.I.selected.Count == 0 ? b : null;
+        }
+
+        void Train(UnitKind kind)
+        {
+            var b = Trainer();
+            if (!b)
+                return;
+            var why = b.Train(kind);
+            if (why != null)
+            {
+                UiAudio.Play("ui_error");
+                GameSession.I.Notify(Loc.T(why), true);
+            }
+        }
+
+        ResourceStore ActiveStore => (SelectionController.I.selectedStore ? SelectionController.I.selectedStore : GameSession.I.keep).Pool;
 
         void ShowTip(Command c)
         {
-            tooltipTitle.text = Loc.T("cmd." + c.id);
+            tooltipTitle.text = Loc.T(c.title);
             tooltipKey.text = c.key.ToString();
-            tooltipText.text = Loc.T("cmd." + c.id + ".desc");
+            tooltipText.text = Loc.T(c.desc);
             tooltipCost.Clear();
             var store = ActiveStore;
             AddCost("res_wood", c.wood, store.wood);
@@ -808,15 +937,18 @@ namespace KingOrDeath
             var sel = select.selected;
             selectedCount = sel.Count;
             hasWorker = sel.Exists(u => u && u.kind == UnitKind.Worker);
-            hasSoldier = sel.Exists(u => u && u.kind == UnitKind.Swordsman);
+            hasSoldier = sel.Exists(u => u && u.Soldier);
 
             bool paused = Time.timeScale == 0;
+            if (buildMenu && (placement.active || Input.GetMouseButtonDown(1)))
+                buildMenu = false;
             if (!paused && !placement.active)
                 foreach (var c in commands)
                     if (c.visible() && Input.GetKeyDown(c.key))
                     {
                         UiAudio.Play("ui_click");
                         c.run();
+                        break; // one key, one command: the build menu reuses keys of the plain card
                     }
 
             RefreshTop(session, paused);
@@ -974,11 +1106,18 @@ namespace KingOrDeath
             foreach (var u in Unit.All)
                 if (u.faction == Faction.Player)
                 {
-                    army += u.kind == UnitKind.Swordsman ? 1 : 0;
+                    army += u.Soldier ? 1 : 0;
                     workers += u.kind == UnitKind.Worker ? 1 : 0;
                 }
             armyValue.text = army.ToString();
             workerValue.text = workers.ToString();
+            if (Level.I)
+            {
+                int room = Building.Housing(Faction.Player),
+                    people = Building.Population(Faction.Player);
+                popValue.text = people + " / " + room;
+                popValue.EnableInClassList("hud-res-value--full", people >= room);
+            }
             foreach (var (s, tab) in storeTabs)
             {
                 tab.EnableInClassList("store-tab--active", s == store);
@@ -1061,11 +1200,19 @@ namespace KingOrDeath
         {
             var sel = select.selected;
             var u = sel.Count > 0 ? sel[0] : null;
-            var store = sel.Count == 0 ? select.selectedStore : null;
-            Show(singlePanel, sel.Count == 1 || store);
+            var building = sel.Count == 0 && select.selectedBuilding && select.selectedBuilding.Alive ? select.selectedBuilding : null;
+            if (sel.Count == 0 && select.selectedBuilding && !building)
+                select.selectedBuilding = null; // razed while selected
+            var store = sel.Count == 0 && !building ? select.selectedStore : null;
+            Show(singlePanel, sel.Count == 1 || store || building);
             Show(multiPanel, sel.Count > 1);
-            Show(idlePanel, sel.Count == 0 && !store);
-            cardTitle.text = Loc.T("hud.commands");
+            Show(idlePanel, sel.Count == 0 && !store && !building);
+            cardTitle.text = Loc.T(buildMenu ? "hud.buildmenu" : "hud.commands");
+            if (building)
+            {
+                ShowBuilding(building);
+                return;
+            }
 
             if (sel.Count > 1)
             {
@@ -1091,9 +1238,9 @@ namespace KingOrDeath
                 ).ToUpper();
                 Show(healthBar, false);
                 Show(storeStock, true);
-                storeWood.text = store.wood.ToString();
-                storeStone.text = store.stone.ToString();
-                storeFood.text = store.food.ToString();
+                storeWood.text = store.Amount(ResourceKind.Wood).ToString();
+                storeStone.text = store.Amount(ResourceKind.Stone).ToString();
+                storeFood.text = store.Amount(ResourceKind.Food).ToString();
                 selectionState.text = string.Format(Loc.T("store.radius"), Mathf.RoundToInt(store.radius));
                 selectionDetail.text = Loc.T("store.hint");
                 return;
@@ -1139,6 +1286,43 @@ namespace KingOrDeath
             }
         }
 
+        // Name, health and what the building is doing: rising, training, producing, guarding, storing.
+        void ShowBuilding(Building b)
+        {
+            var def = b.def;
+            SetIcon(portrait, def.icon);
+            Show(healthBar, true);
+            Show(storeStock, false);
+            selectionTitle.text = Loc.T("bld." + def.id);
+            selectionMeta.text = (Loc.T("hud.building") + " · " + Loc.T("faction." + b.owner)).ToUpper();
+            float hp = Mathf.Clamp01(b.health / b.MaxHealth);
+            healthFill.style.width = Length.Percent(hp * 100);
+            healthBar.EnableInClassList("hud-health--low", hp < .35f);
+            healthText.text = Mathf.CeilToInt(b.health) + " / " + def.health;
+            string state;
+            if (!b.Finished)
+                state = Loc.F("bld.state.rising", Mathf.FloorToInt(b.progress * 100));
+            else if (b.queue.Count > 0)
+            {
+                var entry = UnitCatalog.I ? UnitCatalog.I.Find(b.queue[0], b.owner) : null;
+                float pct = entry != null ? b.trainTimer / entry.seconds : 0;
+                state = Loc.F("bld.state.training", Loc.T("train." + b.queue[0]), Mathf.FloorToInt(pct * 100))
+                    + (b.queue.Count > 1 ? " · " + Loc.F("state.queue", b.queue.Count - 1) : "");
+            }
+            else if (def.produceAmount > 0)
+                state = Loc.F("bld.state.produce", def.produceAmount, Loc.T("res." + def.produces), Mathf.RoundToInt(def.produceSeconds));
+            else if (def.Shoots)
+                state = Loc.F("bld.state.guard", Mathf.RoundToInt(def.range));
+            else if (def.housing > 0)
+                state = Loc.F("bld.state.housing", def.housing);
+            else if (def.territory > 0)
+                state = def.onlyOne ? Loc.F("bld.state.storeone", Loc.T("res." + def.accepts)) : Loc.T("bld.state.store");
+            else
+                state = Loc.T("bld.state.ready");
+            selectionState.text = state;
+            selectionDetail.text = b.owner == Faction.Player ? Loc.T("bld." + def.id + ".desc") : Loc.T("bld.enemy");
+        }
+
         void RebuildTiles(List<Unit> sel)
         {
             unitGrid.Clear();
@@ -1174,6 +1358,7 @@ namespace KingOrDeath
             foreach (var c in commands)
             {
                 Show(c.button, c.visible());
+                c.button.Q<Label>("key").text = c.key.ToString();
                 c.button.EnableInClassList("cmd--active", c.on != null && c.on());
                 c.button.EnableInClassList("cmd--dim", store.wood < c.wood || store.stone < c.stone || store.food < c.food);
             }
@@ -1190,6 +1375,8 @@ namespace KingOrDeath
         void RefreshCaravan()
         {
             var route = Caravan();
+            // level maps without a caravan have no use for the panel
+            Show(caravanControls.parent, route || !Level.I);
             Show(caravanControls, route);
             Show(caravanRoute, route);
             if (!route)
@@ -1444,7 +1631,7 @@ namespace KingOrDeath
         public HudOverlay() => generateVisualContent += Draw;
 
         Vector2 Panel(UnityEngine.Camera cam, Vector3 world) =>
-            RuntimePanelUtils.CameraTransformWorldToPanel(panel, new Vector3(world.x, .05f, world.z), cam);
+            RuntimePanelUtils.CameraTransformWorldToPanel(panel, Level.Ground(world) + Vector3.up * .05f, cam);
 
         // One leg of a unit's route: marching dashes and, at its end, a small ring.
         void Leg(Painter2D p, UnityEngine.Camera cam, Vector3 from, Vector3 to, Color c, bool mark)
@@ -1454,7 +1641,7 @@ namespace KingOrDeath
             if (!mark)
                 return;
             c.a = .9f;
-            HudDraw.WorldRing(p, this, cam, new Vector3(to.x, .05f, to.z), .4f, c, 1.3f);
+            HudDraw.WorldRing(p, this, cam, Level.Ground(to) + Vector3.up * .05f, .4f, c, 1.3f);
         }
 
         // Where each selected unit is headed: the current walk or fight, then its Shift queue.
@@ -1513,7 +1700,7 @@ namespace KingOrDeath
             {
                 if (!c || c.Influence <= 0)
                     continue;
-                var at = new Vector3(c.transform.position.x, .05f, c.transform.position.z);
+                var at = Level.Ground(c.transform.position) + Vector3.up * .05f;
                 float age = Time.time - c.diedAt;
                 if (age < cfg.scentDelay)
                 {
@@ -1532,12 +1719,45 @@ namespace KingOrDeath
             }
             // the den: a ring that fills toward the hunting threshold
             float threshold = cfg.remainsThreshold * .65f;
-            var den = new Vector3(session.den.x, .05f, session.den.z);
+            var den = Level.Ground(session.den) + Vector3.up * .05f;
             var danger = eco.wolvesHunting ? AttackLine : Scent;
             HudDraw.WorldRing(p, this, cam, den, 4, new Color(0, 0, 0, .45f), 4);
             HudDraw.WorldArc(p, this, cam, den, 4, Mathf.Clamp01(eco.scent / Mathf.Max(threshold, .01f)), danger, 4);
             if (eco.wolvesHunting)
                 HudDraw.Dashed(p, Panel(cam, den), Panel(cam, eco.center), new Color(danger.r, danger.g, danger.b, .8f), 2.2f, 10, 6);
+        }
+
+        // A ring round the selected building; health over damaged ones, and a gold construction bar while rising.
+        void DrawBuildings(Painter2D p, UnityEngine.Camera cam)
+        {
+            var chosen = SelectionController.I ? SelectionController.I.selectedBuilding : null;
+            foreach (var b in Building.All)
+            {
+                if (!b || !b.def || !b.Alive)
+                    continue;
+                bool selected = b == chosen;
+                if (selected)
+                    HudDraw.WorldRing(p, this, cam, b.transform.position + Vector3.up * .15f, b.Reach + .8f, new Color(.86f, .72f, .42f, .95f), 2);
+                if (b.Finished && b.health >= b.MaxHealth && !selected)
+                    continue;
+                var world = b.transform.position + Vector3.up * (b.top * Mathf.Max(b.progress, .25f) + 1.2f);
+                if (cam.WorldToScreenPoint(world).z <= 0)
+                    continue;
+                var s = RuntimePanelUtils.CameraTransformWorldToPanel(panel, world, cam);
+                if (s.y < 60 || s.y > 690)
+                    continue;
+                float w = Mathf.Clamp(b.Reach * 14, 44, 90),
+                    hp = Mathf.Clamp01(b.health / b.MaxHealth);
+                var fill = b.owner == Faction.Player ? new Color(.37f, .78f, .56f) : new Color(.88f, .3f, .2f);
+                HudDraw.Fill(p, s.x - w / 2 - 1, s.y - 1, w + 2, b.Finished ? 8 : 13, new Color(0, 0, 0, .85f));
+                HudDraw.Fill(p, s.x - w / 2, s.y, w, 6, new Color(.18f, .08f, .07f));
+                HudDraw.Fill(p, s.x - w / 2, s.y, w * hp, 6, fill);
+                if (!b.Finished)
+                {
+                    HudDraw.Fill(p, s.x - w / 2, s.y + 7, w, 4, new Color(.2f, .18f, .12f));
+                    HudDraw.Fill(p, s.x - w / 2, s.y + 7, w * b.progress, 4, HudDraw.Gold);
+                }
+            }
         }
 
         void Draw(MeshGenerationContext ctx)
@@ -1549,6 +1769,7 @@ namespace KingOrDeath
             if (Hud.ShowScent)
                 DrawScent(p, cam);
             DrawPaths(p, cam);
+            DrawBuildings(p, cam);
             Hud.Orders.RemoveAll(o => Time.unscaledTime - o.time > .6f);
             foreach (var (at, time, attack) in Hud.Orders)
             {
@@ -1614,7 +1835,8 @@ namespace KingOrDeath
             RegisterCallback<PointerDownEvent>(e =>
             {
                 var r = contentRect;
-                var world = new Vector3(e.localPosition.x / r.width * 128 - 64, 0, 48 - e.localPosition.y / r.height * 96);
+                var b = Level.Bounds;
+                var world = Level.Ground(new Vector3(b.xMin + e.localPosition.x / r.width * b.width, 0, b.yMax - e.localPosition.y / r.height * b.height));
                 if (e.button == 1)
                 {
                     if (SelectionController.I && !PauseMenu.IsOpen && Time.timeScale > 0)
@@ -1633,14 +1855,15 @@ namespace KingOrDeath
             var cam = go.AddComponent<UnityEngine.Camera>();
             cam.enabled = false;
             cam.orthographic = true;
-            cam.orthographicSize = 48;
-            cam.aspect = 128f / 96;
+            var bounds = Level.Bounds;
+            cam.orthographicSize = bounds.height / 2;
+            cam.aspect = bounds.width / bounds.height;
             cam.nearClipPlane = 1;
-            cam.farClipPlane = 200;
+            cam.farClipPlane = 600;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Ground;
-            go.transform.SetPositionAndRotation(new Vector3(0, 120, 0), Quaternion.Euler(90, 0, 0));
-            var rt = new RenderTexture(1024, 768, 24);
+            go.transform.SetPositionAndRotation(new Vector3(bounds.center.x, 300, bounds.center.y), Quaternion.Euler(90, 0, 0));
+            var rt = new RenderTexture(1024, Mathf.RoundToInt(1024 * bounds.height / bounds.width), 24);
             cam.targetTexture = rt;
             var hidden = new List<Renderer>();
             foreach (var u in Unit.All)
@@ -1682,7 +1905,8 @@ namespace KingOrDeath
         Vector2 Map(Vector3 world)
         {
             var r = contentRect;
-            return new Vector2((world.x + 64) / 128 * r.width, (48 - world.z) / 96 * r.height);
+            var b = Level.Bounds;
+            return new Vector2((world.x - b.xMin) / b.width * r.width, (b.yMax - world.z) / b.height * r.height);
         }
 
         void Dot(Painter2D p, Vector3 world, float size, Color c)
@@ -1753,8 +1977,21 @@ namespace KingOrDeath
                     HudDraw.Ring(p, Map(e.where.Value), 3 + age % 1 * 12, col, 1.6f);
                 }
             }
-            foreach (var s in UnityEngine.Object.FindObjectsByType<ResourceStore>())
-                Dot(p, s.transform.position, 9, s.owner == Faction.Player ? HudDraw.Gold : s.owner == Faction.Enemy ? Ashen : Color.white);
+            if (!Level.I)
+                foreach (var s in UnityEngine.Object.FindObjectsByType<ResourceStore>())
+                    Dot(p, s.transform.position, 9, s.owner == Faction.Player ? HudDraw.Gold : s.owner == Faction.Enemy ? Ashen : Color.white);
+            var r = contentRect;
+            var area = Level.Bounds;
+            foreach (var b in Building.All)
+                if (b && b.def && b.Alive)
+                {
+                    var m = Map(b.transform.position);
+                    float w = Mathf.Max(4, b.footprint.x / area.width * r.width),
+                        h = Mathf.Max(4, b.footprint.y / area.height * r.height);
+                    var c = b.owner == Faction.Player ? HudDraw.Gold : b.owner == Faction.Enemy ? Ashen : Color.white;
+                    HudDraw.Fill(p, m.x - w / 2 - 1, m.y - h / 2 - 1, w + 2, h + 2, new Color(0, 0, 0, .7f));
+                    HudDraw.Fill(p, m.x - w / 2, m.y - h / 2, w, h, b.Finished ? c : new Color(c.r, c.g, c.b, .45f));
+                }
             foreach (var u in Unit.All)
                 if (u)
                     Dot(

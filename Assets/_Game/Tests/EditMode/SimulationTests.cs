@@ -148,6 +148,81 @@ namespace KingOrDeath.Tests
             CollectionAssert.AreEqual(new[] { 7, 8 }, back.groups[0].units);
         }
 
+        // Edit mode skips Unity messages; the level tests call them by hand and undo the statics they set.
+        static void Call(object target, string message) =>
+            target.GetType().GetMethod(message, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(target, null);
+
+        static Level MakeLevel()
+        {
+            var level = new GameObject("Level").AddComponent<Level>();
+            level.bounds = new Rect(-128, -128, 256, 256);
+            Call(level, "Awake");
+            return level;
+        }
+
+        [Test]
+        public void LevelGridCoversItsBoundsAndSeesStraightLines()
+        {
+            var level = MakeLevel();
+            try
+            {
+                grid.Rebuild();
+                Assert.AreEqual((128, 128), (NavGrid.Width, NavGrid.Height));
+                var path = grid.Path(new Vector3(-120, 0, -120), new Vector3(120, 0, 120));
+                Assert.IsNotNull(path);
+                Assert.Less(path.Count, 130, "diagonal path should be about one cell per step");
+                Assert.IsTrue(grid.Clear(new Vector3(-60, 0, 0), new Vector3(60, 0, 0)));
+                var wall = new GameObject("Wall").AddComponent<Building>();
+                wall.footprint = new Vector2(4, 40);
+                grid.Rebuild();
+                Assert.IsFalse(grid.Clear(new Vector3(-60, 0, 0), new Vector3(60, 0, 0)), "a wall breaks the straight line");
+                Assert.IsNotNull(grid.Path(new Vector3(-60, 0, 0), new Vector3(60, 0, 0)), "but a path goes round it");
+            }
+            finally
+            {
+                Call(level, "OnDestroy");
+                grid.Rebuild();
+            }
+        }
+
+        [Test]
+        public void HousingCountsOnlyFinishedBuildingsOfTheFaction()
+        {
+            var level = MakeLevel();
+            var def = ScriptableObject.CreateInstance<BuildingDef>();
+            def.housing = 5;
+            var made = new System.Collections.Generic.List<Building>();
+            Building Make(float progress, Faction owner)
+            {
+                var b = new GameObject("House").AddComponent<Building>();
+                b.def = def;
+                b.progress = progress;
+                b.owner = owner;
+                Call(b, "OnEnable");
+                made.Add(b);
+                return b;
+            }
+            try
+            {
+                Make(1, Faction.Player);
+                Make(1, Faction.Player);
+                Make(.4f, Faction.Player);
+                Make(1, Faction.Enemy);
+                Assert.AreEqual(10, Building.Housing(Faction.Player));
+                Assert.AreEqual(5, Building.Housing(Faction.Enemy));
+                made[0].queue.Add(UnitKind.Worker);
+                Assert.AreEqual(1, Building.Population(Faction.Player), "units in training take room");
+            }
+            finally
+            {
+                foreach (var b in made)
+                    Call(b, "OnDisable");
+                Call(level, "OnDestroy");
+                Object.DestroyImmediate(def);
+            }
+            Assert.AreEqual(int.MaxValue, Building.Housing(Faction.Player), "the tutorial has no housing limit");
+        }
+
         [Test]
         public void RouteEndPickerSwapsAndWaitsForBothEnds()
         {

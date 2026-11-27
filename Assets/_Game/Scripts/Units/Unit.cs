@@ -31,6 +31,9 @@ namespace KingOrDeath
         public readonly List<Waypoint> waypoints = new List<Waypoint>();
         public UnitMotor Motor => GetComponent<UnitMotor>();
 
+        // Fighting troops: the army hotkey, the army counter and flag capture count these.
+        public bool Soldier => kind == UnitKind.Swordsman || kind == UnitKind.Archer;
+
         // Raised before damage is applied; the HUD shows floating numbers.
         public static event Action<Unit, float> Damaged;
 

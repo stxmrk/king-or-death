@@ -19,12 +19,37 @@ namespace KingOrDeath
         public bool Go(Vector3 point)
         {
             destination = point;
-            path = NavGrid.I.Path(transform.position, point);
-            index = 0;
+            path = Smooth(NavGrid.I.Path(transform.position, point));
+            // the first point is the centre of the cell the unit stands in; walking back to it on every re-path
+            // makes chasers stall, so start at the next one when it is in plain sight
+            index = path != null && path.Count > 1 && NavGrid.I.Clear(transform.position, path[1]) ? 1 : 0;
             revision = NavGrid.I.revision;
             blocked = path == null;
             retry = Time.time + 2;
             return !blocked;
+        }
+
+        // Drops grid points the unit can walk past in a straight line (looking up to 12 cells ahead), so it does
+        // not zigzag across open ground.
+        List<Vector3> Smooth(List<Vector3> raw)
+        {
+            if (raw == null || raw.Count < 3)
+                return raw;
+            var result = new List<Vector3> { raw[0] };
+            int i = 0;
+            while (i < raw.Count - 1)
+            {
+                int far = i + 1;
+                for (int j = Mathf.Min(raw.Count - 1, i + 12); j > i + 1; j--)
+                    if (NavGrid.I.Clear(raw[i], raw[j]))
+                    {
+                        far = j;
+                        break;
+                    }
+                result.Add(raw[far]);
+                i = far;
+            }
+            return result;
         }
 
         public void Stop()
@@ -75,7 +100,7 @@ namespace KingOrDeath
                 transform.position
                 + Vector3.ClampMagnitude(push * .5f, speed * .5f * Time.deltaTime);
             if (NavGrid.I.Walkable(next))
-                transform.position = next;
+                transform.position = Level.Ground(next);
         }
 
         void Update()
@@ -101,8 +126,9 @@ namespace KingOrDeath
                 index++;
                 return;
             }
-            transform.position +=
-                delta.normalized * Mathf.Min(speed * Time.deltaTime, delta.magnitude);
+            var next = transform.position + delta.normalized * Mathf.Min(speed * Time.deltaTime, delta.magnitude);
+            next.y = Level.Height(next);
+            transform.position = next;
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 Quaternion.LookRotation(delta),

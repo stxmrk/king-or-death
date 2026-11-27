@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2536dd8d63aac4fada6bf2c89ed692, type: 3}
+  m_Name: keep
+  m_EditorClassIdentifier: KingOrDeath::KingOrDeath.BuildingDef
+  id: keep
+  icon: bld_keep
+  hotkey: 0
+  prefab: {fileID: 9121909265514058955, guid: 1d0ea6ccdf61f584ba988ad51f3cb107, type: 3}
+  footprint: {x: 14, y: 14}
+  wood: 0
+  stone: 0
+  food: 0
+  buildSeconds: 60
+  health: 2500
+  housing: 15
+  territory: 42
+  onlyOne: 0
+  accepts: 0
+  produceAmount: 0
+  produces: 2
+  produceSeconds: 20
+  trains: 01000000i
+  range: 0
+  damage: 10
+  interval: 1.5

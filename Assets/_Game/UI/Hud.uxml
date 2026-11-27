@@ -16,6 +16,7 @@
                 <ui:VisualElement class="hud-sep hud-forces" />
                 <ui:VisualElement class="hud-res hud-forces" tooltip="tip.army"><ui:VisualElement class="hud-res-icon icon-unit_swordsman" /><ui:Label name="armyValue" class="hud-res-value" /></ui:VisualElement>
                 <ui:VisualElement class="hud-res hud-forces" tooltip="tip.workers"><ui:VisualElement class="hud-res-icon icon-unit_worker" /><ui:Label name="workerValue" class="hud-res-value" /></ui:VisualElement>
+                <ui:VisualElement name="popBox" class="hud-res" tooltip="tip.pop"><ui:VisualElement class="hud-res-icon icon-bld_house" /><ui:Label name="popValue" class="hud-res-value" /></ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="hud-time">
                 <ui:Label name="clockLabel" class="hud-clock" tooltip="tip.clock" />
@@ -43,7 +44,7 @@
         <ui:VisualElement name="sidePanel" class="hud-side" picking-mode="Ignore">
             <ui:VisualElement name="objectivesPanel" class="hud-card">
                 <ui:VisualElement class="hud-row hud-row--between">
-                    <ui:Label text="hud.scenario" class="hud-caption" />
+                    <ui:Label name="scenarioTitle" text="hud.scenario" class="hud-caption" />
                     <ui:Label name="objectiveCount" class="hud-caption hud-caption--gold" />
                 </ui:VisualElement>
                 <ui:VisualElement class="hud-meter"><ui:VisualElement name="objectiveFill" class="hud-meter-fill" /></ui:VisualElement>

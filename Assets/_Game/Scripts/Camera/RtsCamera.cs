@@ -42,21 +42,26 @@ namespace KingOrDeath
             }
             var rot = Quaternion.Euler(0, yaw, 0);
             focus += rot * new Vector3(x, 0, z) * Time.unscaledDeltaTime * zoom * .7f * Mathf.Max(.25f, GameSettings.CameraSpeed);
-            focus.x = Mathf.Clamp(focus.x, -55, 55);
-            focus.z = Mathf.Clamp(focus.z, -39, 39);
+            var b = Level.Bounds;
+            // keep most of the view on the map: the farther out, the farther from the edge
+            float margin = Level.I ? Mathf.Min(zoom * 1.2f, Mathf.Min(b.width, b.height) / 2 - 2) : 9;
+            focus.x = Mathf.Clamp(focus.x, b.xMin + margin, b.xMax - margin);
+            focus.z = Mathf.Clamp(focus.z, b.yMin + margin, b.yMax - margin);
+            // ride the ground so hills stay framed
+            focus.y = Mathf.Lerp(focus.y, Level.Height(focus), Mathf.Clamp01(Time.unscaledDeltaTime * 6));
             if (!Hud.OverUI())
                 zoom = Mathf.Clamp(zoom - Input.mouseScrollDelta.y * 2, 15, 62);
             if (Input.GetKeyDown(KeyCode.Home))
             {
-                focus = new Vector3(-22, 0, 0);
+                focus = Level.I ? Level.I.cameraHome : new Vector3(-22, 0, 0);
                 yaw = 0;
                 zoom = 38;
             }
             if (Input.GetKeyDown(KeyCode.F1))
             {
-                focus = new Vector3(-6, 0, 4);
+                focus = Level.I ? new Vector3(b.center.x, 0, b.center.y) : new Vector3(-6, 0, 4);
                 yaw = 0;
-                zoom = 43;
+                zoom = Level.I ? 62 : 43;
             }
             transform.rotation = Quaternion.Euler(pitch, yaw, 0);
             transform.position = focus - transform.forward * 85;

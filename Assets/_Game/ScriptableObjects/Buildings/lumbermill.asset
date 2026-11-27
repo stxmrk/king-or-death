@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2536dd8d63aac4fada6bf2c89ed692, type: 3}
+  m_Name: lumbermill
+  m_EditorClassIdentifier: KingOrDeath::KingOrDeath.BuildingDef
+  id: lumbermill
+  icon: bld_lumbermill
+  hotkey: 118
+  prefab: {fileID: 2117250911130776764, guid: 0cf9c4912597539418f933d8679019ec, type: 3}
+  footprint: {x: 7, y: 7}
+  wood: 40
+  stone: 0
+  food: 0
+  buildSeconds: 15
+  health: 350
+  housing: 0
+  territory: 14
+  onlyOne: 1
+  accepts: 0
+  produceAmount: 0
+  produces: 2
+  produceSeconds: 20
+  trains: 
+  range: 0
+  damage: 10
+  interval: 1.5

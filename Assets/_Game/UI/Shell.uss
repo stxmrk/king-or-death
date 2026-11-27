@@ -349,6 +349,14 @@
     border-left-color: rgb(191, 158, 92);
 }
 
+.scenario-item--pick:hover {
+    background-color: rgba(191, 158, 92, 0.08);
+}
+
+.card-art--stoneford {
+    background-image: url("project://database/Assets/_Game/Art/UI/scenario_stoneford.png");
+}
+
 .root .item-title {
     font-size: 21px;
     color: rgb(241, 235, 210);
@@ -817,6 +825,17 @@
 .icon-cmd_drop { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_drop.png"); }
 .icon-cmd_escort { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_escort.png"); }
 .icon-cmd_route { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_route.png"); }
+.icon-bld_house { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_house.png"); }
+.icon-bld_farm { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_farm.png"); }
+.icon-bld_storehouse { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_storehouse.png"); }
+.icon-bld_lumbermill { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_lumbermill.png"); }
+.icon-bld_quarry { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_quarry.png"); }
+.icon-bld_barracks { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_barracks.png"); }
+.icon-bld_tower { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_tower.png"); }
+.icon-bld_keep { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_keep.png"); }
+.icon-bld_ashen_hall { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_ashen_hall.png"); }
+.icon-bld_ashen_tower { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_ashen_tower.png"); }
+.icon-unit_archer { background-image: url("project://database/Assets/_Game/Art/UI/Icons/unit_archer.png"); }
 .icon-cmd_halt { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_halt.png"); }
 
 /* Codex */
@@ -1013,6 +1032,11 @@
 
 .briefing-art {
     background-image: url("project://database/Assets/_Game/Art/UI/scenario_frontier.png");
+}
+
+/* Story.art classes per level */
+.briefing-art--stoneford {
+    background-image: url("project://database/Assets/_Game/Art/UI/scenario_stoneford.png");
 }
 
 .briefing-shade {

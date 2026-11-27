@@ -3,15 +3,32 @@ using UnityEngine;
 
 namespace KingOrDeath
 {
-    // Deterministic 2m grid, bridge-aware A*. Dynamic construction invalidates paths.
+    // Deterministic 2 m grid over Level.Bounds with 8-way A* that never cuts blocked corners. Blocked: deep water and
+    // steep ground (or the tutorial's river), terrain trees, building and obstacle footprints. Construction bumps
+    // the revision so active paths rebuild.
     public class NavGrid : MonoBehaviour
     {
         public static NavGrid I;
         public const float Cell = 2;
-        public const int Width = 64,
-            Height = 48;
+        public static int Width { get; private set; } = 64;
+        public static int Height { get; private set; } = 48;
+        static Vector2 origin = Level.Legacy.min;
         public int revision;
-        bool[,] blocked = new bool[Width, Height];
+        bool[] blocked = new bool[64 * 48];
+
+        // Water and steep ground per cell, measured once per map: felling a tree or raising a wall only redoes
+        // trees and footprints.
+        bool[] ground;
+        Rect groundFor;
+
+        // A* scratch, reused between searches: a stamp marks the cells this search touched.
+        float[] cost;
+        int[] parent,
+            stamp,
+            closedAt;
+        readonly List<int> heap = new List<int>();
+        readonly List<float> keys = new List<float>();
+        int search;
 
         void Awake()
         {
@@ -20,30 +37,63 @@ namespace KingOrDeath
         }
 
         public static Vector2Int CellAt(Vector3 p) =>
-            new Vector2Int(
-                Mathf.FloorToInt((p.x + 64) / Cell),
-                Mathf.FloorToInt((p.z + 48) / Cell)
-            );
+            new Vector2Int(Mathf.FloorToInt((p.x - origin.x) / Cell), Mathf.FloorToInt((p.z - origin.y) / Cell));
 
-        public static Vector3 Center(Vector2Int c) =>
-            new Vector3(c.x * Cell - 63, 0, c.y * Cell - 47);
+        public static Vector3 Center(Vector2Int c)
+        {
+            var p = new Vector3(origin.x + (c.x + .5f) * Cell, 0, origin.y + (c.y + .5f) * Cell);
+            p.y = Level.Height(p);
+            return p;
+        }
 
-        public static bool InBounds(Vector2Int c) =>
-            c.x >= 0 && c.y >= 0 && c.x < Width && c.y < Height;
+        public static bool InBounds(Vector2Int c) => c.x >= 0 && c.y >= 0 && c.x < Width && c.y < Height;
 
-        public bool Walkable(Vector2Int c) => InBounds(c) && !blocked[c.x, c.y];
+        public bool Walkable(Vector2Int c) => InBounds(c) && !blocked[c.x + c.y * Width];
 
         public bool Walkable(Vector3 p) => Walkable(CellAt(p));
 
+        // The tutorial map's river, crossable only at the bridge.
         public static bool River(Vector3 p) => p.x > 5 && p.x < 13 && Mathf.Abs(p.z + 5) > 4;
 
         public void Rebuild()
         {
-            for (int x = 0; x < Width; x++)
-            for (int z = 0; z < Height; z++)
-                blocked[x, z] = River(Center(new Vector2Int(x, z)));
-            foreach (var b in FindObjectsByType<Building>())
-                Block(b.transform.position, b.footprint);
+            var b = Level.Bounds;
+            origin = b.min;
+            Width = Mathf.CeilToInt(b.width / Cell);
+            Height = Mathf.CeilToInt(b.height / Cell);
+            int n = Width * Height;
+            if (blocked.Length != n)
+            {
+                blocked = new bool[n];
+                cost = null;
+            }
+            var level = Level.I;
+            if (ground == null || ground.Length != n || groundFor != b)
+            {
+                ground = new bool[n];
+                groundFor = b;
+                for (int x = 0; x < Width; x++)
+                for (int z = 0; z < Height; z++)
+                {
+                    var c = Center(new Vector2Int(x, z));
+                    ground[x + z * Width] = level ? level.Water(c) || level.Steep(c) : River(c);
+                }
+            }
+            System.Array.Copy(ground, blocked, n);
+            if (level && level.terrain)
+            {
+                var data = level.terrain.terrainData;
+                var at = level.terrain.transform.position;
+                foreach (var tree in data.treeInstances)
+                {
+                    var cell = CellAt(at + Vector3.Scale(tree.position, data.size));
+                    if (InBounds(cell))
+                        blocked[cell.x + cell.y * Width] = true;
+                }
+            }
+            foreach (var building in FindObjectsByType<Building>())
+                if (building.isActiveAndEnabled)
+                    Block(building.transform.position, building.footprint);
             revision++;
         }
 
@@ -54,7 +104,20 @@ namespace KingOrDeath
             for (int x = a.x; x <= b.x; x++)
             for (int z = a.y; z <= b.y; z++)
                 if (InBounds(new Vector2Int(x, z)))
-                    blocked[x, z] = true;
+                    blocked[x + z * Width] = true;
+        }
+
+        // Straight walk from a to b stays on walkable cells (sampled every half cell); units use it to skip
+        // the grid's zigzag.
+        public bool Clear(Vector3 a, Vector3 b)
+        {
+            a.y = b.y = 0;
+            float length = Vector3.Distance(a, b);
+            int steps = Mathf.CeilToInt(length / (Cell * .25f));
+            for (int i = 1; i <= steps; i++)
+                if (!Walkable(Vector3.Lerp(a, b, i / (float)steps)))
+                    return false;
+            return true;
         }
 
         public List<Vector3> Path(Vector3 from, Vector3 to)
@@ -67,70 +130,126 @@ namespace KingOrDeath
                 end = Nearest(end);
             if (!Walkable(start) || !Walkable(end))
                 return null;
-            var open = new List<Vector2Int> { start };
-            var closed = new HashSet<Vector2Int>();
-            var previous = new Dictionary<Vector2Int, Vector2Int>();
-            var cost = new Dictionary<Vector2Int, float> { { start, 0 } };
-            while (open.Count > 0)
+            int n = Width * Height;
+            if (cost == null || cost.Length != n)
             {
-                int best = 0;
-                float score = float.MaxValue;
-                for (int i = 0; i < open.Count; i++)
+                cost = new float[n];
+                parent = new int[n];
+                stamp = new int[n];
+                closedAt = new int[n];
+                search = 0;
+            }
+            search++;
+            int s = start.x + start.y * Width,
+                e = end.x + end.y * Width;
+            heap.Clear();
+            keys.Clear();
+            Touch(s, 0, -1);
+            Push(s, Heuristic(s, e));
+            while (heap.Count > 0)
+            {
+                int current = Pop();
+                if (current == e)
                 {
-                    float s = cost[open[i]] + Vector2Int.Distance(open[i], end);
-                    if (s < score)
-                    {
-                        score = s;
-                        best = i;
-                    }
-                }
-                var current = open[best];
-                open.RemoveAt(best);
-                if (current == end)
-                {
-                    var result = new List<Vector3> { Center(end) };
-                    while (current != start)
-                    {
-                        current = previous[current];
-                        result.Add(Center(current));
-                    }
+                    var result = new List<Vector3>();
+                    for (int c = e; c != s; c = parent[c])
+                        result.Add(Center(new Vector2Int(c % Width, c / Width)));
+                    result.Add(Center(start));
                     result.Reverse();
                     return result;
                 }
-                closed.Add(current);
+                if (closedAt[current] == search)
+                    continue;
+                closedAt[current] = search;
+                int cx = current % Width,
+                    cz = current / Width;
                 for (int dx = -1; dx <= 1; dx++)
                 for (int dz = -1; dz <= 1; dz++)
                 {
                     if (dx == 0 && dz == 0)
                         continue;
-                    var next = current + new Vector2Int(dx, dz);
-                    if (!Walkable(next) || closed.Contains(next))
+                    var next = new Vector2Int(cx + dx, cz + dz);
+                    if (!Walkable(next))
                         continue;
-                    if (
-                        dx != 0
-                        && dz != 0
-                        && (
-                            !Walkable(current + new Vector2Int(dx, 0))
-                            || !Walkable(current + new Vector2Int(0, dz))
-                        )
-                    )
+                    if (dx != 0 && dz != 0 && (!Walkable(new Vector2Int(cx + dx, cz)) || !Walkable(new Vector2Int(cx, cz + dz))))
+                        continue;
+                    int i = next.x + next.y * Width;
+                    if (closedAt[i] == search)
                         continue;
                     float g = cost[current] + (dx == 0 || dz == 0 ? 1 : 1.414214f);
-                    if (!cost.ContainsKey(next) || g < cost[next])
+                    if (stamp[i] != search || g < cost[i])
                     {
-                        cost[next] = g;
-                        previous[next] = current;
-                        if (!open.Contains(next))
-                            open.Add(next);
+                        Touch(i, g, current);
+                        Push(i, g + Heuristic(i, e));
                     }
                 }
             }
             return null;
         }
 
+        void Touch(int i, float g, int from)
+        {
+            stamp[i] = search;
+            cost[i] = g;
+            parent[i] = from;
+        }
+
+        // Octile distance between cells.
+        float Heuristic(int a, int b)
+        {
+            int dx = Mathf.Abs(a % Width - b % Width),
+                dz = Mathf.Abs(a / Width - b / Width);
+            return Mathf.Max(dx, dz) + .414214f * Mathf.Min(dx, dz);
+        }
+
+        // Binary min-heap keyed by f = g + h. A cell may be pushed again with a better f; the stale entry is
+        // skipped when popped because the cell is closed by then.
+        void Push(int cell, float f)
+        {
+            heap.Add(cell);
+            keys.Add(f);
+            int i = heap.Count - 1;
+            while (i > 0)
+            {
+                int up = (i - 1) / 2;
+                if (keys[up] <= keys[i])
+                    break;
+                (heap[up], heap[i]) = (heap[i], heap[up]);
+                (keys[up], keys[i]) = (keys[i], keys[up]);
+                i = up;
+            }
+        }
+
+        int Pop()
+        {
+            int top = heap[0],
+                last = heap.Count - 1;
+            heap[0] = heap[last];
+            keys[0] = keys[last];
+            heap.RemoveAt(last);
+            keys.RemoveAt(last);
+            int i = 0,
+                count = heap.Count;
+            while (true)
+            {
+                int l = i * 2 + 1,
+                    r = l + 1,
+                    m = i;
+                if (l < count && keys[l] < keys[m])
+                    m = l;
+                if (r < count && keys[r] < keys[m])
+                    m = r;
+                if (m == i)
+                    return top;
+                (heap[m], heap[i]) = (heap[i], heap[m]);
+                (keys[m], keys[i]) = (keys[i], keys[m]);
+                i = m;
+            }
+        }
+
         Vector2Int Nearest(Vector2Int c)
         {
-            for (int r = 0; r < 5; r++)
+            for (int r = 1; r < 8; r++)
             for (int x = -r; x <= r; x++)
             for (int z = -r; z <= r; z++)
             {

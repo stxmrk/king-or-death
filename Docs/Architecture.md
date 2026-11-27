@@ -1,7 +1,7 @@
 # Architecture
 
 ## Scenes and assets
-`MainMenu.unity` (first in the build) holds the UI Toolkit shell; `Prototype_01.unity` is the serialized, editable game scene. The editor-only `PrototypeBuilder` generates the game scene from `WorldBuilder` and saves procedural meshes, materials, URP settings and unit/building prefabs as real Unity assets; it also adds the HUD and pause-menu documents. Gameplay does not regenerate the map on entering Play. `GameConfig` is a ScriptableObject shared by the systems.
+`MainMenu.unity` (first in the build) holds the UI Toolkit shell; `Prototype_01.unity` is the tutorial (flat, built by code once) and `StoneFord.unity` the first level map (Unity Terrain, edited by hand). The editor-only `PrototypeBuilder` generates the game scene from `WorldBuilder` and saves procedural meshes, materials, URP settings and unit/building prefabs as real Unity assets; it also adds the HUD and pause-menu documents. Gameplay does not regenerate the map on entering Play. `GameConfig` is a ScriptableObject shared by the systems.
 
 Generated content lives in the project, the generators in `tools/`:
 
@@ -14,6 +14,10 @@ Generated content lives in the project, the generators in `tools/`:
 | UI clicks, alert ping | `Assets/_Game/Resources/Audio/ui_*.ogg` | `tools/audio_gen.py ui` (numpy synthesis) |
 | Stingers, ambience, menu and match music | `Resources/Audio/sting_*`, `amb_*`, `music_*` | `tools/audio_gen.py suno` (kie.ai Suno V6) |
 | Narrator and advisor lines, EN and RU | `Resources/Audio/vo_<line>_<en|ru>.ogg` | `tools/audio_gen.py voice` (ElevenLabs v3 via kie.ai) |
+| Level references, terrain layers, object views | `Docs/Art/StoneFord/`, `Art/Terrain/*.png`, `tools/.art_src/views/` (local) | `tools/level_art.py` (GPT Image 2; terrain equalised, edge-blended, graded) |
+| Level models (24) | `Art/Models/<name>.fbx` + `.jpg` | `tools/model_gen.py` (Ranvik TRELLIS from the views) → `tools/blender_fbx.py` |
+| Kit: prefabs, materials, building defs, unit catalog, terrain layers | `Prefabs/Kit/`, `Art/Models/Materials/`, `ScriptableObjects/Buildings/`, `Resources/UnitCatalog.asset`, `Art/Terrain/*.terrainlayer` | `Editor/LevelForge.cs` (re-runnable; prefab GUIDs stay) |
+| Stone Ford scene and terrain | `Scenes/StoneFord.unity`, `Levels/StoneFord/` | `Editor/LevelBuilder.cs` once, then hand-edited |
 
 Audio is trimmed, faded and loudness-matched to OGG; music is imported as streaming. Raw Suno takes stay in the ignored `tools/.audio_raw` and can be re-picked with `audio_gen.py raw name:take`.
 
@@ -23,9 +27,10 @@ Audio is trimmed, faded and loudness-matched to OGG; music is imported as stream
 | Core | `GameSession`: match clock, speed, log (`Notify` with optional position), announcements, milestones, stats, victory/defeat, autosave. `SaveSystem`: JSON snapshots and thumbnails. Seeded authoring factories |
 | Camera | Pan (keys, middle mouse, screen edges), orbit, orthographic zoom, map focus |
 | Units | Unit identity/faction/health and the `Damaged` event; selection; movement; grid A* |
-| Combat | Target acquisition, attack commands, range and attack cooldown |
-| Construction | Placement preview; territory/cost/collision validation; obstacle registration |
-| Economy | Local inventory, finite resource nodes, worker task state machine (state is a Loc key) |
+| Combat | Units and buildings as targets, melee or ranged (`Projectile`), attack moves; `WarCamp` keeps a guard and sends growing waves at the keep |
+| Level | `Level`: bounds, terrain, water and ford depth, slope limit, shared stock, build menu; `Level.Height/Ground/Pick` give ground under any point (0 on the tutorial). `Story`: briefing and ordered objective beats with goals (build, population, stock, army, destroy, waves, milestone) and inspector events. `WaterFlow` |
+| Construction | `BuildingDef` assets; `Building` (footprint obstacle, or with a def: construction by workers, health, housing, passive income, training queue, tower arrows, razing). Placement ghost from the prefab model; territory/slope/evenness/cost validation; obstacle registration |
+| Economy | Stores (`ResourceStore.Pool` routes a level's stores into the town stock, `onlyOne` for lumber camps and quarries), finite nodes, `Forest` (terrain trees as wood via stand-in nodes, felling edits a runtime TerrainData copy), worker states: gather with hand-over to the next source, build, cleanup |
 | Outposts | Presence-based capture, contested state, ownership transitions |
 | Logistics | Source/destination route state (Loc key), cargo, stops, salvage, escort |
 | Ecology | Corpse records/actions; periodic scent aggregation and wolf behaviour |
@@ -59,6 +64,8 @@ Simulation → `GameSession.Notify` (log, minimap ping, camera jump) and `GameSe
 Construction validates territory and available inventory before mutating stock. It rebuilds navigation after the building is created. Ownership is checked again by workers and routes during operation.
 
 ## Navigation
+On level maps the grid covers `Level.Bounds` (256 x 256 m = 128 x 128 cells). Water deeper than the ford depth and ground steeper than `maxSlope` are measured once per map; terrain trees and footprints are laid over on every rebuild, so felling or building is cheap. A* uses a binary heap and stamped arrays; `UnitMotor` drops grid points it can walk past in a straight line (`NavGrid.Clear`), starts from the next point on a re-path, and follows the terrain height.
+
 128×96 m map, 2 m grid. Diagonal A* does not cut blocked corners. The river is blocked outside the bridge. Building footprints and a reservation for the trade road prevent invalid construction. Failed paths retry every two seconds; a grid revision causes active paths to rebuild. Nearby blocked destination cells resolve to a reachable nearby cell. Buildings are static obstacles; units separate softly; collision-aware formations and decorative vegetation obstacles are not implemented.
 
 ## Persistence

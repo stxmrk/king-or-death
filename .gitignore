@@ -27,3 +27,7 @@ Recordings/
 # Suno takes kept locally for re-picking (tools/audio_gen.py raw name:take)
 tools/.audio_raw/
 __pycache__/
+
+# Generated sources kept locally: object views for 3D (tools/level_art.py) and raw models (tools/model_gen.py)
+tools/.art_src/
+tools/.models_raw/

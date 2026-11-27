@@ -24,7 +24,7 @@ namespace KingOrDeath
         public Corpse Create(UnitKind kind, Faction faction, Vector3 position)
         {
             var go = new GameObject("Remains");
-            go.transform.position = new Vector3(position.x, .18f, position.z);
+            go.transform.position = Level.Ground(position) + Vector3.up * .18f;
             var body = ModelFactory.Part(
                 "Body",
                 PrimitiveType.Capsule,

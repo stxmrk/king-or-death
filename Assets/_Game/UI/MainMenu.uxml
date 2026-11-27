@@ -45,13 +45,13 @@
                 <ui:VisualElement class="scenario-body">
                     <ui:VisualElement class="scenario-list">
                         <ui:Label text="scn.list" class="caption" />
-                        <ui:VisualElement class="scenario-item scenario-item--active">
+                        <ui:VisualElement name="scnFrontier" class="scenario-item scenario-item--active scenario-item--pick">
                             <ui:Label text="scn.frontier" class="item-title" />
                             <ui:Label text="scn.frontier.meta" class="item-meta" />
                         </ui:VisualElement>
-                        <ui:VisualElement class="scenario-item scenario-item--locked">
-                            <ui:Label text="scn.siege" class="item-title" />
-                            <ui:Label text="scn.siege.meta" class="item-meta" />
+                        <ui:VisualElement name="scnStoneford" class="scenario-item scenario-item--pick">
+                            <ui:Label text="scn.stoneford" class="item-title" />
+                            <ui:Label text="scn.stoneford.meta" class="item-meta" />
                         </ui:VisualElement>
                         <ui:VisualElement class="scenario-item scenario-item--locked">
                             <ui:Label text="scn.skirmish" class="item-title" />
@@ -59,12 +59,12 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="panel scenario-card ornate">
-                        <ui:VisualElement class="card-art" />
+                        <ui:VisualElement name="cardArt" class="card-art" />
                         <ui:VisualElement class="card-body">
                             <ui:VisualElement class="card-text">
-                                <ui:Label text="scn.frontier" class="card-title" />
-                                <ui:Label text="scn.frontier.desc" class="body-text" />
-                                <ui:Label text="scn.tags" class="item-meta" />
+                                <ui:Label name="cardTitle" text="scn.frontier" class="card-title" />
+                                <ui:Label name="cardDesc" text="scn.frontier.desc" class="body-text" />
+                                <ui:Label name="cardTags" text="scn.tags" class="item-meta" />
                             </ui:VisualElement>
                             <ui:VisualElement class="card-side">
                                 <ui:Toggle name="hintsToggle" label="scn.hints" />

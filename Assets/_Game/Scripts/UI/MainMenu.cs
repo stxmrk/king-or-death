@@ -85,6 +85,8 @@ namespace KingOrDeath
             root.Q<Button>("scenarioBack").clicked += () => Show(main);
             root.Q<Button>("aboutBack").clicked += () => Show(main);
             root.Q<Button>("startButton").clicked += () => StartCoroutine(LoadGame(null));
+            Pick("scnFrontier", GameScene, "scn.frontier", "scn.frontier.desc", "scn.tags", null);
+            Pick("scnStoneford", "StoneFord", "scn.stoneford", "scn.stoneford.desc", "scn.stoneford.tags", "card-art--stoneford");
             hints.RegisterValueChangedCallback(e =>
             {
                 GameSettings.Hints = e.newValue;
@@ -186,12 +188,28 @@ namespace KingOrDeath
                 Show(main);
         }
 
+        // A scenario in the list: a click makes it the one Start loads and shows its card.
+        void Pick(string item, string scene, string title, string desc, string tags, string art)
+        {
+            root.Q(item).RegisterCallback<ClickEvent>(_ =>
+            {
+                gameScene = scene;
+                root.Query(className: "scenario-item--pick").ForEach(e => e.EnableInClassList("scenario-item--active", e.name == item));
+                root.Q("cardArt").EnableInClassList("card-art--stoneford", art == "card-art--stoneford");
+                root.Q<Label>("cardTitle").userData = title;
+                root.Q<Label>("cardDesc").userData = desc;
+                root.Q<Label>("cardTags").userData = tags;
+                Loc.Apply(root.Q("scenarioScreen"));
+                UiAudio.Play("ui_tab");
+            });
+        }
+
         IEnumerator LoadGame(SaveData save)
         {
             SaveSystem.Pending = save;
             Show(loading);
             root.Q<Label>("loadingTip").text = Loc.T("tip." + UnityEngine.Random.Range(1, 9));
-            var op = SceneManager.LoadSceneAsync(gameScene);
+            var op = SceneManager.LoadSceneAsync(save != null && !string.IsNullOrEmpty(save.scene) ? save.scene : gameScene);
             op.allowSceneActivation = false; // held at 90% until the screen has faded to black
             while (op.progress < .9f)
             {

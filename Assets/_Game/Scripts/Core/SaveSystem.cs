@@ -24,6 +24,7 @@ namespace KingOrDeath
     {
         public int version = 1;
         public string scenario = "The First Frontier";
+        public string scene; // empty in saves made before level scenes: the tutorial
         public string label;
         public long savedAtTicks;
         public float playTime;
@@ -41,6 +42,9 @@ namespace KingOrDeath
         public List<Vector3> houses = new List<Vector3>();
         public List<CorpseState> corpses = new List<CorpseState>();
         public List<GroupState> groups = new List<GroupState>();
+        public List<BuildingState> buildings = new List<BuildingState>();
+        public List<Vector3> felled = new List<Vector3>();
+        public List<CampState> camps = new List<CampState>();
 
         public DateTime SavedAt => new DateTime(savedAtTicks);
     }
@@ -60,6 +64,31 @@ namespace KingOrDeath
     {
         public float progress;
         public Faction challenger;
+    }
+
+    // A building with a def: scene-placed ones are matched by position, others are rebuilt from their def.
+    [Serializable]
+    public class BuildingState
+    {
+        public string def;
+        public Vector3 position;
+        public float yaw,
+            health,
+            progress,
+            trainTimer,
+            produceTimer;
+        public Faction owner;
+        public List<UnitKind> queue = new List<UnitKind>();
+    }
+
+    [Serializable]
+    public class CampState
+    {
+        public bool started;
+        public int wavesSent,
+            wavesBeaten;
+        public float nextWave;
+        public List<int> wave = new List<int>();
     }
 
     // Control group Ctrl+<slot>, as unit ids.
@@ -112,7 +141,8 @@ namespace KingOrDeath
         public Vector3 position;
         public ResourceKind resource;
         public int remaining;
-        public bool salvage;
+        public bool salvage,
+            tree; // a Forest stand-in for a painted tree
     }
 
     [Serializable]
@@ -242,7 +272,7 @@ namespace KingOrDeath
         {
             Pending = data;
             Time.timeScale = 1;
-            SceneManager.LoadScene(MainMenu.GameScene);
+            SceneManager.LoadScene(string.IsNullOrEmpty(data.scene) ? MainMenu.GameScene : data.scene);
         }
 
         static Vector3 Flat(Vector3 p) => new Vector3(p.x, 0, p.z);
@@ -256,6 +286,8 @@ namespace KingOrDeath
                 playTime = g.playTime,
                 raidCalled = g.raidCalled,
                 victory = g.outcome == Outcome.Victory,
+                scene = SceneManager.GetActiveScene().name,
+                scenario = g.story ? g.story.titleKey : "The First Frontier",
                 milestones = g.milestones.ToList(),
                 stats = JsonUtility.FromJson<MatchStats>(JsonUtility.ToJson(g.stats)),
             };
@@ -329,11 +361,40 @@ namespace KingOrDeath
                         resource = n.resource,
                         remaining = n.remaining,
                         salvage = n.name == "Salvage",
+                        tree = n.tree,
                     }
                 );
             foreach (var b in UnityEngine.Object.FindObjectsByType<Building>())
                 if (b.name == BuildingPlacement.HouseName)
                     data.houses.Add(b.transform.position);
+                else if (b.def)
+                    data.buildings.Add(
+                        new BuildingState
+                        {
+                            def = b.def.id,
+                            position = b.transform.position,
+                            yaw = b.transform.eulerAngles.y,
+                            owner = b.owner,
+                            health = b.health,
+                            progress = b.progress,
+                            trainTimer = b.trainTimer,
+                            produceTimer = b.produceTimer,
+                            queue = new List<UnitKind>(b.queue),
+                        }
+                    );
+            if (Forest.I)
+                data.felled.AddRange(Forest.I.felled);
+            foreach (var camp in UnityEngine.Object.FindObjectsByType<WarCamp>())
+                data.camps.Add(
+                    new CampState
+                    {
+                        started = camp.started,
+                        wavesSent = camp.wavesSent,
+                        wavesBeaten = camp.wavesBeaten,
+                        nextWave = camp.nextWave,
+                        wave = camp.wave.Where(u => u).Select(u => u.id).ToList(),
+                    }
+                );
             foreach (var c in CorpseSystem.I.remains)
             {
                 if (!c)
@@ -399,9 +460,19 @@ namespace KingOrDeath
                 g.posts[i].ShowOwner();
             }
 
+            if (Forest.I)
+                foreach (var p in data.felled ?? new List<Vector3>())
+                    Forest.I.Fell(Forest.I.Nearest(p, .5f, out var trunk) ? trunk : p);
             var nodes = UnityEngine.Object.FindObjectsByType<ResourceNode>().ToList();
             foreach (var n in data.nodes)
             {
+                if (n.tree)
+                {
+                    var stand = Forest.I ? Forest.I.Stand(n.position, .5f) : null;
+                    if (stand)
+                        stand.remaining = n.remaining;
+                    continue;
+                }
                 var match = nodes.FirstOrDefault(x => (x.transform.position - n.position).sqrMagnitude < .01f);
                 if (!match && n.salvage)
                 {
@@ -415,8 +486,8 @@ namespace KingOrDeath
 
             foreach (var p in data.houses)
                 BuildingPlacement.CreateHouse(p);
-            if (data.houses.Count > 0)
-                NavGrid.I.Rebuild();
+            ApplyBuildings(data.buildings ?? new List<BuildingState>());
+            NavGrid.I.Rebuild();
 
             foreach (var c in CorpseSystem.I.remains)
                 if (c)
@@ -533,6 +604,56 @@ namespace KingOrDeath
                     select.groups[group.slot] = members;
             }
             select.groupsVersion++;
+
+            var camps = UnityEngine.Object.FindObjectsByType<WarCamp>();
+            for (int i = 0; i < camps.Length && data.camps != null && i < data.camps.Count; i++)
+            {
+                var st = data.camps[i];
+                camps[i].started = st.started;
+                camps[i].wavesSent = st.wavesSent;
+                camps[i].wavesBeaten = st.wavesBeaten;
+                camps[i].nextWave = st.nextWave;
+                camps[i].wave.Clear();
+                camps[i].wave.AddRange(st.wave.Select(Unit.Find).Where(u => u));
+            }
+        }
+
+        // Scene buildings take their saved state by position; the rest are founded again from their def; a scene
+        // building missing from the save was razed.
+        static void ApplyBuildings(List<BuildingState> saved)
+        {
+            if (saved.Count == 0 && !UnityEngine.Object.FindObjectsByType<Building>().Any(b => b.def))
+                return;
+            var defs = new Dictionary<string, BuildingDef>();
+            foreach (var d in Level.I ? Level.I.buildings : new BuildingDef[0])
+                if (d)
+                    defs[d.id] = d;
+            var scene = UnityEngine.Object.FindObjectsByType<Building>().Where(b => b.def).ToList();
+            foreach (var b in scene)
+                defs[b.def.id] = b.def;
+            foreach (var st in saved)
+            {
+                var b = scene.FirstOrDefault(x => x.def.id == st.def && (x.transform.position - st.position).sqrMagnitude < .25f);
+                if (b)
+                    scene.Remove(b);
+                else if (defs.TryGetValue(st.def, out var def))
+                {
+                    b = BuildingPlacement.Found(def, st.position, st.owner);
+                    b.transform.rotation = Quaternion.Euler(0, st.yaw, 0);
+                }
+                else
+                    continue;
+                b.owner = st.owner;
+                b.progress = st.progress;
+                b.health = st.health;
+                b.trainTimer = st.trainTimer;
+                b.produceTimer = st.produceTimer;
+                b.queue.Clear();
+                b.queue.AddRange(st.queue);
+                b.Refresh();
+            }
+            foreach (var b in scene)
+                b.Raze(false);
         }
     }
 }

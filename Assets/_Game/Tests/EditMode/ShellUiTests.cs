@@ -20,7 +20,7 @@ namespace KingOrDeath.Tests
         static VisualElement Load(string uxml) =>
             AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Game/UI/" + uxml).CloneTree();
 
-        [TestCase("MainMenu.uxml", "newGameButton", "continueButton", "loadButton", "settingsButton", "aboutButton", "quitButton", "scenarioBack", "aboutBack", "startButton", "hintsToggle", "versionLabel", "loadingFill", "loadingText", "loadingTip", "loadScreen", "confirmScreen", "continueMeta", "continueCard", "continueThumb", "continueCardMeta", "fader", "codexButton", "codexScreen", "codexList", "codexArt", "codexTitle", "codexMeta", "codexBody", "codexBack")]
+        [TestCase("MainMenu.uxml", "newGameButton", "continueButton", "loadButton", "settingsButton", "aboutButton", "quitButton", "scenarioBack", "aboutBack", "startButton", "hintsToggle", "versionLabel", "loadingFill", "loadingText", "loadingTip", "loadScreen", "confirmScreen", "continueMeta", "continueCard", "continueThumb", "continueCardMeta", "fader", "codexButton", "codexScreen", "codexList", "codexArt", "codexTitle", "codexMeta", "codexBody", "codexBack", "scnFrontier", "scnStoneford", "cardArt", "cardTitle", "cardDesc", "cardTags")]
         [TestCase("PauseMenu.uxml", "pauseRoot", "pausePanel", "pauseSubtitle", "resumeButton", "saveButton", "pauseLoadButton", "pauseSettingsButton", "restartButton", "mainMenuButton", "pauseQuitButton", "resultsScreen", "resultsTitle", "resultsSubtitle", "resultsStats", "resultsContinue", "resultsLoad", "resultsRestart", "resultsMenu", "resultsArt", "slotsScreen", "confirmScreen", "fader", "briefing", "briefingText", "briefingStart")]
         [TestCase("SaveSlots.uxml", "slotsTitle", "slotsBack", "newSaveButton", "slotList", "slotsEmpty")]
         [TestCase("Confirm.uxml", "confirmTitle", "confirmText", "confirmYes", "confirmNo")]
@@ -82,7 +82,7 @@ namespace KingOrDeath.Tests
         [Test]
         public void EveryWorkerAndCaravanStateIsAKey()
         {
-            foreach (var k in new[] { "ws.Idle", "ws.ToResource", "ws.Bury", "ws.Burn", "ws.Hide", "ws.Carry", "ws.NoStore", "ws.Delivering", "ws.Gathering", "ws.Exhausted", "ts.NoRoute", "ts.ToSource", "ts.Stopped", "ts.Suspended", "ts.Blocked", "ts.Delivering", "ts.Returning", "ts.Waiting" })
+            foreach (var k in new[] { "ws.Idle", "ws.ToResource", "ws.Bury", "ws.Burn", "ws.Hide", "ws.Carry", "ws.NoStore", "ws.Delivering", "ws.Gathering", "ws.Exhausted", "ws.Build", "ws.Building", "ts.NoRoute", "ts.ToSource", "ts.Stopped", "ts.Suspended", "ts.Blocked", "ts.Delivering", "ts.Returning", "ts.Waiting" })
                 Assert.IsTrue(Loc.Has(k), k);
             foreach (var o in GameSession.Objectives)
                 Assert.IsTrue(Loc.Has("obj." + o + ".hint"), o);
