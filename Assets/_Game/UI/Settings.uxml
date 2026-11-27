@@ -33,12 +33,15 @@
             <ui:VisualElement class="control-row"><ui:Label text="ctl.select" class="control-action" /><ui:Label text="ctl.select.k" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.army" class="control-action" /><ui:Label text="1" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.order" class="control-action" /><ui:Label text="ctl.order.k" class="control-keys" /></ui:VisualElement>
+            <ui:VisualElement class="control-row"><ui:Label text="ctl.amove" class="control-action" /><ui:Label text="ctl.amove.k" class="control-keys" /></ui:VisualElement>
+            <ui:VisualElement class="control-row"><ui:Label text="ctl.queue" class="control-action" /><ui:Label text="ctl.queue.k" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.build" class="control-action" /><ui:Label text="B" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.cards" class="control-action" /><ui:Label text="ctl.cards.k" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.quick" class="control-action" /><ui:Label text="F5 / F9" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.groups" class="control-action" /><ui:Label text="ctl.groups.k" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.idle" class="control-action" /><ui:Label text=". / ," class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.minimap" class="control-action" /><ui:Label text="ctl.minimap.k" class="control-keys" /></ui:VisualElement>
+            <ui:VisualElement class="control-row"><ui:Label text="ctl.lens" class="control-action" /><ui:Label text="L" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.pause" class="control-action" /><ui:Label text="ctl.pause.k" class="control-keys" /></ui:VisualElement>
             <ui:VisualElement class="control-row"><ui:Label text="ctl.menu" class="control-action" /><ui:Label text="Esc" class="control-keys" /></ui:VisualElement>
         </ui:VisualElement>

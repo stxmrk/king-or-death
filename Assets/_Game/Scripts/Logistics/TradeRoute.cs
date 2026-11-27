@@ -41,6 +41,24 @@ namespace KingOrDeath
             return true;
         }
 
+        // Route editor: sets one end. Picking the store at the other end swaps them; the caravan starts once
+        // both ends are set (SetRoute checks they differ and are ours).
+        public bool SetEnd(ResourceStore store, bool from)
+        {
+            var a = from ? store : source;
+            var b = from ? destination : store;
+            if (a == b)
+            {
+                a = from ? store : destination;
+                b = from ? source : store;
+            }
+            if (a && b)
+                return SetRoute(a, b);
+            source = a;
+            destination = b;
+            return true;
+        }
+
         public void Toggle()
         {
             paused = !paused;

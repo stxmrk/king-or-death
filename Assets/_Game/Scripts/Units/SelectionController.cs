@@ -118,8 +118,9 @@ namespace KingOrDeath
             lastGroupAt = Time.unscaledTime;
         }
 
-        // Plain move for the whole selection in formation (minimap right-click).
-        public void MoveSelected(Vector3 goal)
+        // Ground order for the whole selection in formation: Shift queues it, Ctrl makes it an attack move.
+        // Used by right-clicks on the ground and on the minimap.
+        public void MoveSelected(Vector3 goal, bool queue = false, bool attack = false)
         {
             selected.RemoveAll(u => !u);
             if (selected.Count == 0)
@@ -130,12 +131,23 @@ namespace KingOrDeath
                 var escort = unit.GetComponent<EscortOrder>();
                 if (escort)
                     escort.wagon = null;
-                unit.Move(goal + FormationOffset(index++, selected.Count));
+                var worker = unit.GetComponent<WorkerAgent>();
+                var p = goal + FormationOffset(index++, selected.Count);
+                if (worker && worker.corpse && worker.corpse.state == RemainsState.Carried)
+                    unit.Motor.Go(goal); // the bearer walks with the body instead of dropping it
+                else if (queue)
+                    unit.Queue(p, attack && unit.GetComponent<CombatAgent>());
+                else
+                    unit.Move(p, attack && unit.GetComponent<CombatAgent>());
             }
             UiAudio.Play("ui_tab", .6f);
-            Hud.Order(goal, false);
+            Hud.Order(goal, attack);
             GameSession.I.Mark("orders");
         }
+
+        public static bool Ctrl => Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+
+        public static bool Shift => Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
         public void BeginSelection(Vector2 point)
         {
@@ -224,7 +236,7 @@ namespace KingOrDeath
                 return;
             if (Input.GetKeyDown(KeyCode.Alpha1))
                 SelectArmy();
-            bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+            bool ctrl = Ctrl;
             for (int g = 2; g <= 9; g++)
                 if (Input.GetKeyDown(KeyCode.Alpha0 + g))
                 {
@@ -245,7 +257,12 @@ namespace KingOrDeath
                 var victim = hit.collider ? hit.collider.GetComponentInParent<Unit>() : null;
                 var node = hit.collider ? hit.collider.GetComponentInParent<ResourceNode>() : null;
                 var corpse = hit.collider ? hit.collider.GetComponentInParent<Corpse>() : null;
-                int index = 0;
+                bool attack = victim && selected.Exists(u => u && u.IsHostile(victim) && u.GetComponent<CombatAgent>());
+                if (!attack && !node && !corpse)
+                {
+                    MoveSelected(goal, Shift, Ctrl);
+                    return;
+                }
                 foreach (var unit in selected)
                 {
                     var fighter = unit.GetComponent<CombatAgent>();
@@ -253,31 +270,23 @@ namespace KingOrDeath
                     var escort = unit.GetComponent<EscortOrder>();
                     if (escort)
                         escort.wagon = null;
+                    unit.waypoints.Clear();
                     if (victim && unit.IsHostile(victim) && fighter)
                         fighter.Attack(victim);
                     else if (node && worker)
                         worker.Gather(node);
                     else if (corpse && worker)
                         worker.Clean(corpse, corpseAction);
+                    else if (worker && worker.corpse && worker.corpse.state == RemainsState.Carried)
+                        unit.Motor.Go(goal);
                     else
-                    {
-                        if (worker && worker.corpse && worker.corpse.state == RemainsState.Carried)
-                            unit.Motor.Go(goal);
-                        else
-                            unit.Move(goal + FormationOffset(index, selected.Count));
-                    }
-                    index++;
+                        unit.Move(goal + FormationOffset(selected.IndexOf(unit), selected.Count));
                 }
                 if (selected.Count > 0)
+                {
                     UiAudio.Play("ui_tab", .6f);
-                if (selected.Count > 0)
-                    Hud.Order(
-                        victim ? victim.transform.position
-                            : node ? node.transform.position
-                            : corpse ? corpse.transform.position
-                            : goal,
-                        victim && selected.Exists(u => u && u.IsHostile(victim))
-                    );
+                    Hud.Order(victim ? victim.transform.position : node ? node.transform.position : corpse.transform.position, attack);
+                }
                 GameSession.I.Mark("orders");
             }
         }

@@ -130,6 +130,13 @@
     color: rgb(191, 158, 92);
 }
 
+.root .hud-button--tiny {
+    height: 20px;
+    margin: 0;
+    padding: 0 7px;
+    font-size: 11px;
+}
+
 .root .hud-button--on {
     border-color: rgb(191, 158, 92);
     background-color: rgba(191, 158, 92, 0.22);
@@ -1003,4 +1010,79 @@
 .root .group-tile--on {
     border-width: 2px;
     border-color: rgb(191, 158, 92);
+}
+
+/* Route editor (Hud.OpenRouteMenu): two store pickers and the menu of stores above them */
+
+.root .route-end {
+    margin: 0;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.root .route-arrow {
+    width: 22px;
+    font-size: 18px;
+    color: rgb(191, 158, 92);
+    -unity-text-align: middle-center;
+}
+
+.route-menu {
+    position: absolute;
+    width: 280px;
+    padding: 10px 10px 6px 10px;
+    background-color: rgba(10, 14, 15, 0.97);
+    border-width: 1px;
+    border-color: rgb(120, 100, 62);
+}
+
+.route-menu .corner-ornament {
+    width: 24px;
+    height: 24px;
+}
+
+.root .route-option {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    margin: 4px 0 0 0;
+    padding: 0 10px;
+    border-width: 1px;
+    border-color: rgb(42, 50, 49);
+    border-radius: 0;
+    background-color: rgb(18, 25, 26);
+    -unity-text-align: middle-left;
+}
+
+.root .route-option:hover {
+    border-color: rgb(191, 158, 92);
+    background-color: rgb(30, 38, 36);
+}
+
+.root .route-option--on {
+    border-left-width: 3px;
+    border-left-color: rgb(191, 158, 92);
+    background-color: rgba(191, 158, 92, 0.16);
+}
+
+.root .route-option--off {
+    opacity: 0.55;
+}
+
+.root .route-option .hud-small {
+    color: rgb(241, 235, 210);
+}
+
+/* Scent lens countdown under a fresh body (Hud.RefreshScentTimers) */
+
+.root .scent-timer {
+    position: absolute;
+    width: 32px;
+    padding: 0 2px;
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+    color: rgb(214, 226, 140);
+    background-color: rgba(10, 14, 15, 0.8);
 }

@@ -40,6 +40,7 @@ namespace KingOrDeath
         public List<NodeState> nodes = new List<NodeState>();
         public List<Vector3> houses = new List<Vector3>();
         public List<CorpseState> corpses = new List<CorpseState>();
+        public List<GroupState> groups = new List<GroupState>();
 
         public DateTime SavedAt => new DateTime(savedAtTicks);
     }
@@ -61,9 +62,18 @@ namespace KingOrDeath
         public Faction challenger;
     }
 
+    // Control group Ctrl+<slot>, as unit ids.
+    [Serializable]
+    public class GroupState
+    {
+        public int slot;
+        public List<int> units = new List<int>();
+    }
+
     [Serializable]
     public class UnitState
     {
+        public int id; // 0 in saves made before ids existed
         public UnitKind kind;
         public Faction faction;
         public string title;
@@ -72,11 +82,21 @@ namespace KingOrDeath
             health;
         public Vector3 rally;
         public bool escorting;
+        // current orders: the walk, the fight (target is a unit id), the attack move and the Shift queue
+        public bool moving;
+        public Vector3 moveTo;
+        public int target;
+        public bool commanded,
+            aggressive;
+        public Vector3 goal;
+        public List<Waypoint> waypoints = new List<Waypoint>();
         // worker
         public bool gathering;
         public Vector3 node;
         public int carried;
         public ResourceKind carriedKind;
+        public int corpse; // remains id of a cleanup job
+        public CorpseAction cleanup;
         // wagon
         public string source,
             destination;
@@ -98,6 +118,7 @@ namespace KingOrDeath
     [Serializable]
     public class CorpseState
     {
+        public int id;
         public UnitKind kind;
         public Faction faction;
         public Vector3 position;
@@ -106,9 +127,8 @@ namespace KingOrDeath
     }
 
     // Match snapshots as JSON files in persistentDataPath/saves. Loading reloads the game scene and applies the
-    // snapshot from GameSession.Start.
-    // shortcut: unit identity is not kept, so attack targets, corpse-cleanup jobs and caravan escorts other than
-    // "escort the wagon" restart idle; add stable unit ids when commands need to survive a load.
+    // snapshot from GameSession.Start. Units and remains keep their ids, so targets, cleanup jobs, carried bodies,
+    // the Shift queue and control groups come back as they were.
     public static class SaveSystem
     {
         public const string Auto = "autosave",
@@ -262,10 +282,20 @@ namespace KingOrDeath
                     position = Flat(u.transform.position),
                     yaw = u.transform.eulerAngles.y,
                     health = u.health,
+                    id = u.id,
+                    moving = !u.Motor.Arrived || u.Motor.blocked,
+                    moveTo = u.Motor.destination,
+                    waypoints = new List<Waypoint>(u.waypoints),
                 };
                 var combat = u.GetComponent<CombatAgent>();
                 if (combat)
+                {
                     st.rally = combat.rally;
+                    st.target = combat.target ? combat.target.id : 0;
+                    st.commanded = combat.commanded;
+                    st.aggressive = combat.aggressive;
+                    st.goal = combat.goal;
+                }
                 var escort = u.GetComponent<EscortOrder>();
                 st.escorting = escort && escort.wagon;
                 var worker = u.GetComponent<WorkerAgent>();
@@ -275,6 +305,8 @@ namespace KingOrDeath
                     st.node = worker.node ? worker.node.transform.position : Vector3.zero;
                     st.carried = worker.carried;
                     st.carriedKind = worker.cargo;
+                    st.corpse = worker.corpse ? worker.corpse.id : 0;
+                    st.cleanup = worker.cleanup;
                 }
                 var trade = u.GetComponent<TradeRoute>();
                 if (trade)
@@ -306,19 +338,27 @@ namespace KingOrDeath
             {
                 if (!c)
                     continue;
-                // a carried body is saved where its bearer stands, as if dropped
-                bool carried = c.state == RemainsState.Carried;
+                // a carried body lies where its bearer stands; the bearer picks it up again on load
                 data.corpses.Add(
                     new CorpseState
                     {
+                        id = c.id,
                         kind = c.kind,
                         faction = c.faction,
                         position = Flat(c.transform.position),
                         age = Time.time - c.diedAt,
-                        state = carried ? RemainsState.Exposed : c.state,
+                        state = c.state,
                     }
                 );
             }
+            var select = SelectionController.I;
+            for (int slot = 0; select && slot < select.groups.Length; slot++)
+                if (select.groups[slot] != null)
+                {
+                    var ids = select.groups[slot].Where(u => u).Select(u => u.id).ToList();
+                    if (ids.Count > 0)
+                        data.groups.Add(new GroupState { slot = slot, units = ids });
+                }
             return data;
         }
 
@@ -378,39 +418,85 @@ namespace KingOrDeath
             if (data.houses.Count > 0)
                 NavGrid.I.Rebuild();
 
+            foreach (var c in CorpseSystem.I.remains)
+                if (c)
+                    UnityEngine.Object.Destroy(c.gameObject);
+            CorpseSystem.I.remains.Clear();
+            var remains = new Dictionary<int, Corpse>();
+            foreach (var st in data.corpses)
+            {
+                var c = CorpseSystem.I.Create(st.kind, st.faction, st.position);
+                c.Restore(st.id);
+                c.diedAt = Time.time - st.age;
+                remains[c.id] = c;
+                // a carried body starts on the ground; its bearer lifts it below
+                if (st.state != RemainsState.Exposed && st.state != RemainsState.Carried)
+                    c.Apply(
+                        st.state == RemainsState.Buried ? CorpseAction.Bury
+                            : st.state == RemainsState.Burned ? CorpseAction.Burn
+                            : CorpseAction.Hide,
+                        false
+                    );
+            }
+
             foreach (var u in Unit.All.ToArray())
             {
                 u.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(u.gameObject);
             }
-            SelectionController.I.Clear();
+            var select = SelectionController.I;
+            select.Clear();
             Unit wagon = null;
             var escorts = new List<EscortOrder>();
+            var spawned = new List<(Unit unit, UnitState state)>();
             foreach (var st in data.units)
             {
                 var u = WorldBuilder.SpawnUnit(st.kind, st.faction, st.position, st.title);
+                u.Restore(st.id);
                 u.transform.rotation = Quaternion.Euler(0, st.yaw, 0);
                 u.health = Mathf.Min(st.health, u.maxHealth);
+                spawned.Add((u, st));
                 var combat = u.GetComponent<CombatAgent>();
                 if (combat)
                     combat.rally = st.rally;
                 if (st.escorting)
                     escorts.Add(u.GetComponent<EscortOrder>());
+                if (u.GetComponent<TradeRoute>())
+                    wagon = u;
+            }
+            // second pass: an order may point at a unit spawned after its owner
+            foreach (var (u, st) in spawned)
+            {
+                bool job = false;
                 var worker = u.GetComponent<WorkerAgent>();
                 if (worker)
                 {
                     worker.carried = st.carried;
                     worker.cargo = st.carriedKind;
+                    remains.TryGetValue(st.corpse, out var body);
                     var node = st.gathering
                         ? nodes.FirstOrDefault(x => (x.transform.position - st.node).sqrMagnitude < .01f)
                         : null;
-                    if (node)
+                    if (body && !body.claimed)
+                    {
+                        job = true;
+                        worker.Clean(body, st.cleanup);
+                        if (st.cleanup == CorpseAction.Carry && data.corpses.Exists(c => c.id == st.corpse && c.state == RemainsState.Carried))
+                        {
+                            body.Apply(CorpseAction.Carry);
+                            job = false; // the bearer walks on to wherever it was taking the body
+                        }
+                    }
+                    else if (node)
+                    {
+                        job = true;
                         worker.Gather(node);
+                    }
                 }
                 var trade = u.GetComponent<TradeRoute>();
                 if (trade)
                 {
-                    wagon = u;
+                    job = true;
                     trade.source = stores.FirstOrDefault(x => x.title == st.source);
                     trade.destination = stores.FirstOrDefault(x => x.title == st.destination);
                     trade.resource = st.resource;
@@ -421,27 +507,32 @@ namespace KingOrDeath
                     if (!trade.paused)
                         u.Motor.Go(trade.outbound ? trade.destination.Dock : trade.source.Dock);
                 }
+                var combat = u.GetComponent<CombatAgent>();
+                if (combat)
+                {
+                    combat.target = Unit.Find(st.target);
+                    combat.commanded = combat.target && st.commanded;
+                    combat.aggressive = st.aggressive;
+                    combat.goal = st.goal;
+                }
+                if (!job && st.moving)
+                    u.Motor.Go(st.moveTo);
+                if (st.waypoints != null)
+                    u.waypoints.AddRange(st.waypoints);
             }
             foreach (var e in escorts)
                 if (e)
                     e.wagon = wagon;
 
-            foreach (var c in CorpseSystem.I.remains)
-                if (c)
-                    UnityEngine.Object.Destroy(c.gameObject);
-            CorpseSystem.I.remains.Clear();
-            foreach (var st in data.corpses)
+            for (int slot = 0; slot < select.groups.Length; slot++)
+                select.groups[slot] = null;
+            foreach (var group in data.groups ?? new List<GroupState>())
             {
-                var c = CorpseSystem.I.Create(st.kind, st.faction, st.position);
-                c.diedAt = Time.time - st.age;
-                if (st.state != RemainsState.Exposed)
-                    c.Apply(
-                        st.state == RemainsState.Buried ? CorpseAction.Bury
-                            : st.state == RemainsState.Burned ? CorpseAction.Burn
-                            : CorpseAction.Hide,
-                        false
-                    );
+                var members = group.units.Select(Unit.Find).Where(u => u).ToList();
+                if (group.slot > 0 && group.slot < select.groups.Length && members.Count > 0)
+                    select.groups[group.slot] = members;
             }
+            select.groupsVersion++;
         }
     }
 }

@@ -125,5 +125,48 @@ namespace KingOrDeath.Tests
             Assert.IsFalse(TerritorySystem.Valid(new Vector3(-30, 0, 26), out _, out r));
             Assert.AreEqual(Loc.T("pl.outside"), r);
         }
+
+        // JsonUtility drops what it cannot serialize without an error, so check every new order field survives.
+        [Test]
+        public void SaveJsonKeepsOrdersAndGroups()
+        {
+            var data = new SaveData();
+            var unit = new UnitState { id = 7, target = 9, commanded = true, aggressive = true, goal = new Vector3(1, 0, 2), moving = true, moveTo = new Vector3(3, 0, 4), corpse = 5, cleanup = CorpseAction.Carry };
+            unit.waypoints.Add(new Waypoint { at = new Vector3(5, 0, 6), attack = true });
+            data.units.Add(unit);
+            data.corpses.Add(new CorpseState { id = 5, state = RemainsState.Carried });
+            data.groups.Add(new GroupState { slot = 4, units = { 7, 8 } });
+
+            var back = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(data));
+            var u = back.units[0];
+            Assert.AreEqual((7, 9, true, true, 5, CorpseAction.Carry), (u.id, u.target, u.commanded, u.aggressive, u.corpse, u.cleanup));
+            Assert.AreEqual(new Vector3(3, 0, 4), u.moveTo);
+            Assert.AreEqual(1, u.waypoints.Count);
+            Assert.IsTrue(u.waypoints[0].attack);
+            Assert.AreEqual(RemainsState.Carried, back.corpses[0].state);
+            Assert.AreEqual(4, back.groups[0].slot);
+            CollectionAssert.AreEqual(new[] { 7, 8 }, back.groups[0].units);
+        }
+
+        [Test]
+        public void RouteEndPickerSwapsAndWaitsForBothEnds()
+        {
+            var keep = Store(Vector3.zero, 10);
+            var post = Store(new Vector3(20, 0, 0), 10);
+            var wagon = new GameObject("Wagon");
+            var unit = wagon.AddComponent<Unit>();
+            unit.faction = Faction.Player;
+            wagon.AddComponent<UnitMotor>();
+            var route = wagon.AddComponent<TradeRoute>();
+            typeof(TradeRoute).GetMethod("Awake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(route, null);
+
+            Assert.IsTrue(route.SetEnd(post, true));
+            Assert.AreEqual((post, (ResourceStore)null, true), (route.source, route.destination, route.paused));
+            Assert.IsTrue(route.SetEnd(keep, false));
+            Assert.AreEqual((post, keep, false), (route.source, route.destination, route.paused));
+            // picking the destination as the source turns the route around
+            Assert.IsTrue(route.SetEnd(keep, true));
+            Assert.AreEqual((keep, post), (route.source, route.destination));
+        }
     }
 }

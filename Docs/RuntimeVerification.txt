@@ -25,4 +25,7 @@ PASS: Loss of post suspends caravan route
 PASS: Destroyed caravan drops half of its cargo as recoverable resource
 PASS: Fully blocked route returns no path
 PASS: Route recovers after removing blockade
+PASS: Attack move fights an enemy met on the way, then reaches its goal
+PASS: Shift queue walks its points in order
 PASS: Save snapshot restores stocks, ownership, units and remains
+PASS: Save keeps unit ids: attack target, Shift queue, carried body and control group come back

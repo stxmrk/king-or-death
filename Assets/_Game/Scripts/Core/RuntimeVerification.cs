@@ -374,6 +374,54 @@ namespace KingOrDeath
                 "Route recovers after removing blockade"
             );
 
+            // Attack move: a soldier marching past an enemy turns to fight it, then walks on to its goal.
+            var marcher = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, new Vector3(30, 0, -30), "Attack-move fixture");
+            marcher.health = 10000;
+            var straggler = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, new Vector3(40, 0, -27), "Straggler");
+            straggler.health = 20;
+            straggler.GetComponent<CombatAgent>().enabled = false;
+            var marchGoal = new Vector3(50, 0, -30);
+            marcher.Move(marchGoal, true);
+            yield return Until(() => !straggler, 20);
+            bool fought = !straggler;
+            // arrived, not just close: a Shift order given during the last steps queues behind them
+            yield return Until(() => marcher.Motor.Arrived && Vector3.Distance(marcher.transform.position, marchGoal) < 1.5f, 20);
+            Check(
+                fought && Vector3.Distance(marcher.transform.position, marchGoal) < 1.5f,
+                "Attack move fights an enemy met on the way, then reaches its goal"
+            );
+            var firstPoint = marchGoal + new Vector3(0, 0, -6);
+            var secondPoint = firstPoint + new Vector3(-6, 0, 0);
+            marcher.Queue(firstPoint, false);
+            marcher.Queue(secondPoint, false);
+            int queuedCount = marcher.waypoints.Count;
+            bool queued = queuedCount == 1;
+            yield return Until(() => Vector3.Distance(marcher.transform.position, secondPoint) < 1.5f, 20);
+            Check(
+                queued && marcher.waypoints.Count == 0 && Vector3.Distance(marcher.transform.position, secondPoint) < 1.5f,
+                "Shift queue walks its points in order"
+                    + (queued ? "" : " (queued " + queuedCount + ")")
+            );
+
+            // Orders that point at other things survive the snapshot through stable ids.
+            var hunter = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, new Vector3(30, 0, -40), "Order fixture");
+            var quarry = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, new Vector3(42, 0, -40), "Order quarry");
+            quarry.GetComponent<CombatAgent>().enabled = false;
+            hunter.GetComponent<CombatAgent>().Attack(quarry);
+            hunter.waypoints.Add(new Waypoint { at = new Vector3(26, 0, -36), attack = true });
+            var bearer = WorldBuilder.SpawnUnit(UnitKind.Worker, Faction.Player, new Vector3(34, 0, -44), "Bearer fixture");
+            var load = CorpseSystem.I.Create(UnitKind.Swordsman, Faction.Enemy, bearer.transform.position);
+            bearer.GetComponent<WorkerAgent>().Clean(load, CorpseAction.Carry);
+            load.Apply(CorpseAction.Carry);
+            SelectionController.I.Clear();
+            SelectionController.I.Select(hunter);
+            SelectionController.I.Select(bearer);
+            SelectionController.I.Assign(7);
+            int hunterId = hunter.id,
+                quarryId = quarry.id,
+                bearerId = bearer.id,
+                loadId = load.id;
+
             // Snapshot survives JSON, and applying it restores stocks, ownership, units and remains in place.
             var snapshot = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(SaveSystem.Capture()));
             int units = snapshot.units.Count,
@@ -390,6 +438,18 @@ namespace KingOrDeath
                     && Unit.All.Count == units
                     && CorpseSystem.I.remains.Count == remains,
                 "Save snapshot restores stocks, ownership, units and remains"
+            );
+            var hunterBack = Unit.Find(hunterId);
+            var bearerBack = Unit.Find(bearerId);
+            var fight = hunterBack ? hunterBack.GetComponent<CombatAgent>() : null;
+            var job = bearerBack ? bearerBack.GetComponent<WorkerAgent>() : null;
+            var group = SelectionController.I.groups[7];
+            Check(
+                fight && fight.target && fight.target.id == quarryId && fight.commanded
+                    && hunterBack.waypoints.Count == 1 && hunterBack.waypoints[0].attack
+                    && job && job.corpse && job.corpse.id == loadId && job.corpse.state == RemainsState.Carried
+                    && group != null && group.Count == 2 && group.Contains(hunterBack) && group.Contains(bearerBack),
+                "Save keeps unit ids: attack target, Shift queue, carried body and control group come back"
             );
         }
     }

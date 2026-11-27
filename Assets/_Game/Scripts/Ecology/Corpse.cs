@@ -23,6 +23,11 @@ namespace KingOrDeath
 
     public class Corpse : MonoBehaviour
     {
+        static int nextId = 1;
+
+        // Stable across save/load, like Unit.id, so a cleanup job keeps its body.
+        [System.NonSerialized]
+        public int id;
         public UnitKind kind;
         public Faction faction;
         public float diedAt;
@@ -32,6 +37,16 @@ namespace KingOrDeath
             state == RemainsState.Exposed ? 1
             : state == RemainsState.Hidden ? .25f
             : 0;
+
+        void Awake() => id = nextId++;
+
+        public void Restore(int saved)
+        {
+            if (saved <= 0)
+                return;
+            id = saved;
+            nextId = Mathf.Max(nextId, saved + 1);
+        }
 
         public void Apply(CorpseAction action, bool notify = true)
         {

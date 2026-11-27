@@ -54,7 +54,10 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="hud-card">
-                <ui:Label text="hud.threats" class="hud-caption" />
+                <ui:VisualElement class="hud-row hud-row--between">
+                    <ui:Label text="hud.threats" class="hud-caption" />
+                    <ui:Button name="lensButton" text="hud.lens" class="hud-button hud-button--tiny" tooltip="tip.lens" />
+                </ui:VisualElement>
                 <ui:VisualElement class="threat" tooltip="tip.wolves">
                     <ui:VisualElement class="threat-icon icon-unit_wolf" />
                     <ui:VisualElement class="threat-body">
@@ -178,8 +181,9 @@
                 <ui:VisualElement name="caravanControls">
                     <ui:VisualElement class="hud-meter hud-meter--cargo"><ui:VisualElement name="cargoFill" class="hud-meter-fill" /></ui:VisualElement>
                     <ui:VisualElement class="hud-row hud-row--gap">
-                        <ui:Button name="routePineButton" text="hud.route.pine" class="hud-button hud-button--grow" tooltip="tip.route" />
-                        <ui:Button name="routeEastButton" text="hud.route.east" class="hud-button hud-button--grow" tooltip="tip.route" />
+                        <ui:Button name="routeFrom" class="hud-button hud-button--grow route-end" tooltip="tip.routefrom" />
+                        <ui:Label text="›" class="route-arrow" picking-mode="Ignore" />
+                        <ui:Button name="routeTo" class="hud-button hud-button--grow route-end" tooltip="tip.routeto" />
                     </ui:VisualElement>
                     <ui:VisualElement class="hud-row hud-row--gap">
                         <ui:Button name="routeToggleButton" class="hud-button hud-button--grow" tooltip="tip.toggle" />
@@ -191,6 +195,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
+        <ui:VisualElement name="routeMenu" class="route-menu ornate hidden"><ui:VisualElement name="routeList" /></ui:VisualElement>
         <ui:VisualElement name="uiTip" class="hud-uitip hidden" picking-mode="Ignore">
             <ui:Label name="uiTipText" class="hud-small hud-wrap" picking-mode="Ignore" />
         </ui:VisualElement>

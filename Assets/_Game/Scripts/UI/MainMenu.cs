@@ -190,7 +190,7 @@ namespace KingOrDeath
         {
             SaveSystem.Pending = save;
             Show(loading);
-            root.Q<Label>("loadingTip").text = Loc.T("tip." + UnityEngine.Random.Range(1, 7));
+            root.Q<Label>("loadingTip").text = Loc.T("tip." + UnityEngine.Random.Range(1, 9));
             var op = SceneManager.LoadSceneAsync(gameScene);
             op.allowSceneActivation = false; // held at 90% until the screen has faded to black
             while (op.progress < .9f)

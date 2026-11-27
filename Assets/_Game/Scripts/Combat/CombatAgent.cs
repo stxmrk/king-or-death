@@ -11,10 +11,16 @@ namespace KingOrDeath
         public Unit target;
         public Vector3 rally;
         public bool hunting;
+
+        // Attack move (Unit.Move with attack): fight anything met while walking, then walk on to the goal.
+        public bool aggressive;
+        public Vector3 goal;
         Unit unit;
         float nextHit,
             nextThink;
-        bool commanded;
+
+        // An ordered target is chased anywhere; one picked up on its own is dropped when it gets away.
+        public bool commanded;
 
         void Awake()
         {
@@ -25,6 +31,7 @@ namespace KingOrDeath
         {
             target = victim;
             commanded = true;
+            aggressive = false;
         }
 
         public void ClearTarget()
@@ -39,7 +46,7 @@ namespace KingOrDeath
             {
                 nextThink = Time.time + .35f;
                 bool allowed = unit.kind != UnitKind.Wolf || hunting;
-                if (!target && allowed && (unit.Motor.Arrived || unit.faction != Faction.Player))
+                if (!target && allowed && (unit.Motor.Arrived || aggressive || unit.faction != Faction.Player))
                 {
                     float nearest = awareness;
                     foreach (var other in Unit.All)
@@ -69,6 +76,8 @@ namespace KingOrDeath
                     )
                         unit.Motor.Go(target.transform.position);
                 }
+                else if (aggressive && unit.Motor.destination != goal)
+                    unit.Motor.Go(goal); // the fight is over: back on the attack move
                 else if (
                     unit.faction == Faction.Enemy
                     && rally != Vector3.zero

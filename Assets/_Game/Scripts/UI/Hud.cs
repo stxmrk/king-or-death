@@ -81,6 +81,18 @@ namespace KingOrDeath
         VisualElement nextObjective;
         Label nextHint;
 
+        // Scent lens (L, the threat card, or any selected worker): clouds over smelling remains, countdowns on fresh
+        // ones, their pull toward the den and the pack's heading. Drawn by HudOverlay and HudMinimap.
+        public static bool ShowScent;
+        bool lens;
+        Button lensButton;
+        readonly List<Label> scentTimers = new List<Label>();
+
+        // Route editor: two store pickers opening a menu of stores.
+        Button routeFromButton, routeToButton;
+        VisualElement routeMenu;
+        bool routeMenuFrom;
+
         // Ground markers for right-click orders, drawn by HudOverlay.
         public static readonly List<(Vector3 at, float time, bool attack)> Orders = new List<(Vector3, float, bool)>();
 
@@ -121,6 +133,7 @@ namespace KingOrDeath
             GameSession.Announced -= Announce;
             Unit.Damaged -= OnDamaged;
             HoverUnit = null;
+            ShowScent = false;
             UiFx.SetCursor(null);
         }
 
@@ -284,6 +297,14 @@ namespace KingOrDeath
                 SelectionController.FocusCamera(SelectionController.Centroid(SelectionController.I.selected));
             };
             quickCaravan.clicked += SelectCaravan;
+            lensButton = root.Q<Button>("lensButton");
+            lensButton.clicked += ToggleLens;
+            wolfThreat.RegisterCallback<ClickEvent>(_ => ToggleLens());
+            routeFromButton = root.Q<Button>("routeFrom");
+            routeToButton = root.Q<Button>("routeTo");
+            routeMenu = root.Q("routeMenu");
+            routeFromButton.clicked += () => OpenRouteMenu(true);
+            routeToButton.clicked += () => OpenRouteMenu(false);
             BuildCommands();
             Wire();
             uiTip = root.Q("uiTip");
@@ -541,7 +562,14 @@ namespace KingOrDeath
                 else if (corpse)
                 {
                     hoverTitle.text = Loc.T("hover.remains");
-                    hoverMeta.text = Loc.T("remains." + corpse.state);
+                    // when it starts to smell, or how much the den smells it now
+                    float left = GameSession.I.config.scentDelay - (Time.time - corpse.diedAt),
+                        weight = EcologySystem.Weight(corpse);
+                    hoverMeta.text = Loc.T("remains." + corpse.state)
+                        + (corpse.Influence <= 0 ? ""
+                            : left > 0 ? " · " + Loc.F("hover.smellsin", Mathf.CeilToInt(left))
+                            : weight > 0 ? " · " + Loc.F("hover.scent", weight.ToString("0.00"))
+                            : " · " + Loc.T("hover.faraway"));
                     if (hasWorker)
                         kind = "interact";
                 }
@@ -691,8 +719,6 @@ namespace KingOrDeath
             );
             On("helpButton", () => help = !help);
             On("objectivesButton", () => showObjectives = !showObjectives);
-            On("routePineButton", () => Route(0));
-            On("routeEastButton", () => Route(1));
             On(
                 "routeToggleButton",
                 () =>
@@ -812,10 +838,123 @@ namespace KingOrDeath
                 NextIdleWorker();
             if (Input.GetKeyDown(KeyCode.Comma))
                 SelectCaravan();
+            if (Input.GetKeyDown(KeyCode.L))
+                ToggleLens();
+            ShowScent = lens || hasWorker;
+            lensButton.EnableInClassList("hud-button--on", ShowScent);
+            // a click anywhere else closes the route menu
+            if ((Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)) && !routeMenu.ClassListContains("hidden"))
+            {
+                var at = PointerPanel();
+                if (!routeMenu.worldBound.Contains(at) && !routeFromButton.worldBound.Contains(at) && !routeToButton.worldBound.Contains(at))
+                    Show(routeMenu, false);
+            }
             RefreshSelection(select);
             RefreshCommands();
             RefreshCaravan();
             RefreshWorld();
+            RefreshScentTimers();
+        }
+
+        void ToggleLens()
+        {
+            lens = !lens;
+            UiAudio.Play("ui_tab", .6f);
+        }
+
+        // Seconds until each fresh body starts to smell, under it, while the lens is on.
+        void RefreshScentTimers()
+        {
+            var cam = UnityEngine.Camera.main;
+            int used = 0;
+            if (ShowScent && cam && CorpseSystem.I)
+                foreach (var c in CorpseSystem.I.remains)
+                {
+                    if (!c || c.Influence <= 0)
+                        continue;
+                    float left = GameSession.I.config.scentDelay - (Time.time - c.diedAt);
+                    if (left <= 0 || cam.WorldToScreenPoint(c.transform.position).z <= 0)
+                        continue;
+                    if (used == scentTimers.Count)
+                    {
+                        var label = new Label { pickingMode = PickingMode.Ignore };
+                        label.AddToClassList("scent-timer");
+                        overlay.Add(label);
+                        scentTimers.Add(label);
+                    }
+                    var l = scentTimers[used++];
+                    var p = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, c.transform.position, cam);
+                    l.text = Loc.F("hud.secs", Mathf.CeilToInt(left));
+                    l.style.left = p.x - 16;
+                    l.style.top = p.y + 14;
+                    Show(l, true);
+                }
+            for (int i = used; i < scentTimers.Count; i++)
+                Show(scentTimers[i], false);
+        }
+
+        void OpenRouteMenu(bool from)
+        {
+            var route = Caravan();
+            bool open = !routeMenu.ClassListContains("hidden");
+            Show(routeMenu, false);
+            if (!route || open && routeMenuFrom == from)
+                return;
+            routeMenuFrom = from;
+            // rows go in an inner list so the menu keeps its corner ornaments
+            var list = routeMenu.Q("routeList");
+            list.Clear();
+            var caption = new Label(Loc.T(from ? "hud.from.title" : "hud.to.title"));
+            caption.AddToClassList("hud-caption");
+            list.Add(caption);
+            foreach (var (store, _) in storeTabs)
+            {
+                var s = store;
+                bool ours = s.owner == Faction.Player;
+                var row = new Button(() => PickRouteEnd(s, from));
+                row.AddToClassList("route-option");
+                SetOwnerClass(row, "store-tab--", s.owner);
+                row.EnableInClassList("route-option--on", s == (from ? route.source : route.destination));
+                row.EnableInClassList("route-option--off", !ours);
+                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                dot.AddToClassList("store-dot");
+                row.Add(dot);
+                var text = new VisualElement { pickingMode = PickingMode.Ignore };
+                text.AddToClassList("hud-grow");
+                var name = new Label(Loc.Name(s.title)) { pickingMode = PickingMode.Ignore };
+                name.AddToClassList("hud-small");
+                var meta = new Label(
+                    ours ? Loc.T("res." + route.resource) + ": " + s.Amount(route.resource) + " · " + Loc.T(s == GameSession.I.keep ? "store.keep" : "store.post")
+                        : Loc.T("faction." + s.owner) + " · " + Loc.T("hud.route.locked")
+                )
+                {
+                    pickingMode = PickingMode.Ignore,
+                };
+                meta.AddToClassList("hud-tiny");
+                text.Add(name);
+                text.Add(meta);
+                row.Add(text);
+                list.Add(row);
+            }
+            var anchor = (from ? routeFromButton : routeToButton).worldBound;
+            routeMenu.style.left = Mathf.Min(anchor.x, root.layout.width - 290);
+            routeMenu.style.bottom = root.layout.height - anchor.y + 6;
+            Show(routeMenu, true);
+        }
+
+        void PickRouteEnd(ResourceStore store, bool from)
+        {
+            Show(routeMenu, false);
+            var route = Caravan();
+            if (!route)
+                return;
+            if (store.owner != Faction.Player)
+            {
+                UiAudio.Play("ui_error");
+                GameSession.I.Notify(Loc.T("hud.n.route.capture"), true, store.transform.position);
+                return;
+            }
+            route.SetEnd(store, from);
         }
 
         void RefreshTop(GameSession session, bool paused)
@@ -989,10 +1128,13 @@ namespace KingOrDeath
             else
             {
                 selectionState.text =
-                    fighter && fighter.target ? Loc.T("state.fight") + " " + Loc.Name(fighter.target.title)
-                    : escort && escort.wagon ? Loc.T("state.escort")
-                    : u.Motor.Arrived ? Loc.T("state.idle")
-                    : Loc.T("state.move");
+                    (
+                        fighter && fighter.target ? Loc.T("state.fight") + " " + Loc.Name(fighter.target.title)
+                        : escort && escort.wagon ? Loc.T("state.escort")
+                        : u.Motor.Arrived ? Loc.T("state.idle")
+                        : fighter && fighter.aggressive ? Loc.T("state.attackmove")
+                        : Loc.T("state.move")
+                    ) + (u.waypoints.Count > 0 ? " · " + Loc.F("state.queue", u.waypoints.Count) : "");
                 selectionDetail.text = Loc.T("hud.sword.hint");
             }
         }
@@ -1052,6 +1194,7 @@ namespace KingOrDeath
             Show(caravanRoute, route);
             if (!route)
             {
+                Show(routeMenu, false);
                 caravanState.text = Loc.T("hud.caravan.lost");
                 return;
             }
@@ -1059,10 +1202,9 @@ namespace KingOrDeath
             caravanState.text =
                 RouteState(route) + " · " + route.cargo + " / " + capacity + " "
                 + Loc.T("res." + (route.cargo > 0 ? route.carriedResource : route.resource));
-            caravanRoute.text =
-                (route.source ? Loc.Name(route.source.title) : Loc.T("hud.no.source"))
-                + " › "
-                + (route.destination ? Loc.Name(route.destination.title) : Loc.T("hud.no.destination"));
+            caravanRoute.text = Loc.F("hud.delivered", GameSession.I.stats.delivered);
+            routeFromButton.text = (route.source ? Loc.Name(route.source.title) : Loc.T("hud.no.source")) + "  ▾";
+            routeToButton.text = (route.destination ? Loc.Name(route.destination.title) : Loc.T("hud.no.destination")) + "  ▾";
             cargoFill.style.width = Length.Percent(100f * route.cargo / capacity);
             routeToggleButton.text = Loc.T(route.paused ? "hud.resume" : "hud.stop");
             cargoButton.text = Loc.T("hud.cargo") + ": " + Loc.T("res." + route.resource);
@@ -1114,23 +1256,8 @@ namespace KingOrDeath
         void Halt()
         {
             foreach (var u in SelectionController.I.selected)
-            {
-                if (!u)
-                    continue;
-                var fighter = u.GetComponent<CombatAgent>();
-                if (fighter)
-                    fighter.ClearTarget();
-                var escort = u.GetComponent<EscortOrder>();
-                if (escort)
-                    escort.wagon = null;
-                var worker = u.GetComponent<WorkerAgent>();
-                if (worker)
-                    worker.Cancel();
-                var trade = u.GetComponent<TradeRoute>();
-                if (trade)
-                    trade.paused = true;
-                u.Motor.Stop();
-            }
+                if (u)
+                    u.Halt();
         }
 
         void Escort()
@@ -1141,8 +1268,10 @@ namespace KingOrDeath
             foreach (var s in SelectionController.I.selected)
             {
                 var e = s ? s.GetComponent<EscortOrder>() : null;
-                if (e)
-                    e.wagon = wagon.GetComponent<Unit>();
+                if (!e)
+                    continue;
+                s.Halt();
+                e.wagon = wagon.GetComponent<Unit>();
             }
             GameSession.I.Notify(Loc.T("hud.n.escort"));
         }
@@ -1157,13 +1286,6 @@ namespace KingOrDeath
             }
             else
                 GameSession.I.Notify(Loc.T("hud.n.recruit"), true);
-        }
-
-        void Route(int index)
-        {
-            var route = Caravan();
-            if (route && !route.SetRoute(GameSession.I.posts[index].store, GameSession.I.keep))
-                GameSession.I.Notify(Loc.T("hud.n.route.capture"), true);
         }
 
         void AssignCrew()
@@ -1199,20 +1321,66 @@ namespace KingOrDeath
         public static readonly Color Gold = new Color(.75f, .62f, .36f);
 
         // Circle on the ground, projected point by point so it matches the camera's tilt.
-        public static void WorldRing(Painter2D p, VisualElement e, UnityEngine.Camera cam, Vector3 at, float radius, Color c, float width)
+        public static void WorldRing(Painter2D p, VisualElement e, UnityEngine.Camera cam, Vector3 at, float radius, Color c, float width) =>
+            WorldArc(p, e, cam, at, radius, 1, c, width);
+
+        // Part of a ground circle, clockwise from north; fraction 1 is the whole ring.
+        public static void WorldArc(Painter2D p, VisualElement e, UnityEngine.Camera cam, Vector3 at, float radius, float fraction, Color c, float width)
         {
+            if (fraction <= 0)
+                return;
+            int n = Mathf.Max(2, Mathf.CeilToInt(24 * fraction));
             p.strokeColor = c;
             p.lineWidth = width;
             p.BeginPath();
-            for (int i = 0; i <= 24; i++)
+            for (int i = 0; i <= n; i++)
             {
-                float a = i * Mathf.PI * 2 / 24;
-                var w = at + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * radius;
-                var s = RuntimePanelUtils.CameraTransformWorldToPanel(e.panel, w, cam);
+                float a = Mathf.PI / 2 - i * fraction * Mathf.PI * 2 / n;
+                var s = RuntimePanelUtils.CameraTransformWorldToPanel(e.panel, at + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * radius, cam);
                 if (i == 0)
                     p.MoveTo(s);
                 else
                     p.LineTo(s);
+            }
+            p.Stroke();
+        }
+
+        public static void WorldDisc(Painter2D p, VisualElement e, UnityEngine.Camera cam, Vector3 at, float radius, Color c)
+        {
+            p.fillColor = c;
+            p.BeginPath();
+            for (int i = 0; i < 20; i++)
+            {
+                float a = i * Mathf.PI * 2 / 20;
+                var s = RuntimePanelUtils.CameraTransformWorldToPanel(e.panel, at + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * radius, cam);
+                if (i == 0)
+                    p.MoveTo(s);
+                else
+                    p.LineTo(s);
+            }
+            p.ClosePath();
+            p.Fill();
+        }
+
+        // Dashes marching from a to b, so a path reads as "going there".
+        public static void Dashed(Painter2D p, Vector2 a, Vector2 b, Color c, float width, float dash = 7, float gap = 5)
+        {
+            var d = b - a;
+            float length = d.magnitude;
+            if (length < 2)
+                return;
+            d /= length;
+            p.strokeColor = c;
+            p.lineWidth = width;
+            p.BeginPath();
+            for (float t = Time.unscaledTime * 14 % (dash + gap) - dash - gap; t < length; t += dash + gap)
+            {
+                float from = Mathf.Max(0, t),
+                    to = Mathf.Min(length, t + dash);
+                if (to <= from)
+                    continue;
+                p.MoveTo(a + d * from);
+                p.LineTo(a + d * to);
             }
             p.Stroke();
         }
@@ -1264,11 +1432,113 @@ namespace KingOrDeath
         }
     }
 
-    // Health bars and selection marks over units, drawn in panel space.
+    // Scent lens, order paths, selection marks and health bars over the world, drawn in panel space.
     [UxmlElement]
     public partial class HudOverlay : VisualElement
     {
+        public static readonly Color MoveLine = new Color(.55f, .9f, .7f),
+            AttackLine = new Color(.95f, .35f, .22f),
+            WorkLine = new Color(.86f, .72f, .42f),
+            Scent = new Color(.68f, .76f, .3f);
+
         public HudOverlay() => generateVisualContent += Draw;
+
+        Vector2 Panel(UnityEngine.Camera cam, Vector3 world) =>
+            RuntimePanelUtils.CameraTransformWorldToPanel(panel, new Vector3(world.x, .05f, world.z), cam);
+
+        // One leg of a unit's route: marching dashes and, at its end, a small ring.
+        void Leg(Painter2D p, UnityEngine.Camera cam, Vector3 from, Vector3 to, Color c, bool mark)
+        {
+            c.a = .6f;
+            HudDraw.Dashed(p, Panel(cam, from), Panel(cam, to), c, 1.5f);
+            if (!mark)
+                return;
+            c.a = .9f;
+            HudDraw.WorldRing(p, this, cam, new Vector3(to.x, .05f, to.z), .4f, c, 1.3f);
+        }
+
+        // Where each selected unit is headed: the current walk or fight, then its Shift queue.
+        void DrawPaths(Painter2D p, UnityEngine.Camera cam)
+        {
+            var select = SelectionController.I;
+            if (!select)
+                return;
+            int drawn = 0;
+            foreach (var u in select.selected)
+            {
+                // shortcut: paths of the first 60 selected units only, enough until armies grow past that
+                if (!u || drawn++ >= 60)
+                    continue;
+                var fighter = u.GetComponent<CombatAgent>();
+                var from = u.transform.position;
+                if (fighter && fighter.target)
+                {
+                    Leg(p, cam, from, fighter.target.transform.position, AttackLine, false);
+                    from = fighter.target.transform.position;
+                    if (fighter.aggressive)
+                    {
+                        Leg(p, cam, from, fighter.goal, AttackLine, true);
+                        from = fighter.goal;
+                    }
+                }
+                else if (!u.Motor.Arrived || u.Motor.blocked)
+                {
+                    var worker = u.GetComponent<WorkerAgent>();
+                    var trade = u.GetComponent<TradeRoute>();
+                    var c = fighter && fighter.aggressive ? AttackLine
+                        : worker && (worker.node || worker.corpse) || trade && !trade.paused ? WorkLine
+                        : MoveLine;
+                    Leg(p, cam, from, u.Motor.destination, c, true);
+                    from = u.Motor.destination;
+                }
+                foreach (var w in u.waypoints)
+                {
+                    Leg(p, cam, from, w.at, w.attack ? AttackLine : MoveLine, true);
+                    from = w.at;
+                }
+            }
+        }
+
+        // Clouds over smelling remains (fading with distance from the den), a filling ring on fresh ones, the
+        // scent drifting to the den and, while the pack hunts, its heading.
+        void DrawScent(Painter2D p, UnityEngine.Camera cam)
+        {
+            var session = GameSession.I;
+            var eco = EcologySystem.I;
+            if (!session || !eco || !CorpseSystem.I)
+                return;
+            var cfg = session.config;
+            float pulse = .5f + .5f * Mathf.Sin(Time.unscaledTime * 2.4f);
+            foreach (var c in CorpseSystem.I.remains)
+            {
+                if (!c || c.Influence <= 0)
+                    continue;
+                var at = new Vector3(c.transform.position.x, .05f, c.transform.position.z);
+                float age = Time.time - c.diedAt;
+                if (age < cfg.scentDelay)
+                {
+                    HudDraw.WorldRing(p, this, cam, at, 1.6f, new Color(1, 1, 1, .18f), 3);
+                    HudDraw.WorldArc(p, this, cam, at, 1.6f, age / cfg.scentDelay, new Color(Scent.r, Scent.g, Scent.b, .95f), 3);
+                    continue;
+                }
+                float weight = EcologySystem.Weight(c),
+                    strength = Mathf.Max(weight, c.Influence * .35f),
+                    radius = 2 + 3.4f * c.Influence + pulse * .5f;
+                for (int i = 3; i >= 1; i--)
+                    HudDraw.WorldDisc(p, this, cam, at, radius * i / 3, new Color(Scent.r, Scent.g, Scent.b, .13f * strength));
+                HudDraw.WorldRing(p, this, cam, at, radius, new Color(Scent.r, Scent.g, Scent.b, .75f * strength), 1.4f);
+                if (weight > 0)
+                    HudDraw.Dashed(p, Panel(cam, at), Panel(cam, session.den), new Color(Scent.r, Scent.g, Scent.b, .35f * weight), 1.2f, 4, 6);
+            }
+            // the den: a ring that fills toward the hunting threshold
+            float threshold = cfg.remainsThreshold * .65f;
+            var den = new Vector3(session.den.x, .05f, session.den.z);
+            var danger = eco.wolvesHunting ? AttackLine : Scent;
+            HudDraw.WorldRing(p, this, cam, den, 4, new Color(0, 0, 0, .45f), 4);
+            HudDraw.WorldArc(p, this, cam, den, 4, Mathf.Clamp01(eco.scent / Mathf.Max(threshold, .01f)), danger, 4);
+            if (eco.wolvesHunting)
+                HudDraw.Dashed(p, Panel(cam, den), Panel(cam, eco.center), new Color(danger.r, danger.g, danger.b, .8f), 2.2f, 10, 6);
+        }
 
         void Draw(MeshGenerationContext ctx)
         {
@@ -1276,6 +1546,9 @@ namespace KingOrDeath
             if (!cam || panel == null)
                 return;
             var p = ctx.painter2D;
+            if (Hud.ShowScent)
+                DrawScent(p, cam);
+            DrawPaths(p, cam);
             Hud.Orders.RemoveAll(o => Time.unscaledTime - o.time > .6f);
             foreach (var (at, time, attack) in Hud.Orders)
             {
@@ -1345,7 +1618,7 @@ namespace KingOrDeath
                 if (e.button == 1)
                 {
                     if (SelectionController.I && !PauseMenu.IsOpen && Time.timeScale > 0)
-                        SelectionController.I.MoveSelected(world);
+                        SelectionController.I.MoveSelected(world, e.shiftKey, e.ctrlKey);
                 }
                 else
                     SelectionController.FocusCamera(world);
@@ -1452,6 +1725,21 @@ namespace KingOrDeath
             if (session)
             {
                 Dot(p, session.den, 7, new Color(.3f, .3f, .28f));
+                var eco = EcologySystem.I;
+                if (Hud.ShowScent && eco)
+                {
+                    var s = HudOverlay.Scent;
+                    foreach (var c in CorpseSystem.I.remains)
+                    {
+                        float w = EcologySystem.Weight(c);
+                        if (w > 0)
+                            HudDraw.Disc(p, Map(c.transform.position), 3 + 4 * w, new Color(s.r, s.g, s.b, .35f));
+                    }
+                    var hunt = eco.wolvesHunting ? HudOverlay.AttackLine : s;
+                    HudDraw.Ring(p, Map(session.den), 6, hunt, 1.5f);
+                    if (eco.wolvesHunting)
+                        HudDraw.Dashed(p, Map(session.den), Map(eco.center), hunt, 1.5f, 4, 3);
+                }
                 foreach (var c in CorpseSystem.I.remains)
                     if (c && (c.state == RemainsState.Exposed || c.state == RemainsState.Hidden))
                         Dot(p, c.transform.position, 3, Remains);
