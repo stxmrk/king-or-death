@@ -121,6 +121,20 @@ def fbx(name: str, raw: str, tris: int, tex: int) -> None:
         os.remove(png)
 
 
+# Humanoids get a free skeleton and clips (tools/blender_rig.py); their views are drawn in an A-pose for it.
+RIG = {"worker": "worker", "swordsman": "melee", "archer": "archer", "ashen_raider": "melee"}
+
+
+def rig(name: str) -> None:
+    dst = os.path.join(OUT, name + ".fbx")
+    run = subprocess.run([BLENDER, "-b", "--python", os.path.join(ROOT, "tools", "blender_rig.py"), "--",
+                          dst, dst, "--kind", RIG[name]], capture_output=True, text=True)
+    lines = [l for l in run.stdout.splitlines() if l.startswith(("RIG", "SHELL"))]
+    if run.returncode or not any(l.startswith("RIGGED") for l in lines):
+        raise RuntimeError(f"{name}: rigging failed\n{run.stdout[-1500:]}\n{run.stderr[-1500:]}")
+    print("\n".join(lines), flush=True)
+
+
 def job(name: str, model: str, fbx_only: bool) -> None:
     plan_model, tris, tex = PLAN.get(name, ("trellis", 5000, 1024))
     model = model or plan_model
@@ -128,6 +142,8 @@ def job(name: str, model: str, fbx_only: bool) -> None:
     if not fbx_only:
         raw = generate(name, model)
     fbx(name, raw, tris, tex)
+    if name in RIG:
+        rig(name)
 
 
 def main() -> None:

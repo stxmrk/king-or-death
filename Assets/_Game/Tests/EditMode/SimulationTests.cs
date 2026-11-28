@@ -224,6 +224,30 @@ namespace KingOrDeath.Tests
         }
 
         [Test]
+        public void IdleFighterAnswersWhoeverHitsIt()
+        {
+            Unit Make(Faction f)
+            {
+                var go = new GameObject(f.ToString());
+                var u = go.AddComponent<Unit>();
+                u.faction = f;
+                u.health = u.maxHealth = 100;
+                go.AddComponent<UnitMotor>();
+                go.AddComponent<CombatAgent>();
+                return u;
+            }
+            var guard = Make(Faction.Player);
+            var archer = Make(Faction.Enemy);
+            guard.Damage(5, archer);
+            Assert.AreEqual(archer, guard.GetComponent<CombatAgent>().target, "out of sight but hitting us");
+            var busy = Make(Faction.Player);
+            var foe = Make(Faction.Enemy);
+            busy.GetComponent<CombatAgent>().target = foe;
+            busy.Damage(5, archer);
+            Assert.AreEqual(foe, busy.GetComponent<CombatAgent>().target, "a fighter in a fight keeps its foe");
+        }
+
+        [Test]
         public void RouteEndPickerSwapsAndWaitsForBothEnds()
         {
             var keep = Store(Vector3.zero, 10);

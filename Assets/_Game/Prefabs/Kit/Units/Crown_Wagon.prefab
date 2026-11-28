@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 4776910278088515192}
   - component: {fileID: 2478359922246450263}
   - component: {fileID: 8267360340096254812}
+  - component: {fileID: 4040247425852224102}
   - component: {fileID: 5246421463272601356}
   m_Layer: 0
   m_Name: Crown_Wagon
@@ -123,6 +124,20 @@ MonoBehaviour:
   outbound: 0
   state: ts.NoRoute
   escort: {fileID: 0}
+--- !u!114 &4040247425852224102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3776088243118475614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e70f809369e7ef1499cab5a0760722b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KingOrDeath::KingOrDeath.UnitAnimator
+  stride: 2.89
+  bob: 0.12
 --- !u!136 &5246421463272601356
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -23,6 +23,7 @@ namespace KingOrDeath
         public bool aggressive;
         public Vector3 goal;
         Unit unit;
+        UnitAnimator look;
         float nextHit,
             nextThink;
 
@@ -32,6 +33,7 @@ namespace KingOrDeath
         void Awake()
         {
             unit = GetComponent<Unit>();
+            look = GetComponent<UnitAnimator>();
         }
 
         public void Attack(Unit victim)
@@ -147,10 +149,12 @@ namespace KingOrDeath
             if (Time.time < nextHit)
                 return;
             nextHit = Time.time + interval;
+            if (look)
+                look.Attack();
             if (ranged)
-                Projectile.Shoot(transform.position + Vector3.up * 1.4f, victim, wall, damage);
+                Projectile.Shoot(transform.position + Vector3.up * 1.4f, victim, wall, damage, unit);
             else if (victim)
-                victim.Damage(damage);
+                victim.Damage(damage, unit);
             else
                 wall.Damage(damage);
             GameSession.I.Mark("battle");

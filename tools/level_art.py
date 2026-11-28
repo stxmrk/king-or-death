@@ -43,10 +43,14 @@ ASSET = (
 )
 CROWN = "Crown faction: teal cloth and banners with gold trim. "
 ASHEN = "Ashen faction: charred black timber, ash-grey cloth, rust-red banners, iron spikes. "
+# Characters are posed for automatic rigging (tools/blender_rig.py): straight front view, A-pose, hands and weapons
+# clear of the body, so a sword never fuses with a leg when the skin is weighed.
 UNIT = (
-    "Full-body game character standing upright in a relaxed neutral pose, feet apart, arms slightly away from the "
-    "body, facing the viewer, three-quarter front view. "
+    "Full-body game character in an A-pose for rigging, straight front view at eye level: standing upright, legs "
+    "apart, both arms held straight and spread down-outward at about 45 degrees, hands well clear of the hips, any "
+    "weapon held in the hand pointing down and outward away from the legs. "
 )
+CHARACTER = ASSET.replace("three-quarter front view from slightly above", "straight front view")
 TERRAIN = (
     "Seamless tileable hand-painted ground texture for a fantasy RTS terrain, seen straight from above, perfectly "
     "flat even lighting, no perspective, no horizon, no vignette, no objects casting shadows, stylized painterly "
@@ -114,7 +118,7 @@ VIEWS = {
     "wolf": "A stylized grey forest wolf standing on all fours, side three-quarter view, amber eyes.",
 }
 for name, subject in VIEWS.items():
-    JOBS["views/" + name + ".png"] = ("1:1", ASSET + subject)
+    JOBS["views/" + name + ".png"] = ("1:1", (CHARACTER if subject.startswith(UNIT) else ASSET) + subject)
 
 
 def seamless(path: str, size: int = 1024) -> None:

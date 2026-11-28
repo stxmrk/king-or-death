@@ -6,7 +6,8 @@ namespace KingOrDeath
     // still there. Archers and towers shoot these.
     public class Projectile : MonoBehaviour
     {
-        Unit unit;
+        Unit unit,
+            shooter;
         Building building;
         Vector3 from,
             to;
@@ -14,7 +15,7 @@ namespace KingOrDeath
             born,
             flight;
 
-        public static void Shoot(Vector3 from, Unit unit, Building building, float damage)
+        public static void Shoot(Vector3 from, Unit unit, Building building, float damage, Unit shooter = null)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             Destroy(go.GetComponent<Collider>());
@@ -24,6 +25,7 @@ namespace KingOrDeath
             var p = go.AddComponent<Projectile>();
             p.from = from;
             p.unit = unit;
+            p.shooter = shooter;
             p.building = building;
             p.damage = damage;
             p.born = Time.time;
@@ -48,7 +50,7 @@ namespace KingOrDeath
             if (t < 1)
                 return;
             if (unit)
-                unit.Damage(damage);
+                unit.Damage(damage, shooter);
             else if (building)
                 building.Damage(damage);
             Destroy(gameObject);

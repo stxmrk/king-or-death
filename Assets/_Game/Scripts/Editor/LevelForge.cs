@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEngine;
 
 namespace KingOrDeath.Editor
@@ -25,6 +27,7 @@ namespace KingOrDeath.Editor
         [MenuItem("KING OR DEATH/Forge level kit (prefabs, defs, catalog)")]
         public static void Forge()
         {
+            controllers.Clear();
             foreach (var d in new[] { Kit, Kit + "/Buildings", Kit + "/Units", Kit + "/Nature", Defs, Models + "/Materials", "Assets/_Game/Resources" })
                 Directory.CreateDirectory(d);
             AssetDatabase.Refresh();
@@ -173,9 +176,19 @@ namespace KingOrDeath.Editor
                 holder.transform.localScale = Vector3.one * size;
                 return holder;
             }
+            var controller = Animated(model);
+            if (controller)
+                fbx = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "/" + model + ".fbx"); // reimported
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
             PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             inst.transform.SetParent(holder.transform, false);
+            if (controller)
+            {
+                var animator = inst.GetComponent<Animator>() ? inst.GetComponent<Animator>() : inst.AddComponent<Animator>();
+                animator.runtimeAnimatorController = controller;
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            }
             var mat = MaterialFor(model, tint);
             foreach (var r in inst.GetComponentsInChildren<Renderer>())
             {
@@ -189,6 +202,84 @@ namespace KingOrDeath.Editor
             // stand on the ground, centred on the root
             inst.transform.localPosition -= new Vector3(b.center.x, b.min.y, b.center.z);
             return holder;
+        }
+
+        // A rigged model (tools/blender_rig.py) is imported as Generic with its takes as clips, and gets its own
+        // controller: Idle <-> Walk by Speed (paced by Pace), Work while Work is set, Attack from anywhere on the
+        // trigger. Null for a model without takes.
+        // one controller per model per forge run: two units sharing a model (Crown and Ashen archers) share it
+        static readonly Dictionary<string, AnimatorController> controllers = new Dictionary<string, AnimatorController>();
+
+        static AnimatorController Animated(string model)
+        {
+            if (controllers.TryGetValue(model, out var made) && made)
+                return made;
+            string path = Models + "/" + model + ".fbx";
+            var importer = AssetImporter.GetAtPath(path) as ModelImporter;
+            if (!importer || importer.importedTakeInfos.Length == 0)
+                return null;
+            var takes = importer.defaultClipAnimations;
+            foreach (var c in takes)
+            {
+                c.name = c.name.Contains("|") ? c.name.Substring(c.name.LastIndexOf('|') + 1) : c.name;
+                c.loopTime = c.name != "Attack";
+            }
+            importer.animationType = ModelImporterAnimationType.Generic;
+            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            importer.importAnimation = true;
+            importer.clipAnimations = takes;
+            importer.SaveAndReimport();
+            var clips = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__")).ToDictionary(c => c.name);
+            Directory.CreateDirectory(Kit + "/Units/Anim");
+            string controllerPath = Kit + "/Units/Anim/" + model + ".controller";
+            AssetDatabase.DeleteAsset(controllerPath);
+            var ctl = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            ctl.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            ctl.AddParameter("Pace", AnimatorControllerParameterType.Float);
+            ctl.AddParameter("Work", AnimatorControllerParameterType.Bool);
+            ctl.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            var sm = ctl.layers[0].stateMachine;
+            AnimatorState State(string name)
+            {
+                if (!clips.TryGetValue(name, out var clip))
+                    return null;
+                var s = sm.AddState(name);
+                s.motion = clip;
+                return s;
+            }
+            var idle = State("Idle");
+            var walk = State("Walk");
+            var work = State("Work");
+            var attack = State("Attack");
+            sm.defaultState = idle;
+            walk.speedParameter = "Pace";
+            walk.speedParameterActive = true;
+            void Go(AnimatorState from, AnimatorState to, AnimatorConditionMode mode, float threshold, string parameter)
+            {
+                var t = from.AddTransition(to);
+                t.hasExitTime = false;
+                t.duration = .12f;
+                t.AddCondition(mode, threshold, parameter);
+            }
+            Go(idle, walk, AnimatorConditionMode.Greater, .3f, "Speed");
+            Go(walk, idle, AnimatorConditionMode.Less, .3f, "Speed");
+            if (work)
+            {
+                Go(idle, work, AnimatorConditionMode.If, 0, "Work");
+                Go(walk, work, AnimatorConditionMode.If, 0, "Work");
+                Go(work, idle, AnimatorConditionMode.IfNot, 0, "Work");
+            }
+            var strike = sm.AddAnyStateTransition(attack);
+            strike.AddCondition(AnimatorConditionMode.If, 0, "Attack");
+            strike.duration = .06f;
+            strike.canTransitionToSelf = true;
+            var back = attack.AddTransition(idle);
+            back.hasExitTime = true;
+            back.exitTime = .92f;
+            back.duration = .1f;
+            AssetDatabase.SaveAssets();
+            controllers[model] = ctl;
+            return ctl;
         }
 
         static Bounds Bounds(GameObject go)
@@ -305,6 +396,7 @@ namespace KingOrDeath.Editor
                 if (faction == Faction.Player)
                     root.AddComponent<EscortOrder>();
             }
+            root.AddComponent<UnitAnimator>().stride = motor.speed * .85f;
             var col = root.AddComponent<CapsuleCollider>();
             col.height = beast ? 1.6f : size;
             col.radius = beast ? .9f : .55f;

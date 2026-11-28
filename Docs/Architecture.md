@@ -15,7 +15,8 @@ Generated content lives in the project, the generators in `tools/`:
 | Stingers, ambience, menu and match music | `Resources/Audio/sting_*`, `amb_*`, `music_*` | `tools/audio_gen.py suno` (kie.ai Suno V6) |
 | Narrator and advisor lines, EN and RU | `Resources/Audio/vo_<line>_<en|ru>.ogg` | `tools/audio_gen.py voice` (ElevenLabs v3 via kie.ai) |
 | Level references, terrain layers, object views | `Docs/Art/StoneFord/`, `Art/Terrain/*.png`, `tools/.art_src/views/` (local) | `tools/level_art.py` (GPT Image 2; terrain equalised, edge-blended, graded) |
-| Level models (24) | `Art/Models/<name>.fbx` + `.jpg` | `tools/model_gen.py` (Ranvik TRELLIS from the views) → `tools/blender_fbx.py` |
+| Level models (24) | `Art/Models/<name>.fbx` + `.jpg` | `tools/model_gen.py` (Ranvik TRELLIS from the views) → `tools/blender_fbx.py`; humanoids (A-pose views) → `tools/blender_rig.py`: skeleton fitted by proportions, bone-heat weights on a voxel shell (the finest that solves) copied to the mesh, Idle/Walk/Attack/Work keyed in world axes |
+| Unit animator controllers | `Prefabs/Kit/Units/Anim/<model>.controller` | `Editor/LevelForge.cs` (Generic import, Idle↔Walk by Speed, Walk paced by Pace, Work flag, Attack trigger from any state) |
 | Kit: prefabs, materials, building defs, unit catalog, terrain layers | `Prefabs/Kit/`, `Art/Models/Materials/`, `ScriptableObjects/Buildings/`, `Resources/UnitCatalog.asset`, `Art/Terrain/*.terrainlayer` | `Editor/LevelForge.cs` (re-runnable; prefab GUIDs stay) |
 | Stone Ford scene and terrain | `Scenes/StoneFord.unity`, `Levels/StoneFord/` | `Editor/LevelBuilder.cs` once, then hand-edited |
 
@@ -27,7 +28,8 @@ Audio is trimmed, faded and loudness-matched to OGG; music is imported as stream
 | Core | `GameSession`: match clock, speed, log (`Notify` with optional position), announcements, milestones, stats, victory/defeat, autosave. `SaveSystem`: JSON snapshots and thumbnails. Seeded authoring factories |
 | Camera | Pan (keys, middle mouse, screen edges), orbit, orthographic zoom, map focus |
 | Units | Unit identity/faction/health and the `Damaged` event; selection; movement; grid A* |
-| Combat | Units and buildings as targets, melee or ranged (`Projectile`), attack moves; `WarCamp` keeps a guard and sends growing waves at the keep |
+| Combat | Units and buildings as targets, melee or ranged (`Projectile` carries its shooter), attack moves; an idle fighter answers whoever hits it; `WarCamp` keeps a guard and sends growing waves at the keep |
+| Animation | `UnitAnimator` on kit units: drives the rig's clips from ground speed, `CombatAgent` blows and worker states (facing the work), or a procedural bob, lean and lunge for unrigged models |
 | Level | `Level`: bounds, terrain, water and ford depth, slope limit, shared stock, build menu; `Level.Height/Ground/Pick` give ground under any point (0 on the tutorial). `Story`: briefing and ordered objective beats with goals (build, population, stock, army, destroy, waves, milestone) and inspector events. `WaterFlow` |
 | Construction | `BuildingDef` assets; `Building` (footprint obstacle, or with a def: construction by workers, health, housing, passive income, training queue, tower arrows, razing). Placement ghost from the prefab model; territory/slope/evenness/cost validation; obstacle registration |
 | Economy | Stores (`ResourceStore.Pool` routes a level's stores into the town stock, `onlyOne` for lumber camps and quarries), finite nodes, `Forest` (terrain trees as wood via stand-in nodes, felling edits a runtime TerrainData copy), worker states: gather with hand-over to the next source, build, cleanup |

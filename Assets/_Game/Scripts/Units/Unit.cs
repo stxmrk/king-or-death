@@ -67,12 +67,19 @@ namespace KingOrDeath
             All.Remove(this);
         }
 
-        public void Damage(float value)
+        public void Damage(float value, Unit attacker = null)
         {
             Damaged?.Invoke(this, value);
             health = Mathf.Max(0, health - value);
             if (health > 0)
+            {
+                // a fighter with nothing to do answers whoever hit it, even an archer beyond its sight
+                var fighter = GetComponent<CombatAgent>();
+                if (attacker && fighter && fighter.enabled && !fighter.target && !fighter.building && IsHostile(attacker)
+                    && (Motor.Arrived || faction != Faction.Player))
+                    fighter.target = attacker;
                 return;
+            }
             if (kind == UnitKind.Wagon)
             {
                 GetComponent<TradeRoute>().DropCargo();
