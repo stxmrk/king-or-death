@@ -19,6 +19,7 @@ namespace KingOrDeath
             Destroy, // `building` razed
             Waves, // enemy waves beaten (WarCamp)
             Milestone, // a milestone set by other systems
+            Capture, // the outpost `post` is ours
         }
 
         [Serializable]
@@ -29,6 +30,7 @@ namespace KingOrDeath
             public string target = "house";
             public int count = 1;
             public Building building;
+            public Outpost post;
 
             [Tooltip("Headline (Loc key) when the beat is done; empty for none.")]
             public string announce;
@@ -77,6 +79,8 @@ namespace KingOrDeath
                     return army >= b.count;
                 case Goal.Destroy:
                     return !b.building || !b.building.Alive;
+                case Goal.Capture:
+                    return b.post && b.post.store.owner == Faction.Player;
                 case Goal.Waves:
                     var camp = FindAnyObjectByType<WarCamp>();
                     return camp && camp.wavesBeaten >= b.count;

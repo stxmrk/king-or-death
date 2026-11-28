@@ -21,7 +21,7 @@ namespace KingOrDeath.Editor
         // Model facing: degrees to turn the generated model so its front looks along +Z (set from the kit preview).
         public static readonly Dictionary<string, float> Yaw = new Dictionary<string, float>
         {
-            ["worker"] = 0, ["swordsman"] = 0, ["archer"] = 0, ["ashen_raider"] = 0, ["wolf"] = 0, ["wagon"] = 90,
+            ["worker"] = 0, ["swordsman"] = 0, ["archer"] = 0, ["ashen_raider"] = 0, ["wolf"] = 0, ["wagon"] = 90, ["palisade"] = 90,
         };
 
         [MenuItem("KING OR DEATH/Forge level kit (prefabs, defs, catalog)")]
@@ -111,8 +111,24 @@ namespace KingOrDeath.Editor
                 n.remaining = 150;
                 n.reach = 1.2f;
             });
+            // chapter I: the frontier
+            Prop("DeadTree", "dead_tree", 8, false, null);
+            Prop("Palisade", "palisade", 6, true, null, new Vector2(6, 1.4f));
+            Prop("Campfire", "campfire", 2.2f, true, null, new Vector2(2, 2));
+            Prop("Tent", "tent", 5, true, null, new Vector2(4.5f, 4.5f));
+            Prop("AshenTent", "ashen_tent", 5, true, null, new Vector2(4.5f, 4.5f));
+            Prop("Haystack", "haystack", 3, true, null, new Vector2(2.6f, 2.6f));
+            Prop("Well", "well", 3.4f, true, null, new Vector2(3, 3));
+            Prop("Crates", "crates", 3, true, null, new Vector2(2.6f, 2.6f));
+            Prop("Fence", "fence", 5, true, null, new Vector2(5, .8f));
+            Prop("LogPile", "log_pile", 3.5f, true, null, new Vector2(3, 2));
+            Prop("KingStatue", "king_statue", 7, true, null, new Vector2(4, 4), true);
+            Decor("Signpost", "signpost", 3, true);
+            Decor("Wheat", "wheat", 4, false);
+            BridgeKit("StoneBridge", "stone_bridge", 24);
+            OutpostKit();
 
-            foreach (var layer in new[] { ("grass", 12f), ("meadow", 12f), ("dirt", 10f), ("road", 6f), ("rock", 10f), ("sand", 8f), ("forest", 10f), ("field", 8f) })
+            foreach (var layer in new[] { ("grass", 12f), ("meadow", 12f), ("flowers", 12f), ("dirt", 10f), ("road", 6f), ("rock", 10f), ("sand", 8f), ("forest", 10f), ("field", 8f) })
                 TerrainLayerFor(layer.Item1, layer.Item2);
             WaterMaterial();
             AssetDatabase.SaveAssets();
@@ -408,12 +424,12 @@ namespace KingOrDeath.Editor
         }
 
         // Nature: trees (for terrain painting, no collider), obstacles with a footprint, or resource deposits.
-        static GameObject Prop(string name, string model, float size, bool obstacle, System.Action<ResourceNode> node, Vector2 footprint = default)
+        static GameObject Prop(string name, string model, float size, bool obstacle, System.Action<ResourceNode> node, Vector2 footprint = default, bool tall = false)
         {
             var root = new GameObject(name);
             bool tree = node == null && !obstacle;
             // tree foliage renders brighter than the muted terrain: tint it down
-            var holder = Model(root.transform, model, size, tree, tree ? new Color(.72f, .78f, .68f) : Color.white);
+            var holder = Model(root.transform, model, size, tree || tall, tree ? new Color(.72f, .78f, .68f) : Color.white);
             if (tree)
             {
                 // terrain trees need the renderer on the prefab itself: bake the holder into one mesh object
@@ -446,6 +462,83 @@ namespace KingOrDeath.Editor
             string path = Kit + "/Nature/" + name + ".prefab";
             SaveKit(root, path);
             return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        }
+
+        // Walkable dressing (a signpost, a wheat patch): the model alone, no footprint or collider.
+        static void Decor(string name, string model, float size, bool byHeight)
+        {
+            var root = new GameObject(name);
+            Model(root.transform, model, size, byHeight, Color.white);
+            SaveKit(root, Kit + "/Nature/" + name + ".prefab");
+        }
+
+        // A walkable bridge (Bridge): the model turned to span along Z, its lane and deck heights measured from the
+        // mesh: the highest surface in the middle of the width, in slices along the length.
+        static void BridgeKit(string name, string model, float length)
+        {
+            var root = new GameObject(name);
+            var holder = Model(root.transform, model, length, false, Color.white);
+            var b = Bounds(holder);
+            if (b.size.x > b.size.z)
+            {
+                holder.transform.localRotation = Quaternion.Euler(0, 90, 0) * holder.transform.localRotation;
+                b = Bounds(holder);
+            }
+            var points = new List<Vector3>();
+            foreach (var mf in holder.GetComponentsInChildren<MeshFilter>())
+                points.AddRange(mf.sharedMesh.vertices.Select(v => mf.transform.TransformPoint(v)));
+            // the lane stops short of the model's ends, which slope down into the ground
+            float lane = b.size.x * .15f,
+                half = b.extents.z * .9f;
+            var deck = new float[24];
+            float step = 2 * half / (deck.Length - 1);
+            for (int i = 0; i < deck.Length; i++)
+            {
+                float z = b.center.z - half + i * step;
+                var slice = points.Where(v => Mathf.Abs(v.x - b.center.x) < lane && Mathf.Abs(v.z - z) < step).ToList();
+                deck[i] = slice.Count > 0 ? slice.Max(v => v.y) : i > 0 ? deck[i - 1] : 0;
+            }
+            var bridge = root.AddComponent<Bridge>();
+            bridge.half = new Vector2(b.size.x * .3f, half);
+            bridge.deck = deck;
+            Debug.Log(name + " deck " + string.Join(" ", deck.Select(d => d.ToString("0.0"))) + " lane " + bridge.half);
+            SaveKit(root, Kit + "/Nature/" + name + ".prefab");
+        }
+
+        // A capturable post (Outpost): a flag pole with a pennant the owner's colour tints, in the capture circle,
+        // and the post's store beside it, which keeps its own stock until a caravan hauls it (ResourceStore.remote).
+        static void OutpostKit()
+        {
+            var root = new GameObject("Outpost");
+            var pole = Model(root.transform, "banner_pole", 7.5f, true, Color.white);
+            pole.name = "Pole";
+            float top = Bounds(pole).max.y;
+            const float cloth = 3.4f;
+            var pennant = Model(root.transform, "pennant", cloth, true, Color.white);
+            pennant.name = "Pennant";
+            // hangs from the crossbar, in front of the pole (the camera looks along +Z)
+            pennant.transform.localPosition = new Vector3(0, top - cloth - .25f, -.25f);
+            var store = new GameObject("Store");
+            store.transform.SetParent(root.transform, false);
+            store.transform.localPosition = new Vector3(10, 0, 0);
+            Model(store.transform, "storehouse", 8.4f, false, Color.white);
+            var building = store.AddComponent<Building>();
+            building.footprint = new Vector2(8, 8);
+            building.title = "storehouse";
+            building.owner = Faction.Neutral;
+            var col = store.AddComponent<BoxCollider>();
+            col.center = Vector3.up * 2.5f;
+            col.size = new Vector3(8, 5, 8);
+            var stock = store.AddComponent<ResourceStore>();
+            stock.owner = Faction.Neutral;
+            stock.remote = true;
+            stock.radius = 24;
+            stock.dockingDistance = 5.5f;
+            stock.wood = stock.stone = stock.food = 0;
+            var post = root.AddComponent<Outpost>();
+            post.store = stock;
+            post.flag = pennant.GetComponentInChildren<Renderer>();
+            SaveKit(root, Kit + "/Buildings/Outpost.prefab");
         }
 
         // One mesh in the root's space, saved as an asset (terrain tree prototypes must be a single renderer).

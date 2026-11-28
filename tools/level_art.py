@@ -7,6 +7,7 @@ that tools/model_gen.py turns into 3D models.
 
 Outputs:
     ref/*      -> Docs/Art/StoneFord/       style sheet, map overview (references for people, not imported)
+    frontier/* -> Docs/Art/Frontier/        map overview of the first level (chapter I)
     views/*    -> tools/.art_src/views/     one object per image on flat grey, input for model_gen.py
     terrain/*  -> Assets/_Game/Art/Terrain/ seamless 1024 px terrain layers (equalised, edge-blended)
     ui/*       -> Assets/_Game/Art/UI/      scenario and briefing art, same style as the menu
@@ -29,6 +30,7 @@ from art_gen import API, STYLE, call  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = {
     "ref/": os.path.join(ROOT, "Docs", "Art", "StoneFord"),
+    "frontier/": os.path.join(ROOT, "Docs", "Art", "Frontier"),
     "views/": os.path.join(ROOT, "tools", ".art_src", "views"),
     "terrain/": os.path.join(ROOT, "Assets", "_Game", "Art", "Terrain"),
     "ui/": os.path.join(ROOT, "Assets", "_Game", "Art", "UI"),
@@ -84,6 +86,17 @@ JOBS = {
     "terrain/sand.png": ("1:1", TERRAIN + "wet riverbank sand and small rounded pebbles, ochre and grey."),
     "terrain/forest.png": ("1:1", TERRAIN + "dark forest floor of pine needles, moss and fallen leaves."),
     "terrain/field.png": ("1:1", TERRAIN + "ploughed farm field, parallel furrows of dark tilled soil with young green shoots."),
+    "terrain/flowers.png": ("1:1", TERRAIN + "fresh spring meadow grass dotted with tiny white and pale blue wildflowers, soft green tones."),
+    # chapter I: the first frontier
+    "frontier/map_overview.png": ("1:1", "Top-down hand-painted map illustration of an original fantasy RTS level, a green "
+                                  "frontier valley in spring: a clear river runs from north to south east of the centre, "
+                                  "crossed by one arched stone bridge in the middle; on the west bank a grey stone keep "
+                                  "with a timber palisade, cottages, a well, golden fields and a road; a dense pine forest "
+                                  "with a small wooden outpost and a flag in the north-west; rocky grey hills with stone "
+                                  "outcrops in the south-west; on the east bank a second wooden outpost held by ash-grey "
+                                  "raiders with red banners and their tents beyond it; a dark wood with a wolf den in the "
+                                  "north-east; ancient ruins with a broken statue of a king in the south-east; low hills "
+                                  "round the edge, painterly, seen straight from above, no text, no labels."),
     "terrain/water.png": ("1:1", TERRAIN + "clear river water surface with soft painted ripples and light reflections, teal and blue."),
 }
 
@@ -116,6 +129,22 @@ VIEWS = {
     "archer": UNIT + CROWN + "A royal archer in a teal hood and gambeson holding a longbow, quiver on the back.",
     "ashen_raider": UNIT + ASHEN + "A grim raider in a dark iron helmet, ash-grey cloak and rust-red tabard, with an axe.",
     "wolf": "A stylized grey forest wolf standing on all fours, side three-quarter view, amber eyes.",
+    # chapter I props
+    "banner_pole": "A tall plain wooden flagpole set in a small cairn of grey stones, a short crossbar at the top, no flag, no cloth.",
+    "pennant": "A long swallow-tailed hanging cloth banner on a short wooden crossbar, plain undyed off-white linen with a thin gold border, no emblem, seen from the front.",
+    "palisade": "A straight section of a frontier palisade wall of sharpened upright logs lashed together, five logs wide, seen from the front.",
+    "campfire": "A campfire of burning logs inside a ring of stones with a small iron pot on a tripod.",
+    "tent": CROWN + "A small canvas army tent with teal and white stripes and a little pennant on the top.",
+    "ashen_tent": ASHEN + "A crude scout tent of patched grey hides stretched over charred poles, a red rag tied to the top.",
+    "haystack": "A round golden haystack with a wooden pitchfork leaning against it.",
+    "well": "A round village well of grey stones with a small wooden shingle roof, a winch and a bucket.",
+    "crates": "A stack of wooden crates, two barrels and a few grain sacks.",
+    "fence": "A straight section of a rustic wooden split-rail fence, three posts long, seen from the front.",
+    "signpost": "A wooden crossroads signpost with three blank arrow-shaped boards, no writing.",
+    "log_pile": "A neat stack of cut pine logs beside a chopping block with an axe stuck in it.",
+    "king_statue": "An ancient weathered stone statue of a crowned king with a sword on a cracked pedestal, moss and ivy, one arm broken off.",
+    "dead_tree": "A dead twisted leafless tree with grey bark and gnarled branches.",
+    "wheat": "A small patch of ripe golden wheat, a square bed of dense standing stalks.",
 }
 for name, subject in VIEWS.items():
     JOBS["views/" + name + ".png"] = ("1:1", (CHARACTER if subject.startswith(UNIT) else ASSET) + subject)
@@ -135,7 +164,7 @@ def seamless(path: str, size: int = 1024) -> None:
 
 # Colour, brightness per terrain layer: the raw renders are brighter and more saturated than the muted
 # dark-fantasy palette of the map reference (Docs/Art/StoneFord/map_overview.png).
-GRADE = {"grass": (.55, .78), "meadow": (.55, .8), "water": (.6, .72), "forest": (.85, .9), "field": (.8, .9),
+GRADE = {"grass": (.55, .78), "meadow": (.55, .8), "flowers": (.55, .78), "water": (.6, .72), "forest": (.85, .9), "field": (.8, .9),
          "dirt": (.8, .9), "sand": (.75, .9), "road": (.85, .95), "rock": (.85, .95)}
 
 

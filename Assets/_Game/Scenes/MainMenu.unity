@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51900a01c5ffc894c8ed9d8ceede727b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: KingOrDeath::KingOrDeath.MainMenu
-  gameScene: Prototype_01
+  gameScene: Frontier
 --- !u!114 &818521478
 MonoBehaviour:
   m_ObjectHideFlags: 0

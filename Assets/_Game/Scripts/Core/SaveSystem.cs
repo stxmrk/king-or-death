@@ -184,7 +184,8 @@ namespace KingOrDeath
                 try
                 {
                     var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(file));
-                    if (data != null && data.version == 1)
+                    // a save of a map no longer in the game (the old flat tutorial) cannot be loaded
+                    if (data != null && data.version == 1 && !string.IsNullOrEmpty(data.scene) && Application.CanStreamedLevelBeLoaded(data.scene))
                         slots.Add(new Slot { id = Path.GetFileNameWithoutExtension(file), data = data });
                 }
                 catch (Exception e)

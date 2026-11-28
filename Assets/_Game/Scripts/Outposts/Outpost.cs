@@ -2,8 +2,11 @@ using UnityEngine;
 
 namespace KingOrDeath
 {
+    // A capturable post: soldiers standing in the circle round the flag take its store (and the building it sits
+    // in) for their side. The flag cloth is tinted with the owner's colour.
     public class Outpost : MonoBehaviour
     {
+        static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         public ResourceStore store;
         public float progress;
         public Faction challenger = Faction.Neutral;
@@ -19,14 +22,21 @@ namespace KingOrDeath
             Tick(.2f);
         }
 
+        void Start() => ShowOwner();
+
         public void ShowOwner()
         {
-            if (flag)
-                flag.sharedMaterial = ModelFactory.Material(
-                    store.owner == Faction.Player ? ModelFactory.Teal
-                        : store.owner == Faction.Enemy ? ModelFactory.Red
-                        : ModelFactory.Gold
-                );
+            var building = store.GetComponent<Building>();
+            if (building)
+                building.owner = store.owner;
+            if (!flag)
+                return;
+            var block = new MaterialPropertyBlock();
+            // brighter than the palette: the tint multiplies a pale cloth texture
+            block.SetColor(BaseColor, store.owner == Faction.Player ? new Color(.25f, .78f, .8f)
+                : store.owner == Faction.Enemy ? new Color(.9f, .24f, .18f)
+                : new Color(.9f, .86f, .74f));
+            flag.SetPropertyBlock(block);
         }
 
         public void Tick(float dt)

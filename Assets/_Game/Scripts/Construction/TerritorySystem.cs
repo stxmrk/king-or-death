@@ -40,7 +40,7 @@ namespace KingOrDeath
             for (float z = -size.y / 2; z <= size.y / 2 + .01f; z += 2)
             {
                 var q = p + new Vector3(x, 0, z);
-                if (!NavGrid.I.Walkable(q))
+                if (!NavGrid.I.Walkable(q) || Bridge.On(q))
                     return false;
                 float h = Level.Height(q);
                 low = Mathf.Min(low, h);
@@ -63,7 +63,7 @@ namespace KingOrDeath
             reason = Loc.F("pl.cost", Loc.Name(store.title));
             if (store.Amount(ResourceKind.Wood) < wood || store.Amount(ResourceKind.Stone) < stone || store.Amount(ResourceKind.Food) < food)
                 return false;
-            reason = Level.I && Level.I.sharedStock ? Loc.T("pl.town") : Loc.F("pl.from", Loc.Name(store.title));
+            reason = Level.I && Level.I.sharedStock && !store.remote ? Loc.T("pl.town") : Loc.F("pl.from", Loc.Name(store.title));
             return true;
         }
     }

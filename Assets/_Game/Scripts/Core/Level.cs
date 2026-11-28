@@ -3,8 +3,8 @@ using UnityEngine;
 namespace KingOrDeath
 {
     // The map of a level scene, edited in the inspector: playable bounds, the terrain under them, water and slope
-    // limits, economy rules and the build menu. Scenes without a Level are the flat 128 x 96 m tutorial
-    // (river from NavGrid.River, ground at y = 0).
+    // limits, economy rules and the build menu. Scenes without a Level (edit-mode tests) are a flat 128 x 96 m map
+    // with a river from NavGrid.River and ground at y = 0.
     [DefaultExecutionOrder(-100)]
     public class Level : MonoBehaviour
     {
@@ -48,9 +48,15 @@ namespace KingOrDeath
 
         public static Rect Bounds => I ? I.bounds : Legacy;
 
-        // Ground height under a point: the terrain's, or 0 on the flat tutorial map.
-        public static float Height(Vector3 p) =>
-            I && I.terrain ? I.terrain.SampleHeight(p) + I.terrain.transform.position.y : 0;
+        // Ground height under a point: the terrain's (0 without a level), or a bridge deck above it.
+        public static float Height(Vector3 p)
+        {
+            float h = I && I.terrain ? I.terrain.SampleHeight(p) + I.terrain.transform.position.y : 0;
+            foreach (var b in Bridge.All)
+                if (b.Deck(p, out var deck) && deck > h)
+                    h = deck;
+            return h;
+        }
 
         public static Vector3 Ground(Vector3 p) => new Vector3(p.x, Height(p), p.z);
 

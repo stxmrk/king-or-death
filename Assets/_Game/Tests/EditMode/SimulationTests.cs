@@ -58,6 +58,18 @@ namespace KingOrDeath.Tests
             Assert.IsNull(grid.Path(new Vector3(-20, 0, 20), new Vector3(30, 0, 20)));
         }
 
+        // A path to a blocked cell (a tree trunk) ends on the open neighbour nearest the target, not a far corner.
+        [Test]
+        public void PathToBlockedCellEndsBesideIt()
+        {
+            var target = NavGrid.Center(NavGrid.CellAt(new Vector3(-30, 0, 30)));
+            grid.Block(target, new Vector2(.5f, .5f));
+            var path = grid.Path(new Vector3(-50, 0, 30), target + new Vector3(.8f, 0, .9f));
+            Assert.IsNotNull(path);
+            var last = path[path.Count - 1];
+            Assert.LessOrEqual(new Vector2(last.x - target.x, last.z - target.z).magnitude, NavGrid.Cell + .01f);
+        }
+
         [TestCase(1)]
         [TestCase(5)]
         [TestCase(8)]

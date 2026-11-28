@@ -1403,11 +1403,12 @@ namespace KingOrDeath
             var panel = root.panel;
             foreach (var (post, tag, text, fill) in postTags)
             {
-                var world = post.transform.position + Vector3.up * 6;
+                // the tag sits above the flag, so the pennant's colour stays in sight
+                var world = post.flag ? post.flag.bounds.center + Vector3.up * (post.flag.bounds.extents.y + .8f) : post.transform.position + Vector3.up * 6;
                 Show(tag, cam.WorldToScreenPoint(world).z > 0);
                 var p = RuntimePanelUtils.CameraTransformWorldToPanel(panel, world, cam);
                 tag.style.left = p.x - 75;
-                tag.style.top = p.y;
+                tag.style.top = p.y - tag.resolvedStyle.height;
                 text.text = Loc.Name(post.store.title) + " · " + Loc.T("faction." + post.store.owner);
                 fill.style.width = Length.Percent(post.progress * 100);
                 tag.EnableInClassList("post-tag--contested", post.contested);
@@ -1977,8 +1978,9 @@ namespace KingOrDeath
                     HudDraw.Ring(p, Map(e.where.Value), 3 + age % 1 * 12, col, 1.6f);
                 }
             }
-            if (!Level.I)
-                foreach (var s in UnityEngine.Object.FindObjectsByType<ResourceStore>())
+            // stores without a building square: every store on the flat map, outposts on a level
+            foreach (var s in UnityEngine.Object.FindObjectsByType<ResourceStore>())
+                if (!Level.I || s.remote)
                     Dot(p, s.transform.position, 9, s.owner == Faction.Player ? HudDraw.Gold : s.owner == Faction.Enemy ? Ashen : Color.white);
             var r = contentRect;
             var area = Level.Bounds;

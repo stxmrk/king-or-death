@@ -12,6 +12,9 @@ namespace KingOrDeath
         public float radius;
         public float dockingDistance = 5;
 
+        [Tooltip("An outpost's store keeps its own stock even where the town shares one: goods reach the town by caravan.")]
+        public bool remote;
+
         [Tooltip("Takes only the accepted resource (a lumber camp, a quarry).")]
         public bool onlyOne;
         public ResourceKind accepts;
@@ -26,7 +29,7 @@ namespace KingOrDeath
             if (g && g.keep && g.keep.owner == f && g.keep.isActiveAndEnabled)
                 return g.keep;
             foreach (var s in FindObjectsByType<ResourceStore>())
-                if (s.owner == f && s.isActiveAndEnabled && !s.onlyOne)
+                if (s.owner == f && s.isActiveAndEnabled && !s.onlyOne && !s.remote)
                     return s;
             return null;
         }
@@ -36,7 +39,7 @@ namespace KingOrDeath
         {
             get
             {
-                if (!Level.I || !Level.I.sharedStock)
+                if (!Level.I || !Level.I.sharedStock || remote)
                     return this;
                 var main = Main(owner);
                 return main ? main : this;

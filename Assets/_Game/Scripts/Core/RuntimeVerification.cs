@@ -57,16 +57,58 @@ namespace KingOrDeath
                 yield return null;
         }
 
+        // Nearest walkable ground to p: fixtures stand where units can, wherever the map's trees and walls are.
+        static Vector3 Open(Vector3 p)
+        {
+            for (float r = 0; r < 30; r++)
+                for (int a = 0; a < (r == 0 ? 1 : 16); a++)
+                {
+                    var q = p + Quaternion.Euler(0, a * 22.5f, 0) * Vector3.forward * r;
+                    if (NavGrid.I.Walkable(q))
+                        return Level.Ground(q);
+                }
+            return Level.Ground(p);
+        }
+
+        static float Flat(Vector3 a, Vector3 b) => new Vector2(a.x - b.x, a.z - b.z).magnitude;
+
+        // A site for def near the keep that placement accepts, found by walking round it.
+        static bool Site(BuildingDef def, out Vector3 site, out string why)
+        {
+            why = "";
+            for (int i = 0; i < 120; i++)
+            {
+                site = GameSession.I.keep.transform.position + Quaternion.Euler(0, i * 37, 0) * Vector3.forward * (12 + i % 10 * 3);
+                if (TerritorySystem.Valid(site, def, out _, out why))
+                    return true;
+            }
+            site = default;
+            return false;
+        }
+
+        static int Army()
+        {
+            int n = 0;
+            foreach (var u in Unit.All)
+                n += u && u.faction == Faction.Player && u.Soldier ? 1 : 0;
+            return n;
+        }
+
+        // The checks run on the first level (The First Frontier) and find their places from the scene: the keep,
+        // the two posts, the bridge and the den, so hand edits of the map keep them valid.
         IEnumerator Run()
         {
             var g = GameSession.I;
-            var post = g.posts[0];
+            var level = Level.I;
+            var pineward = g.posts[0];
+            var eastwatch = g.posts[1];
+            var keep = g.keep.transform.position;
             var soldiers = new List<Unit>();
             var workers = new List<WorkerAgent>();
             TradeRoute route = null;
             foreach (var u in Unit.All)
             {
-                if (u.faction == Faction.Player && u.kind == UnitKind.Swordsman)
+                if (u.faction == Faction.Player && u.Soldier)
                     soldiers.Add(u);
                 if (u.faction == Faction.Player && u.kind == UnitKind.Worker)
                     workers.Add(u.GetComponent<WorkerAgent>());
@@ -74,8 +116,8 @@ namespace KingOrDeath
                     route = u.GetComponent<TradeRoute>();
             }
             Check(
-                soldiers.Count == 8 && workers.Count == 4 && route,
-                "Scene contains initial army, workers and wagon"
+                level && soldiers.Count >= 8 && workers.Count >= 4 && route && eastwatch.store.owner == Faction.Enemy,
+                "Level opens with the vanguard, workers, caravan and an Ashen-held post"
             );
             Vector2 min = new Vector2(float.MaxValue, float.MaxValue),
                 max = new Vector2(float.MinValue, float.MinValue);
@@ -88,247 +130,216 @@ namespace KingOrDeath
             }
             SelectionController.I.BeginSelection(min - Vector2.one * 10);
             SelectionController.I.EndSelection(max + Vector2.one * 10, false);
-            Check(
-                SelectionController.I.selected.Count == 4,
-                "Drag rectangle selects all four workers"
-            );
+            Check(SelectionController.I.selected.Count == workers.Count, "Drag rectangle selects all the workers");
             SelectionController.I.Clear();
-            var path = NavGrid.I.Path(new Vector3(-1, 0, 20), new Vector3(20, 0, 20));
-            bool bridge = path != null;
-            bool crossed = false;
+
+            // The river is crossed only by the bridge, whose deck carries walkers above the water.
+            var bridge = Bridge.All[0];
+            var west = Open(bridge.transform.TransformPoint(new Vector3(0, 0, -bridge.half.y - 14)) + Vector3.forward * 18);
+            var east = Open(bridge.transform.TransformPoint(new Vector3(0, 0, bridge.half.y + 14)) + Vector3.back * 18);
+            var path = NavGrid.I.Path(west, east);
+            bool dry = path != null,
+                crossed = false;
             if (path != null)
                 foreach (var p in path)
                 {
-                    bridge &= !NavGrid.River(p);
-                    if (p.x > 5 && p.x < 13 && Mathf.Abs(p.z + 5) <= 4)
-                        crossed = true;
+                    crossed |= bridge.Covers(p);
+                    dry &= !level.Water(p);
                 }
-            Check(bridge && crossed, "A* crosses river exclusively through bridge");
+            Check(dry && crossed, "A* crosses the river only by the bridge");
+            var walker = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, west, "Bridge walker");
+            walker.Move(east);
+            bool onDeck = false;
+            float end = Time.time + 40;
+            while (Time.time < end && Flat(walker.transform.position, east) > 2)
+            {
+                var at = walker.transform.position;
+                float bed = level.terrain.SampleHeight(at) + level.terrain.transform.position.y;
+                onDeck |= bridge.Covers(at) && bed < level.waterLevel && at.y > level.waterLevel + .5f;
+                yield return null;
+            }
+            Check(onDeck && Flat(walker.transform.position, east) <= 2, "A soldier walks over the bridge deck, above the water");
+            walker.gameObject.SetActive(false);
+            Destroy(walker.gameObject);
+
             foreach (var u in soldiers)
-                u.Move(
-                    post.transform.position + new Vector3(UnityEngine.Random.Range(-3f, 3f), 0, -2)
-                );
-            yield return Until(() => post.store.owner == Faction.Player, 50);
+                u.Move(pineward.transform.position + new Vector3(UnityEngine.Random.Range(-3f, 3f), 0, UnityEngine.Random.Range(-3f, 3f)));
+            yield return Until(() => pineward.store.owner == Faction.Player, 60);
+            Check(pineward.store.owner == Faction.Player, "Soldiers walk to the flag and capture Pineward");
+            yield return Until(() => g.milestones.Contains("fr_pineward"), 3);
             Check(
-                post.store.owner == Faction.Player,
-                "Soldiers walk to flag and capture neutral post"
+                g.milestones.Contains("fr_pineward") && pineward.store.GetComponent<Building>().owner == Faction.Player,
+                "Story: taking Pineward completes the first objective and the post's store changes hands"
             );
-            var contest = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Enemy,
-                post.transform.position,
-                "Contesting fixture"
-            );
-            post.progress = .3f;
-            post.Tick(.5f);
-            Check(
-                post.contested && Mathf.Abs(post.progress - .3f) < .001f,
-                "Opposing soldiers freeze contested capture progress"
-            );
+            var contest = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, pineward.transform.position, "Contesting fixture");
+            pineward.progress = .3f;
+            pineward.Tick(.5f);
+            Check(pineward.contested && Mathf.Abs(pineward.progress - .3f) < .001f, "Opposing soldiers freeze contested capture progress");
             contest.gameObject.SetActive(false);
             Destroy(contest.gameObject);
-            post.progress = 0;
+            pineward.progress = 0;
             yield return null;
+
             Check(
-                !TerritorySystem.Valid(new Vector3(55, 0, -35), out _, out _),
+                !TerritorySystem.Valid(g.den, out _, out var outside) && outside == Loc.T("pl.outside"),
                 "Building rejected outside territory"
             );
-            var buildPoint = new Vector3(-36, 0, -34);
-            bool canBuild = TerritorySystem.Valid(buildPoint, out var local, out var why);
-            Check(canBuild, "Valid placement inside keep territory: " + why);
+            BuildingDef Def(string id) => Array.Find(level.buildings, d => d && d.id == id);
+            var houseDef = Def("house");
+            bool canBuild = Site(houseDef, out var site, out var why);
+            Check(canBuild, "Valid house site inside the keep's territory: " + why);
+            int room = Building.Housing(Faction.Player);
             float radius = g.keep.radius;
-            if (canBuild && local.Spend(50, 20))
+            Building house = null;
+            if (canBuild && g.keep.Spend(houseDef.wood, houseDef.stone, houseDef.food))
             {
-                ModelFactory.House("Verification house", buildPoint).AddComponent<Building>();
-                NavGrid.I.Rebuild();
+                house = BuildingPlacement.Found(houseDef, site);
+                workers[2].Build(house);
+                workers[3].Build(house);
             }
-            Check(g.keep.radius == radius, "Ordinary house does not extend territory");
-            ResourceNode tree = null;
-            float nearest = float.MaxValue;
-            foreach (var n in FindObjectsByType<ResourceNode>())
-            {
-                float d = Vector3.Distance(n.transform.position, post.store.Dock);
-                if (n.resource == ResourceKind.Wood && d < nearest)
-                {
-                    nearest = d;
-                    tree = n;
-                }
-            }
-            int keepBefore = g.keep.wood;
+            yield return Until(() => house && house.Finished, 60);
+            Check(
+                house && house.Finished && Building.Housing(Faction.Player) == room + houseDef.housing && g.keep.radius == radius,
+                "Workers raise a house: room for five more, territory unchanged"
+            );
+
+            // Pinewood timber goes to Pineward's own store; the caravan hauls it home.
+            var tree = Forest.I.Stand(pineward.store.Dock, 40);
+            int keepWood = g.keep.wood;
             workers[0].Gather(tree);
             workers[1].Gather(tree);
-            yield return Until(() => post.store.wood >= 16, 65);
-            Check(post.store.wood >= 16, "Workers harvest and physically deposit at post");
-            Check(g.keep.wood == keepBefore, "Harvest does not teleport into main keep");
-            route.SetRoute(post.store, g.keep);
-            yield return Until(() => route.Delivered > 0, 100);
+            yield return Until(() => pineward.store.wood >= 16, 80);
             Check(
-                route.Delivered > 0 && g.keep.wood > keepBefore,
-                "Caravan loads, travels and unloads at keep"
+                tree && pineward.store.wood >= 16,
+                "Workers fell a Pinewood tree and deposit at Pineward"
+                    + (tree ? " (" + pineward.store.wood + " wood, tree " + Flat(tree.transform.position, pineward.store.Dock).ToString("0") + " m from the store, workers " + workers[0].state + ", " + workers[1].state + ")" : " (no tree)")
+            );
+            Check(g.keep.wood == keepWood, "A post keeps its own stock: the harvest does not reach the town");
+            route.SetRoute(pineward.store, g.keep);
+            yield return Until(() => route.Delivered > 0, 120);
+            Check(route.Delivered > 0 && g.keep.wood > keepWood, "Caravan hauls the post's timber to the keep");
+            yield return Until(() => g.milestones.Contains("fr_caravan"), 3);
+            Check(
+                g.milestones.Contains("fr_timber") && g.milestones.Contains("fr_caravan"),
+                "Story: the timber and caravan objectives follow in order"
             );
             route.Toggle();
             foreach (var w in workers)
                 w.Cancel();
-            int reservedWood = post.store.wood;
-            post.store.wood = 0;
-            route.SetRoute(post.store, g.keep);
+            int reservedWood = pineward.store.wood;
+            pineward.store.wood = 0;
+            route.SetRoute(pineward.store, g.keep);
             yield return Until(() => route.state == "ts.Waiting" && route.resource == ResourceKind.Wood, 60);
             Check(
                 route.state == "ts.Waiting" && route.resource == ResourceKind.Wood && route.cargo == 0,
                 "Empty source makes caravan wait without creating cargo"
             );
-            post.store.wood = reservedWood + 8;
+            pineward.store.wood = reservedWood + 8;
             yield return Until(() => route.cargo > 0, 5);
             Check(route.cargo > 0, "Caravan resumes loading when source receives stock");
-            var guard = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Player,
-                route.transform.position + new Vector3(-14, 0, 0),
-                "Verification escort"
-            );
+            var guard = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, Open(route.transform.position + new Vector3(-14, 0, 0)), "Verification escort");
             guard.GetComponent<EscortOrder>().wagon = route.GetComponent<Unit>();
-            yield return Until(
-                () => Vector3.Distance(guard.transform.position, route.transform.position) < 6,
-                15
-            );
-            Check(
-                Vector3.Distance(guard.transform.position, route.transform.position) < 6,
-                "Escort order makes a swordsman follow the caravan"
-            );
+            yield return Until(() => Flat(guard.transform.position, route.transform.position) < 6, 15);
+            Check(Flat(guard.transform.position, route.transform.position) < 6, "Escort order makes a swordsman follow the caravan");
             guard.gameObject.SetActive(false);
             Destroy(guard.gameObject);
             route.Toggle();
-            // Actual melee between two units, followed by ecological tick and physical cleanup.
-            var ally = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Player,
-                new Vector3(25, 0, 21),
-                "Verification defender"
-            );
-            var enemy = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Enemy,
-                new Vector3(27, 0, 21),
-                "Verification raider"
-            );
+
+            // Barracks train soldiers from the town stock.
+            var barracksDef = Def("barracks");
+            Building barracks = null;
+            if (Site(barracksDef, out var yard, out _))
+            {
+                barracks = BuildingPlacement.Found(barracksDef, yard);
+                barracks.progress = 1;
+                barracks.health = barracksDef.health;
+                barracks.Refresh();
+            }
+            int army = Army();
+            string refused = barracks ? barracks.Train(UnitKind.Swordsman) : "no site";
+            yield return Until(() => Army() > army, 40);
+            Check(refused == null && Army() > army, "Barracks train a swordsman from the town stock" + (refused == null ? "" : " (" + refused + ")"));
+
+            // Actual melee between two units near the den, followed by ecological tick and physical cleanup.
+            var arena = Open(g.den + (keep - g.den).normalized * 30);
+            var ally = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, arena, "Verification defender");
+            var enemy = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(arena + Vector3.right * 2), "Verification raider");
             enemy.health = 10;
             ally.GetComponent<CombatAgent>().Attack(enemy);
             int corpsesBefore = CorpseSystem.I.remains.Count;
             yield return Until(() => CorpseSystem.I.remains.Count > corpsesBefore, 10);
-            Check(
-                CorpseSystem.I.remains.Count > corpsesBefore,
-                "Melee damage kills unit and leaves persistent corpse"
-            );
-            var second = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Enemy,
-                new Vector3(25, 0, 22),
-                "Second raider"
-            );
+            Check(CorpseSystem.I.remains.Count > corpsesBefore, "Melee damage kills unit and leaves persistent corpse");
+            var second = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(arena + Vector3.forward), "Second raider");
             second.Damage(999);
             yield return new WaitForSeconds(g.config.scentDelay + g.config.ecologyInterval + 2);
-            Check(
-                GetComponent<EcologySystem>().wolvesHunting,
-                "Aged remains attract existing wolves from den"
-            );
+            Check(GetComponent<EcologySystem>().wolvesHunting, "Aged remains attract existing wolves from den");
             bool moved = false;
             foreach (var u in Unit.All)
-                if (u.kind == UnitKind.Wolf && Vector3.Distance(u.transform.position, g.den) > 9)
+                if (u.kind == UnitKind.Wolf && Flat(u.transform.position, g.den) > 9)
                     moved = true;
             yield return new WaitForSeconds(5);
             foreach (var u in Unit.All)
-                if (u.kind == UnitKind.Wolf && Vector3.Distance(u.transform.position, g.den) > 9)
+                if (u.kind == UnitKind.Wolf && Flat(u.transform.position, g.den) > 9)
                     moved = true;
             Check(moved, "Wolves travel physically away from forest den");
             var cleanTarget = CorpseSystem.I.remains[CorpseSystem.I.remains.Count - 1];
-            var cleaner = WorldBuilder.SpawnUnit(
-                UnitKind.Worker,
-                Faction.Player,
-                cleanTarget.transform.position + Vector3.left * 2,
-                "Verification cleaner"
-            );
+            var cleaner = WorldBuilder.SpawnUnit(UnitKind.Worker, Faction.Player, Open(cleanTarget.transform.position + Vector3.left * 2), "Verification cleaner");
             cleaner.health = 10000;
             cleaner.GetComponent<WorkerAgent>().Clean(cleanTarget, CorpseAction.Bury);
             yield return Until(() => cleanTarget.state == RemainsState.Buried, 15);
-            Check(
-                cleanTarget.state == RemainsState.Buried && cleanTarget.Influence == 0,
-                "Worker reaches body and buries it, removing scent"
-            );
+            Check(cleanTarget.state == RemainsState.Buried && cleanTarget.Influence == 0, "Worker reaches body and buries it, removing scent");
             var worker = cleaner.GetComponent<WorkerAgent>();
             foreach (var action in new[] { CorpseAction.Burn, CorpseAction.Hide })
             {
-                var victim = WorldBuilder.SpawnUnit(
-                    UnitKind.Swordsman,
-                    Faction.Enemy,
-                    cleaner.transform.position + Vector3.forward * 4,
-                    "Verification body"
-                );
+                var victim = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(cleaner.transform.position + Vector3.forward * 4), "Verification body");
                 var body = CorpseSystem.I.Create(victim);
                 Destroy(victim.gameObject);
                 worker.Clean(body, action);
-                var expected =
-                    action == CorpseAction.Burn ? RemainsState.Burned : RemainsState.Hidden;
+                var expected = action == CorpseAction.Burn ? RemainsState.Burned : RemainsState.Hidden;
                 yield return Until(() => body.state == expected, 15);
                 Check(
-                    body.state == expected
-                        && body.Influence == (action == CorpseAction.Burn ? 0 : .25f),
+                    body.state == expected && body.Influence == (action == CorpseAction.Burn ? 0 : .25f),
                     "Worker " + action.ToString().ToLower() + "s body with matching scent"
                 );
             }
-            var carryVictim = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Enemy,
-                cleaner.transform.position + Vector3.back * 4,
-                "Carried body"
-            );
+            var carryVictim = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(cleaner.transform.position + Vector3.back * 4), "Carried body");
             var carried = CorpseSystem.I.Create(carryVictim);
             Destroy(carryVictim.gameObject);
             worker.Clean(carried, CorpseAction.Carry);
             yield return Until(() => carried.state == RemainsState.Carried, 15);
-            var dropAt = cleaner.transform.position + new Vector3(-8, 0, 0);
+            var dropAt = Open(cleaner.transform.position + new Vector3(-8, 0, 0));
             cleaner.Motor.Go(dropAt);
-            yield return Until(
-                () => Vector3.Distance(cleaner.transform.position, dropAt) < 2,
-                15
-            );
+            yield return Until(() => Flat(cleaner.transform.position, dropAt) < 2, 15);
             worker.DropBody();
             Check(
-                carried.state == RemainsState.Exposed
-                    && !carried.claimed
-                    && Vector3.Distance(carried.transform.position, dropAt) < 4,
+                carried.state == RemainsState.Exposed && !carried.claimed && Flat(carried.transform.position, dropAt) < 4,
                 "Worker carries body to a new place and drops it"
             );
+            Check(g.milestones.Contains("cleanup"), "Tending the fallen marks the cleanup milestone the story waits for");
+            cleaner.gameObject.SetActive(false);
             Destroy(cleaner.gameObject);
-            int oldWood = post.store.wood;
-            post.store.wood = 0;
-            Check(
-                !post.store.Spend(1, 0) && post.store.wood == 0,
-                "Insufficient local stock rejects spending without underflow"
-            );
-            post.store.wood = oldWood;
+            int oldWood = pineward.store.wood;
+            pineward.store.wood = 0;
+            Check(!pineward.store.Spend(1, 0) && pineward.store.wood == 0, "Insufficient local stock rejects spending without underflow");
+            pineward.store.wood = oldWood;
+
+            // The Ashen take back an unguarded post, and the caravan stops.
             foreach (var s in soldiers)
                 if (s)
-                    s.Move(new Vector3(-25, 0, -4));
+                    s.Move(Open(keep + Vector3.back * 26));
             yield return new WaitForSeconds(14);
-            var captor = WorldBuilder.SpawnUnit(
-                UnitKind.Swordsman,
-                Faction.Enemy,
-                post.transform.position,
-                "Recapture fixture"
-            );
+            var captor = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, pineward.transform.position, "Recapture fixture");
             captor.health = 10000;
             captor.GetComponent<CombatAgent>().enabled = false; // Hold this test soldier on the flag instead of chasing nearby workers.
-            route.SetRoute(post.store, g.keep);
-            yield return Until(() => post.store.owner == Faction.Enemy, 25);
-            Check(
-                post.store.owner == Faction.Enemy,
-                "Enemy physically recaptures a player-owned post"
-            );
+            route.SetRoute(pineward.store, g.keep);
+            yield return Until(() => pineward.store.owner == Faction.Enemy, 25);
+            Check(pineward.store.owner == Faction.Enemy, "Enemy physically recaptures a player-owned post");
             yield return new WaitForSeconds(.5f);
             Check(route.paused, "Loss of post suspends caravan route");
             captor.gameObject.SetActive(false);
             Destroy(captor.gameObject);
-            post.store.owner = Faction.Player;
+            pineward.store.owner = Faction.Player;
+            pineward.ShowOwner();
             route.cargo = 20;
             route.carriedResource = ResourceKind.Wood;
             var wreck = route.transform.position;
@@ -336,80 +347,64 @@ namespace KingOrDeath
             yield return null;
             bool salvage = false;
             foreach (var n in FindObjectsByType<ResourceNode>())
-                if (
-                    n.name == "Salvage"
-                    && n.remaining == 10
-                    && Vector3.Distance(n.transform.position, wreck) < 1
-                )
+                if (n.name == "Salvage" && n.remaining == 10 && Flat(n.transform.position, wreck) < 1)
                     salvage = true;
             Check(salvage, "Destroyed caravan drops half of its cargo as recoverable resource");
+
             // Enclose a walkable target with dynamic obstacles: no route must cross them.
             var barriers = new List<GameObject>();
-            Vector3 center = new Vector3(48, 0, -20);
+            var center = Open(keep + new Vector3(12, 0, -44));
             for (int i = 0; i < 4; i++)
             {
                 var b = new GameObject("Test blockade");
-                b.transform.position =
-                    center
-                    + (
-                        i < 2
-                            ? new Vector3(i == 0 ? -6 : 6, 0, 0)
-                            : new Vector3(0, 0, i == 2 ? -6 : 6)
-                    );
+                b.transform.position = center + (i < 2 ? new Vector3(i == 0 ? -6 : 6, 0, 0) : new Vector3(0, 0, i == 2 ? -6 : 6));
                 var footprint = b.AddComponent<Building>();
                 footprint.footprint = i < 2 ? new Vector2(2, 16) : new Vector2(16, 2);
                 barriers.Add(b);
             }
             NavGrid.I.Rebuild();
-            Check(
-                NavGrid.I.Path(new Vector3(35, 0, -20), center) == null,
-                "Fully blocked route returns no path"
-            );
+            var outsideRing = Open(center + new Vector3(-14, 0, 0));
+            Check(NavGrid.I.Path(outsideRing, center) == null, "Fully blocked route returns no path");
             foreach (var b in barriers)
                 Destroy(b);
             yield return null;
             NavGrid.I.Rebuild();
-            Check(
-                NavGrid.I.Path(new Vector3(35, 0, -20), center) != null,
-                "Route recovers after removing blockade"
-            );
+            Check(NavGrid.I.Path(outsideRing, center) != null, "Route recovers after removing blockade");
 
             // Attack move: a soldier marching past an enemy turns to fight it, then walks on to its goal.
-            var marcher = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, new Vector3(30, 0, -30), "Attack-move fixture");
+            var start = Open(keep + new Vector3(-30, 0, -46));
+            var marcher = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, start, "Attack-move fixture");
             marcher.health = 10000;
-            var straggler = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, new Vector3(40, 0, -27), "Straggler");
+            var straggler = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(start + new Vector3(10, 0, 3)), "Straggler");
             straggler.health = 20;
             straggler.GetComponent<CombatAgent>().enabled = false;
-            var marchGoal = new Vector3(50, 0, -30);
+            var marchGoal = Open(start + new Vector3(20, 0, 0));
             marcher.Move(marchGoal, true);
             yield return Until(() => !straggler, 20);
             bool fought = !straggler;
             // arrived, not just close: a Shift order given during the last steps queues behind them
-            yield return Until(() => marcher.Motor.Arrived && Vector3.Distance(marcher.transform.position, marchGoal) < 1.5f, 20);
-            Check(
-                fought && Vector3.Distance(marcher.transform.position, marchGoal) < 1.5f,
-                "Attack move fights an enemy met on the way, then reaches its goal"
-            );
-            var firstPoint = marchGoal + new Vector3(0, 0, -6);
-            var secondPoint = firstPoint + new Vector3(-6, 0, 0);
+            yield return Until(() => marcher.Motor.Arrived && Flat(marcher.transform.position, marchGoal) < 1.5f, 20);
+            Check(fought && Flat(marcher.transform.position, marchGoal) < 1.5f, "Attack move fights an enemy met on the way, then reaches its goal");
+            var firstPoint = Open(marchGoal + new Vector3(0, 0, -6));
+            var secondPoint = Open(firstPoint + new Vector3(-6, 0, 0));
             marcher.Queue(firstPoint, false);
             marcher.Queue(secondPoint, false);
             int queuedCount = marcher.waypoints.Count;
             bool queued = queuedCount == 1;
-            yield return Until(() => Vector3.Distance(marcher.transform.position, secondPoint) < 1.5f, 20);
+            yield return Until(() => Flat(marcher.transform.position, secondPoint) < 1.5f, 20);
             Check(
-                queued && marcher.waypoints.Count == 0 && Vector3.Distance(marcher.transform.position, secondPoint) < 1.5f,
-                "Shift queue walks its points in order"
-                    + (queued ? "" : " (queued " + queuedCount + ")")
+                queued && marcher.waypoints.Count == 0 && Flat(marcher.transform.position, secondPoint) < 1.5f,
+                "Shift queue walks its points in order" + (queued ? "" : " (queued " + queuedCount + ")")
             );
 
             // Orders that point at other things survive the snapshot through stable ids.
-            var hunter = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, new Vector3(30, 0, -40), "Order fixture");
-            var quarry = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, new Vector3(42, 0, -40), "Order quarry");
+            var near = Open(keep + new Vector3(20, 0, -58));
+            var hunter = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Player, near, "Order fixture");
+            var quarry = WorldBuilder.SpawnUnit(UnitKind.Swordsman, Faction.Enemy, Open(near + new Vector3(12, 0, 0)), "Order quarry");
             quarry.GetComponent<CombatAgent>().enabled = false;
             hunter.GetComponent<CombatAgent>().Attack(quarry);
-            hunter.waypoints.Add(new Waypoint { at = new Vector3(26, 0, -36), attack = true });
-            var bearer = WorldBuilder.SpawnUnit(UnitKind.Worker, Faction.Player, new Vector3(34, 0, -44), "Bearer fixture");
+            hunter.waypoints.Add(new Waypoint { at = Open(near + new Vector3(-4, 0, 4)), attack = true });
+            var bearer = WorldBuilder.SpawnUnit(UnitKind.Worker, Faction.Player, Open(near + new Vector3(4, 0, -4)), "Bearer fixture");
             var load = CorpseSystem.I.Create(UnitKind.Swordsman, Faction.Enemy, bearer.transform.position);
             bearer.GetComponent<WorkerAgent>().Clean(load, CorpseAction.Carry);
             load.Apply(CorpseAction.Carry);
@@ -426,15 +421,15 @@ namespace KingOrDeath
             var snapshot = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(SaveSystem.Capture()));
             int units = snapshot.units.Count,
                 remains = snapshot.corpses.Count,
-                keepWood = g.keep.wood;
+                keepWood2 = g.keep.wood;
             g.keep.wood += 500;
-            post.store.owner = Faction.Enemy;
-            WorldBuilder.SpawnUnit(UnitKind.Wolf, Faction.Wildlife, new Vector3(0, 0, 30), "Stray wolf");
+            pineward.store.owner = Faction.Enemy;
+            WorldBuilder.SpawnUnit(UnitKind.Wolf, Faction.Wildlife, Open(keep + new Vector3(0, 0, -40)), "Stray wolf");
             SaveSystem.Apply(snapshot);
             yield return null;
             Check(
-                g.keep.wood == keepWood
-                    && post.store.owner == Faction.Player
+                g.keep.wood == keepWood2
+                    && pineward.store.owner == Faction.Player
                     && Unit.All.Count == units
                     && CorpseSystem.I.remains.Count == remains,
                 "Save snapshot restores stocks, ownership, units and remains"

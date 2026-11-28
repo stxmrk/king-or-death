@@ -125,6 +125,7 @@ MonoBehaviour:
   food: 0
   radius: 24
   dockingDistance: 5.5
+  remote: 0
   onlyOne: 0
   accepts: 0
 --- !u!1 &6576208643867872183

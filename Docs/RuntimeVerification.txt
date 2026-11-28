@@ -1,17 +1,21 @@
-PASS: Scene contains initial army, workers and wagon
-PASS: Drag rectangle selects all four workers
-PASS: A* crosses river exclusively through bridge
-PASS: Soldiers walk to flag and capture neutral post
+PASS: Level opens with the vanguard, workers, caravan and an Ashen-held post
+PASS: Drag rectangle selects all the workers
+PASS: A* crosses the river only by the bridge
+PASS: A soldier walks over the bridge deck, above the water
+PASS: Soldiers walk to the flag and capture Pineward
+PASS: Story: taking Pineward completes the first objective and the post's store changes hands
 PASS: Opposing soldiers freeze contested capture progress
 PASS: Building rejected outside territory
-PASS: Valid placement inside keep territory: Оплатит склад «Коронный Дозор»
-PASS: Ordinary house does not extend territory
-PASS: Workers harvest and physically deposit at post
-PASS: Harvest does not teleport into main keep
-PASS: Caravan loads, travels and unloads at keep
+PASS: Valid house site inside the keep's territory: Оплатит казна города
+PASS: Workers raise a house: room for five more, territory unchanged
+PASS: Workers fell a Pinewood tree and deposit at Pineward (16 wood, tree 10 m from the store, workers ws.Delivering, ws.Delivering)
+PASS: A post keeps its own stock: the harvest does not reach the town
+PASS: Caravan hauls the post's timber to the keep
+PASS: Story: the timber and caravan objectives follow in order
 PASS: Empty source makes caravan wait without creating cargo
 PASS: Caravan resumes loading when source receives stock
 PASS: Escort order makes a swordsman follow the caravan
+PASS: Barracks train a swordsman from the town stock
 PASS: Melee damage kills unit and leaves persistent corpse
 PASS: Aged remains attract existing wolves from den
 PASS: Wolves travel physically away from forest den
@@ -19,6 +23,7 @@ PASS: Worker reaches body and buries it, removing scent
 PASS: Worker burns body with matching scent
 PASS: Worker hides body with matching scent
 PASS: Worker carries body to a new place and drops it
+PASS: Tending the fallen marks the cleanup milestone the story waits for
 PASS: Insufficient local stock rejects spending without underflow
 PASS: Enemy physically recaptures a player-owned post
 PASS: Loss of post suspends caravan route

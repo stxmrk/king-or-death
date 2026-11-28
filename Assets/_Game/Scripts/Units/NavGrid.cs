@@ -80,6 +80,10 @@ namespace KingOrDeath
                 }
             }
             System.Array.Copy(ground, blocked, n);
+            foreach (var bridge in Bridge.All)
+                for (int i = 0; i < n; i++)
+                    if (blocked[i] && bridge.Covers(Center(new Vector2Int(i % Width, i / Width))))
+                        blocked[i] = false;
             if (level && level.terrain)
             {
                 var data = level.terrain.terrainData;
@@ -93,18 +97,34 @@ namespace KingOrDeath
             }
             foreach (var building in FindObjectsByType<Building>())
                 if (building.isActiveAndEnabled)
-                    Block(building.transform.position, building.footprint);
+                    Block(building.transform.position, building.footprint, building.transform.eulerAngles.y);
             revision++;
         }
 
-        public void Block(Vector3 p, Vector2 size)
+        // Blocks the footprint size (x across, y along) turned by yaw degrees; every cell it touches.
+        public void Block(Vector3 p, Vector2 size, float yaw = 0)
         {
-            var a = CellAt(p - new Vector3(size.x / 2, 0, size.y / 2));
-            var b = CellAt(p + new Vector3(size.x / 2, 0, size.y / 2));
+            var turn = Quaternion.Euler(0, yaw, 0);
+            float c = Mathf.Abs(Mathf.Cos(yaw * Mathf.Deg2Rad)),
+                s = Mathf.Abs(Mathf.Sin(yaw * Mathf.Deg2Rad));
+            var extent = new Vector3(c * size.x + s * size.y, 0, s * size.x + c * size.y) / 2;
+            var a = CellAt(p - extent);
+            var b = CellAt(p + extent);
+            bool square = s < .01f;
             for (int x = a.x; x <= b.x; x++)
             for (int z = a.y; z <= b.y; z++)
-                if (InBounds(new Vector2Int(x, z)))
-                    blocked[x + z * Width] = true;
+            {
+                if (!InBounds(new Vector2Int(x, z)))
+                    continue;
+                if (!square)
+                {
+                    // a cell is touched when its centre lies within half a cell of the turned rectangle
+                    var l = Quaternion.Inverse(turn) * (Center(new Vector2Int(x, z)) - p);
+                    if (Mathf.Abs(l.x) > size.x / 2 + Cell / 2 || Mathf.Abs(l.z) > size.y / 2 + Cell / 2)
+                        continue;
+                }
+                blocked[x + z * Width] = true;
+            }
         }
 
         // Straight walk from a to b stays on walkable cells (sampled every half cell); units use it to skip
@@ -125,9 +145,9 @@ namespace KingOrDeath
             var start = CellAt(from);
             var end = CellAt(to);
             if (!Walkable(start))
-                start = Nearest(start);
+                start = Nearest(start, from);
             if (!Walkable(end))
-                end = Nearest(end);
+                end = Nearest(end, to);
             if (!Walkable(start) || !Walkable(end))
                 return null;
             int n = Width * Height;
@@ -247,15 +267,31 @@ namespace KingOrDeath
             }
         }
 
-        Vector2Int Nearest(Vector2Int c)
+        // The open cell closest to the point p in blocked cell c (a tree, a deposit): searched ring by ring, and
+        // within a ring the one nearest p, so a worker stands right beside the trunk, not at a far corner.
+        Vector2Int Nearest(Vector2Int c, Vector3 p)
         {
             for (int r = 1; r < 8; r++)
-            for (int x = -r; x <= r; x++)
-            for (int z = -r; z <= r; z++)
             {
-                var n = c + new Vector2Int(x, z);
-                if (Walkable(n))
-                    return n;
+                var best = c;
+                float closest = float.MaxValue;
+                for (int x = -r; x <= r; x++)
+                for (int z = -r; z <= r; z++)
+                {
+                    var n = c + new Vector2Int(x, z);
+                    if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) != r || !Walkable(n))
+                        continue;
+                    float dx = origin.x + (n.x + .5f) * Cell - p.x,
+                        dz = origin.y + (n.y + .5f) * Cell - p.z,
+                        d = dx * dx + dz * dz;
+                    if (d < closest)
+                    {
+                        closest = d;
+                        best = n;
+                    }
+                }
+                if (closest < float.MaxValue)
+                    return best;
             }
             return c;
         }

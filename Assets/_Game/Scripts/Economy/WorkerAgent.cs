@@ -183,7 +183,7 @@ namespace KingOrDeath
                     unit.Motor.Go(node.transform.position);
                 }
             }
-            else if (Vector3.Distance(transform.position, node.transform.position) < node.reach + 2)
+            else if (Reached(node))
             {
                 state = "ws.Gathering";
                 timer += Time.deltaTime;
@@ -228,6 +228,14 @@ namespace KingOrDeath
             state = "ws.Delivering";
             if (unit.Motor.Arrived && !unit.Motor.blocked)
                 unit.Motor.Go(store.Dock);
+        }
+
+        // Close enough to work the node, or as close as the grid lets it get: a trunk's own cell is blocked and the
+        // nearest open cell can be a diagonal step away.
+        bool Reached(ResourceNode n)
+        {
+            float d = Vector3.Distance(transform.position, n.transform.position);
+            return d < n.reach + 2 || unit.Motor.Arrived && d < n.reach + NavGrid.Cell * 2.2f;
         }
 
         public void DropBody()

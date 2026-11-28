@@ -113,29 +113,9 @@ namespace KingOrDeath.Editor
             Random.InitState(2207);
 
             var terrain = built = BuildTerrain();
-            var root = new GameObject("STONE FORD");
-            var level = root.AddComponent<Level>();
-            level.terrain = terrain;
-            level.bounds = new Rect(-Size / 2, -Size / 2, Size, Size);
-            level.waterLevel = 0;
-            level.fordDepth = .6f;
-            level.maxSlope = 34;
-            level.sharedStock = true;
-            level.cameraHome = Town + new Vector3(4, 3.2f, -10);
-            level.buildings = new[] { "house", "farm", "storehouse", "lumbermill", "quarry", "barracks", "tower" }
-                .Select(id => AssetDatabase.LoadAssetAtPath<BuildingDef>("Assets/_Game/ScriptableObjects/Buildings/" + id + ".asset"))
-                .ToArray();
-            var session = root.AddComponent<GameSession>();
-            session.config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Game/ScriptableObjects/FrontierConfig.asset");
+            var (level, session, story) = Systems("STONE FORD", terrain, Size, Town + new Vector3(4, 3.2f, -10));
             session.posts = new Outpost[0];
             session.den = Level0(Den);
-            root.AddComponent<NavGrid>();
-            root.AddComponent<CorpseSystem>();
-            root.AddComponent<EcologySystem>();
-            root.AddComponent<TerritorySystem>();
-            root.AddComponent<BuildingPlacement>();
-            root.AddComponent<SelectionController>();
-            var story = root.AddComponent<Story>();
 
             var world = new GameObject("World").transform;
             var keep = Place("Buildings/keep", Town, 0, world);
@@ -151,18 +131,50 @@ namespace KingOrDeath.Editor
             PlaceTroops(world, keep.GetComponent<Building>());
 
             WireStory(story, hall);
-            AddWater();
+            AddWater(Size);
             AddCameraAndLight(level.cameraHome);
+            SaveScene(Scene);
+            Debug.Log("STONE FORD READY: trees " + terrain.terrainData.treeInstanceCount);
+        }
+
+        // The level's root: map rules (a town with a shared stock and the full build menu) and every match system.
+        internal static (Level, GameSession, Story) Systems(string name, Terrain terrain, float size, Vector3 home)
+        {
+            var root = new GameObject(name);
+            var level = root.AddComponent<Level>();
+            level.terrain = terrain;
+            level.bounds = new Rect(-size / 2, -size / 2, size, size);
+            level.waterLevel = 0;
+            level.fordDepth = .6f;
+            level.maxSlope = 34;
+            level.sharedStock = true;
+            level.cameraHome = home;
+            level.buildings = new[] { "house", "farm", "storehouse", "lumbermill", "quarry", "barracks", "tower" }
+                .Select(id => AssetDatabase.LoadAssetAtPath<BuildingDef>("Assets/_Game/ScriptableObjects/Buildings/" + id + ".asset"))
+                .ToArray();
+            var session = root.AddComponent<GameSession>();
+            session.config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Game/ScriptableObjects/FrontierConfig.asset");
+            root.AddComponent<NavGrid>();
+            root.AddComponent<CorpseSystem>();
+            root.AddComponent<EcologySystem>();
+            root.AddComponent<TerritorySystem>();
+            root.AddComponent<BuildingPlacement>();
+            root.AddComponent<SelectionController>();
+            return (level, session, root.AddComponent<Story>());
+        }
+
+        // HUD and pause menu, then the scene is saved and listed in the build.
+        internal static void SaveScene(string path)
+        {
             PrototypeBuilder.AddPauseMenu();
-            EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), Scene);
+            EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), path);
             var scenes = EditorBuildSettings.scenes.ToList();
-            if (!scenes.Any(s => s.path == Scene))
+            if (!scenes.Any(s => s.path == path))
             {
-                scenes.Add(new EditorBuildSettingsScene(Scene, true));
+                scenes.Add(new EditorBuildSettingsScene(path, true));
                 EditorBuildSettings.scenes = scenes.ToArray();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("STONE FORD READY: trees " + terrain.terrainData.treeInstanceCount);
         }
 
         static Terrain built;
@@ -387,19 +399,19 @@ namespace KingOrDeath.Editor
             };
         }
 
-        static void AddWater()
+        internal static void AddWater(float size)
         {
             var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
             water.name = "Water";
             Object.DestroyImmediate(water.GetComponent<Collider>());
             water.transform.position = new Vector3(0, -.05f, 0);
-            water.transform.localScale = new Vector3(Size / 10, 1, Size / 10);
+            water.transform.localScale = new Vector3(size / 10, 1, size / 10);
             water.GetComponent<Renderer>().sharedMaterial = LevelForge.WaterMaterial();
             water.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             water.AddComponent<WaterFlow>();
         }
 
-        static void AddCameraAndLight(Vector3 home)
+        internal static void AddCameraAndLight(Vector3 home)
         {
             var cam = new GameObject("RTS Camera");
             cam.tag = "MainCamera";

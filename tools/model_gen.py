@@ -43,6 +43,12 @@ PLAN = {
     "pine": ("trellis", 3000, 512), "oak": ("trellis", 3500, 512), "boulder": ("trellis", 2500, 512),
     "berry_bush": ("trellis", 2500, 512), "stone_deposit": ("trellis", 5000, 1024),
     "ruin_wall": ("trellis", 6000, 1024), "wolf_den": ("trellis", 6000, 1024),
+    # chapter I props: small on screen, so light
+    "banner_pole": ("trellis", 2500, 512), "pennant": ("trellis", 2000, 512), "palisade": ("trellis", 4000, 1024),
+    "campfire": ("trellis", 3000, 512), "tent": ("trellis", 4000, 1024), "ashen_tent": ("trellis", 4000, 1024),
+    "haystack": ("trellis", 2500, 512), "well": ("trellis", 4000, 1024), "crates": ("trellis", 3500, 1024),
+    "fence": ("trellis", 2500, 512), "signpost": ("trellis", 2000, 512), "log_pile": ("trellis", 3000, 512),
+    "king_statue": ("trellis", 6000, 1024), "dead_tree": ("trellis", 3000, 512), "wheat": ("trellis", 3000, 512),
 }
 
 

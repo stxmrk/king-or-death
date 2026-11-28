@@ -11,7 +11,7 @@ namespace KingOrDeath
     public class MainMenu : MonoBehaviour
     {
         public const string MenuScene = "MainMenu",
-            GameScene = "Prototype_01";
+            GameScene = "Frontier";
         public string gameScene = GameScene;
 
         VisualElement root, main, scenario, settingsScreen, loadScreen, codexScreen, about, loading, current, loadingFill, fader;
