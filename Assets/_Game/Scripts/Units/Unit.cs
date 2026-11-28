@@ -69,6 +69,9 @@ namespace KingOrDeath
 
         public void Damage(float value, Unit attacker = null)
         {
+            // a second blow in the frame it fell (it is destroyed at the end of the frame) must not make a second body
+            if (health <= 0)
+                return;
             Damaged?.Invoke(this, value);
             health = Mathf.Max(0, health - value);
             if (health > 0)

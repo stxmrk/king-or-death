@@ -206,7 +206,7 @@ namespace KingOrDeath.Editor
 
         // A rigged model (tools/blender_rig.py) is imported as Generic with its takes as clips, and gets its own
         // controller: Idle <-> Walk by Speed (paced by Pace), Work while Work is set, Attack from anywhere on the
-        // trigger. Null for a model without takes.
+        // trigger, and Death with no way out (the remains play it by name). Null for a model without takes.
         // one controller per model per forge run: two units sharing a model (Crown and Ashen archers) share it
         static readonly Dictionary<string, AnimatorController> controllers = new Dictionary<string, AnimatorController>();
 
@@ -222,7 +222,7 @@ namespace KingOrDeath.Editor
             foreach (var c in takes)
             {
                 c.name = c.name.Contains("|") ? c.name.Substring(c.name.LastIndexOf('|') + 1) : c.name;
-                c.loopTime = c.name != "Attack";
+                c.loopTime = c.name != "Attack" && c.name != "Death";
             }
             importer.animationType = ModelImporterAnimationType.Generic;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
@@ -251,6 +251,7 @@ namespace KingOrDeath.Editor
             var walk = State("Walk");
             var work = State("Work");
             var attack = State("Attack");
+            State("Death");
             sm.defaultState = idle;
             walk.speedParameter = "Pace";
             walk.speedParameterActive = true;

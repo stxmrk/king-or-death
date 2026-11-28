@@ -247,6 +247,21 @@ namespace KingOrDeath.Tests
             Assert.AreEqual(foe, busy.GetComponent<CombatAgent>().target, "a fighter in a fight keeps its foe");
         }
 
+        // A loaded body (no fall seen) is built from the unit's model already lying; here the tutorial's procedural one.
+        [Test]
+        public void RemainsLieFlatOnTheGround()
+        {
+            var system = new GameObject("Remains").AddComponent<CorpseSystem>();
+            var body = system.Create(UnitKind.Swordsman, Faction.Enemy, new Vector3(3, 0, 4), 30);
+            var box = body.GetComponent<BoxCollider>();
+            float length = Mathf.Max(box.size.x, box.size.z);
+            Assert.Greater(length, 1.9f, "as long as the unit was tall (about 2 m)");
+            Assert.Greater(length, box.size.y * 1.4f, "lying, not standing");
+            Assert.AreEqual(0, box.center.y - box.size.y / 2, .05f, "resting on the ground");
+            Assert.AreEqual(30, body.transform.eulerAngles.y, .01f);
+            CollectionAssert.AreEqual(new[] { body }, system.remains);
+        }
+
         [Test]
         public void RouteEndPickerSwapsAndWaitsForBothEnds()
         {

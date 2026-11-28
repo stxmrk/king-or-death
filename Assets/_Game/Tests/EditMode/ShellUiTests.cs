@@ -86,6 +86,10 @@ namespace KingOrDeath.Tests
                 Assert.IsTrue(Loc.Has(k), k);
             foreach (var o in GameSession.Objectives)
                 Assert.IsTrue(Loc.Has("obj." + o + ".hint"), o);
+            foreach (UnitKind k in System.Enum.GetValues(typeof(UnitKind)))
+                Assert.IsTrue(Loc.Has("kind." + k), "kind." + k);
+            foreach (Faction f in System.Enum.GetValues(typeof(Faction)))
+                Assert.IsTrue(Loc.Has("faction." + f), "faction." + f);
         }
 
         [TestCase("MainMenu.uxml")]

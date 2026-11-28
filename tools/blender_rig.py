@@ -1,12 +1,12 @@
-﻿"""Blender: give a generated humanoid model a skeleton and four looping clips, for free (no paid rigging service).
+﻿"""Blender: give a generated humanoid model a skeleton and its clips, for free (no paid rigging service).
 
     blender -b --python tools/blender_rig.py -- in.fbx out.fbx [--kind melee|archer|worker] [--preview dir]
 
 The model is the game FBX from tools/blender_fbx.py (standing on the floor, centred, front toward -Y in Blender).
 A simple skeleton is fitted to the mesh by proportions measured from it (hips, chest, head, two-bone arms and
 legs), the skin is bound with automatic (bone heat) weights, falling back to distance weights where heat fails,
-and four actions are keyed: Idle, Walk, Attack, Work. The FBX keeps the mesh and all actions; Unity imports them as
-Generic clips (Editor/LevelForge.cs). --preview renders a few frames per action for checking.
+and the actions are keyed: Idle, Walk, Attack, Death (held on its last frame) and, for workers, Work. The FBX keeps
+the mesh and all actions; Unity imports them as Generic clips (Editor/LevelForge.cs). --preview renders a few frames per action for checking.
 """
 import math
 import os
@@ -213,7 +213,8 @@ def local(pb, x, y, z):
 
 
 def act(name, length, keys):
-    """keys(frame_fraction) -> {bone: (x, y, z) degrees}, plus 'lift': hips height offset as a share of H."""
+    """keys(frame_fraction) -> {bone: (x, y, z[, twist]) degrees}, plus 'lift': root height as a share of H.
+    twist turns a bone about its own length, after the world-axis rotation is worked out."""
     action = bpy.data.actions.new(name)
     action.use_fake_user = True
     rig.animation_data.action = action
@@ -221,14 +222,15 @@ def act(name, length, keys):
         t = f / length
         k = keys(t)
         for pb in pose:
-            x, y, z = k.get(pb.name, (0, 0, 0))
+            x, y, z, *twist = k.get(pb.name, (0, 0, 0))
             if pb.name == "upper_arm.L":
                 y += arm_drop["L"]
             elif pb.name == "upper_arm.R":
                 y -= arm_drop["R"]
-            pb.rotation_quaternion = local(pb, x, y, z)
+            pb.rotation_quaternion = local(pb, x, y, z) @ Quaternion((0, 1, 0), math.radians(twist[0] if twist else 0))
             pb.keyframe_insert("rotation_quaternion", frame=f + 1)
-        pose["root"].location = (0, 0, k.get("lift", 0) * H)
+        # pose location is in the bone's rest frame, where an upright bone's Z points forward: lift along world up
+        pose["root"].location = pose["root"].bone.matrix_local.to_quaternion().inverted() @ Vector((0, 0, k.get("lift", 0) * H))
         pose["root"].keyframe_insert("location", frame=f + 1)
     return action
 
@@ -280,7 +282,28 @@ def work(t):
             "thigh.L": (8, 0, 0), "thigh.R": (-8, 0, 0), "lift": -.02 * down}
 
 
-actions = [act("Idle", 48, idle), act("Walk", 24, walk), act("Attack", 20, attack)]
+TWIST = 90
+
+
+def death(t):
+    # struck: the knees give and the body sways back, then it topples backward about the feet, gathering speed,
+    # lands flat with a small rebound and lies still, arms flung out and head rolled aside; the last key holds
+    give = min(1, t / .3)
+    fall = min(1, max(0, t - .15) / .55) ** 2
+    rebound = math.sin(min(1, max(0, t - .7) / .15) * math.pi) * (t > .7)
+    bend = give * (1 - fall)
+    return {"root": (-90 * fall + 5 * rebound, 0, 0),
+            "thigh.L": (-35 * bend, 0, 0), "thigh.R": (-22 * bend, 0, 0),
+            "shin.L": (55 * bend, 0, 0), "shin.R": (38 * bend, 0, 0),
+            "spine": (-12 * give * (1 - fall), 0, 0), "chest": (-8 * give * (1 - fall), 0, 0),
+            "head": (-18 * give * (1 - fall), 0, 30 * fall),
+            "upper_arm.L": (-45 * give * (1 - fall), -55 * fall, 0), "upper_arm.R": (-30 * give * (1 - fall), 60 * fall, 0),
+            # whatever the hands hold points forward, which is skyward once on the back: turn it flat
+            "forearm.L": (-25 * give, 0, 0, TWIST * fall), "forearm.R": (-35 * give, 0, 0, -TWIST * fall),
+            "lift": -.07 * bend + .045 * fall}
+
+
+actions = [act("Idle", 48, idle), act("Walk", 24, walk), act("Attack", 20, attack), act("Death", 32, death)]
 if os.environ.get("RIG_TEST"):  # one bone at a time, to check sides and swing directions
     actions = [act("Test", 6, lambda t: {"upper_arm.R": (-90 * (t > .2), 0, 0), "thigh.L": (-45 * (t > .5), 0, 0),
                                          "upper_arm.L": (40 * (t > .8), 0, 0)})]

@@ -115,7 +115,7 @@ namespace KingOrDeath
             {
                 if (cleanup == CorpseAction.Carry && corpse.state == RemainsState.Carried)
                 {
-                    corpse.transform.position = transform.position + Vector3.up;
+                    corpse.Hold(transform);
                     return;
                 }
                 if (Vector3.Distance(transform.position, corpse.transform.position) < 3)
@@ -234,7 +234,7 @@ namespace KingOrDeath
         {
             if (!corpse || corpse.state != RemainsState.Carried)
                 return;
-            corpse.transform.position = Level.Ground(transform.position + transform.right * 1.5f) + Vector3.up * .18f;
+            corpse.transform.position = Level.Ground(transform.position + transform.right * 1.5f);
             corpse.state = RemainsState.Exposed;
             corpse.claimed = false;
             corpse = null;
@@ -249,7 +249,7 @@ namespace KingOrDeath
                 if (corpse.state == RemainsState.Carried)
                 {
                     corpse.state = RemainsState.Exposed;
-                    corpse.transform.position = Level.Ground(transform.position) + Vector3.up * .18f;
+                    corpse.transform.position = Level.Ground(transform.position);
                 }
             }
         }

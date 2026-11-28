@@ -152,7 +152,8 @@ namespace KingOrDeath
         public UnitKind kind;
         public Faction faction;
         public Vector3 position;
-        public float age;
+        public float yaw,
+            age;
         public RemainsState state;
     }
 
@@ -407,6 +408,7 @@ namespace KingOrDeath
                         kind = c.kind,
                         faction = c.faction,
                         position = Flat(c.transform.position),
+                        yaw = c.transform.eulerAngles.y,
                         age = Time.time - c.diedAt,
                         state = c.state,
                     }
@@ -496,7 +498,7 @@ namespace KingOrDeath
             var remains = new Dictionary<int, Corpse>();
             foreach (var st in data.corpses)
             {
-                var c = CorpseSystem.I.Create(st.kind, st.faction, st.position);
+                var c = CorpseSystem.I.Create(st.kind, st.faction, st.position, st.yaw);
                 c.Restore(st.id);
                 c.diedAt = Time.time - st.age;
                 remains[c.id] = c;

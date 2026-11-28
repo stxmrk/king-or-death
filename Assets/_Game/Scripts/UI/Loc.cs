@@ -493,6 +493,7 @@ namespace KingOrDeath
             ["store.radius"] = new[] { "Build radius {0} m", "Радиус строительства {0} м" },
             ["store.hint"] = new[] { "Recruits muster here. Buildings are paid from the store whose land they stand on.", "Здесь собираются новобранцы. Постройки оплачивает склад, на чьей земле они стоят." },
             ["kind.Swordsman"] = new[] { "Swordsman", "Мечник" },
+            ["kind.Archer"] = new[] { "Archer", "Лучник" },
             ["kind.Worker"] = new[] { "Worker", "Рабочий" },
             ["kind.Wagon"] = new[] { "Caravan", "Обоз" },
             ["kind.Wolf"] = new[] { "Wolf", "Волк" },
