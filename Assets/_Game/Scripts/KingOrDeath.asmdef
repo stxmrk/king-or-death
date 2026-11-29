@@ -1,0 +1,8 @@
+{
+  "name": "KingOrDeath",
+  "rootNamespace": "KingOrDeath",
+  "references": [
+    "StrategyEnv.Runtime"
+  ],
+  "autoReferenced": true
+}

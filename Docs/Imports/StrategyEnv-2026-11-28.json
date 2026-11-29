@@ -1,0 +1,774 @@
+[
+  {
+    "source": "StrategyEnv_1_Core/README_RU.md",
+    "destination": "Docs/Imports/StrategyEnv/StrategyEnv_1_Core/README_RU.md",
+    "verifiedCopy": "Docs/Imports/StrategyEnv/StrategyEnv_1_Core/README_RU.md",
+    "sha256": "fb0e3b0a379e75b71985cf2787d6456a3467565567c73d888e7550c56cc88576",
+    "bytes": 4272
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_height_1025.raw",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_height_1025.raw",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_height_1025.raw",
+    "sha256": "c7797b5d63ca6d4dd8062aca87799d41c7dbcd2f12a1b59104ffbe25d1a8442e",
+    "bytes": 2101250
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_info.json",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_info.json",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_info.json",
+    "sha256": "7c628f16146a86fa559c0c583d0e72112c05776643b6c820aa135bc8da81ab3d",
+    "bytes": 89482
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_splat_0.png",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_splat_0.png",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_splat_0.png",
+    "sha256": "eb897ac9a3de0abb477e7ed6b50a4a65e8ac982e7e0c28634a2f35de38aa4bca",
+    "bytes": 900214
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_splat_1.png",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_splat_1.png",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_splat_1.png",
+    "sha256": "31886f4b827c6254cbf0903f76b0caa00c3037ff5e592bf853f796e4d536a4c2",
+    "bytes": 100160
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_splat_2.png",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_splat_2.png",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_splat_2.png",
+    "sha256": "dd7c56ecafaf905ba31251f72864415962459f8817c8a0f32824f17be88f0927",
+    "bytes": 119987
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_splat_3.png",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_splat_3.png",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_splat_3.png",
+    "sha256": "04056d2113b3fe5e7c97d34a2c175f92165b96443e51e120fa63b67149adf3e1",
+    "bytes": 576306
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_splat_4.png",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_splat_4.png",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_splat_4.png",
+    "sha256": "86829561930d3c4c41ea51f9994474d77afbe9c2c73f11b689bdb2d00b29d0aa",
+    "bytes": 243653
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Maps/Map01/Map01_water.bytes",
+    "destination": "Assets/StrategyEnv/Maps/Map01/Map01_water.bytes",
+    "verifiedCopy": "Assets/StrategyEnv/Maps/Map01/Map01_water.bytes",
+    "sha256": "01ce1495701ce71ad3ca63280329dc2092dbbbc08d341d0833bad3c8b8c3ca87",
+    "bytes": 524292
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Buildings/House_Peasant.obj",
+    "destination": "Assets/StrategyEnv/Models/Buildings/House_Peasant.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Buildings/House_Peasant.obj",
+    "sha256": "fa475f3e911b1e9ed6a391c90f895b3cdc7a53ef6f0377c16a1b833ccdfa2d34",
+    "bytes": 489834,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_formation_01.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_formation_01.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_formation_01.obj",
+    "sha256": "7d52a81630976884a30a44c1044b51b2881e7bf06b5004bd8daa8fa25641ae50",
+    "bytes": 2496656,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_formation_02.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_formation_02.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_formation_02.obj",
+    "sha256": "48ebd2a3ce2b1d37f6f62690af5f81b6c855fed4499f808eae6fcad2d91b6ce4",
+    "bytes": 2844023,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_formation_03.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_formation_03.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_formation_03.obj",
+    "sha256": "846d6b737ec03043123de7ec6aa9793bffa7785824fe78ae94d48c6be1eedef9",
+    "bytes": 2828996,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_formation_04.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_formation_04.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_formation_04.obj",
+    "sha256": "9abb4e402b2e4885c0e96151d54b53bbb274776c62ad7a50b24f46b67b6cd63e",
+    "bytes": 2861047,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_large_01.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_large_01.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_large_01.obj",
+    "sha256": "d55c3bab56df8662782a16dcf2bd801b261fe8e641abce5fe8a50ae7872f9e68",
+    "bytes": 1360194,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_large_02.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_large_02.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_large_02.obj",
+    "sha256": "3849c179f88aad0e121cff72b201fd5ee146385340f515d30606d3672bc7e18f",
+    "bytes": 1361172,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_large_03.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_large_03.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_large_03.obj",
+    "sha256": "a3e8cc49c4b21adc4d10bf5b2a096f7ee4f103838672a44fb29af849b639d402",
+    "bytes": 1361704,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_med_01.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_med_01.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_med_01.obj",
+    "sha256": "013192796fe8f6e4a1b4d3a9e264b2a8947f70612b19eb670f336b3f08e3aa14",
+    "bytes": 335066,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_med_02.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_med_02.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_med_02.obj",
+    "sha256": "49f924ef9f033b54c696420e393983a39e129d8e3cfed1d49f2911d1d368f18a",
+    "bytes": 333533,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_med_03.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_med_03.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_med_03.obj",
+    "sha256": "85a2298f2f9240fa660c4d8e01d864c6e0885b03559eb600765ca4a5ca2ab3c8",
+    "bytes": 334195,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_med_04.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_med_04.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_med_04.obj",
+    "sha256": "ff3a6881f47ed28b7897f173a3e47fda8ececee617f10a5311d30f197d7f7071",
+    "bytes": 334209,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_small_01.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_small_01.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_small_01.obj",
+    "sha256": "1fc78b64343457c6de863ceec6eb49bf00488a87ab886312dc4731d420690317",
+    "bytes": 81126,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_small_02.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_small_02.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_small_02.obj",
+    "sha256": "ce92bb51498dd027cd4865487da88b12d53cfaa63fc4b588d2f4a8034a12e794",
+    "bytes": 81011,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_small_03.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_small_03.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_small_03.obj",
+    "sha256": "5531000006b4f469f2b9b00a409c2ef0ed4d1fb21f0b85cc39d001ee65c8119d",
+    "bytes": 81011,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Models/Rocks/rock_small_04.obj",
+    "destination": "Assets/StrategyEnv/Models/Rocks/rock_small_04.obj",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Models/Rocks/rock_small_04.obj",
+    "sha256": "32863b5492e5cbbd2bf50528e9f213b6e013cd06da4fd1373c1a8fe51f9be181",
+    "bytes": 81365,
+    "adaptation": "Companion MTL added to preserve OBJ material groups in Unity."
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Editor/StrategyEnvBuilder.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Editor/StrategyEnvBuilder.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Editor/StrategyEnvBuilder.cs",
+    "sha256": "90d81f966d5e4236e94d21084c4e3ee55f8668c2aa532167c0e1659307af34ba",
+    "bytes": 32363
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Editor/StrategyEnvPostprocessor.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Editor/StrategyEnvPostprocessor.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Editor/StrategyEnvPostprocessor.cs",
+    "sha256": "88756e76b4d7a96b19c1ae9beb15f0e471250e41f1f28b78fcdc3916f3722dab",
+    "bytes": 3264
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/BuildGrid.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/BuildGrid.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/BuildGrid.cs",
+    "sha256": "4e06e7479885082aa0511b27b8fc0564ae38d5c859ae21c83daa45761ad5e19b",
+    "bytes": 4901
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/BuildingDefinition.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/BuildingDefinition.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/BuildingDefinition.cs",
+    "sha256": "26bcc2d2867c06a3f55ea5a1ab16c9f4be689b8ba8d7684c8b5d36acc9f4719f",
+    "bytes": 2784
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/BuildingPlacer.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/BuildingPlacer.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/BuildingPlacer.cs",
+    "sha256": "9f60ad2cd795197ce531bab881fed5649cc689808bce42162911476b6ccedcc6",
+    "bytes": 7961
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/InputCompat.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/InputCompat.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/InputCompat.cs",
+    "sha256": "081aa7cf2c4c8ed9c61e0461a992b70046b5e49e2ad4de62ac30b8506a815768",
+    "bytes": 2058
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/MapBounds.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/MapBounds.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/MapBounds.cs",
+    "sha256": "b8ca3f4e45a653ccb3fa963508bc778539ac5d37e394b63587f32649ffc95487",
+    "bytes": 1149
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/MapInfo.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/MapInfo.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/MapInfo.cs",
+    "sha256": "e85c2b5e9be804b3f651da0c532ec960749980fcbe41cac72c0ee0a2e113500f",
+    "bytes": 1392
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/PlacedBuilding.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/PlacedBuilding.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/PlacedBuilding.cs",
+    "sha256": "3b5bb11abd6908da0bf041d9b6666ad76f70b44db6365dd5ea85bdb69521ec7b",
+    "bytes": 1009
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/PlacementValidator.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/PlacementValidator.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/PlacementValidator.cs",
+    "sha256": "97dcd8da1739a59f232041ad74bbbc6672f062f86e5d1e4127319c6085c4a824",
+    "bytes": 5288
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/TerrainFlattener.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/TerrainFlattener.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/TerrainFlattener.cs",
+    "sha256": "5d3d15e0c27b0021989b9d25636f768f817ab27885b5ed338dd9d9057a23d3cc",
+    "bytes": 6063
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/TerrainQuery.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/TerrainQuery.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/TerrainQuery.cs",
+    "sha256": "4b8a4770d5abe493ab2890347bdd5e2d99352bed97fcbe8bfefa8badae870e3c",
+    "bytes": 5004
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Scripts/Runtime/WaterScroller.cs",
+    "destination": "Assets/StrategyEnv/Scripts/Runtime/WaterScroller.cs",
+    "verifiedCopy": "ArtSource/Incoming/StrategyEnv/Scripts/Runtime/WaterScroller.cs",
+    "sha256": "b3b97e87471748bcdf989769609b3441453b3254f61f89ccd1dfd9d973c6fab5",
+    "bytes": 723
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/plaster/plaster_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/plaster/plaster_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/plaster/plaster_albedo.png",
+    "sha256": "d9e0eb24dce946c143dd442aa5ff32bd7b4fa1991cfa3dfe6699d1e3357590fc",
+    "bytes": 1430204
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/plaster/plaster_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/plaster/plaster_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/plaster/plaster_mask.png",
+    "sha256": "bd855423f9c8f2cf992b63eadb9f9d614e5cb3a82b3fb50dec38e76d56ab5592",
+    "bytes": 1979774
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/plaster/plaster_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/plaster/plaster_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/plaster/plaster_normal.png",
+    "sha256": "10e2f84245015229e7a7b0da5323234a0b17780b8183e0d26ff256765eb93d45",
+    "bytes": 2175775
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/thatch/thatch_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/thatch/thatch_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/thatch/thatch_albedo.png",
+    "sha256": "24ebb6d387e025c6625cf1241c235c32b39ba34a45b54c133d93b36a9c2313cb",
+    "bytes": 1613646
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/thatch/thatch_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/thatch/thatch_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/thatch/thatch_mask.png",
+    "sha256": "e19ad07838ce54994c4b80be211ac47b02e7d08e6668189f9b69f6c299673c65",
+    "bytes": 2162591
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/thatch/thatch_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/thatch/thatch_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/thatch/thatch_normal.png",
+    "sha256": "a2d6294c103a56624d0804def26d6d6b80eb11cab90d29305979dba8a9711e92",
+    "bytes": 2702882
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/wood_planks/wood_planks_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_albedo.png",
+    "sha256": "4550f1310d3286b651fee1a0bab2c954bccc0fd0446c89d0ee2861fa88cc94cc",
+    "bytes": 585667
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/wood_planks/wood_planks_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_mask.png",
+    "sha256": "338e1d3f4948ae49ae4c71afd2056e4c1ea669b61259c2a77e1dec2e5b3a95b0",
+    "bytes": 514167
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Building/wood_planks/wood_planks_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Building/wood_planks/wood_planks_normal.png",
+    "sha256": "978863fa15f08e261faa3145e1f16ca6a2adf3619a6a49a3b2e941ccdb73e1bf",
+    "bytes": 521226
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Detail/grass_tuft_dry.png",
+    "destination": "Assets/StrategyEnv/Textures/Detail/grass_tuft_dry.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Detail/grass_tuft_dry.png",
+    "sha256": "98a6016b66aad98b18ee4d3c680c8a15e7212f0153a63820b547fcf438aad9dd",
+    "bytes": 67272
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Detail/grass_tuft_flowers.png",
+    "destination": "Assets/StrategyEnv/Textures/Detail/grass_tuft_flowers.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Detail/grass_tuft_flowers.png",
+    "sha256": "18bb72886d44668533e0c6904c0cd905b921646fd6704480de1844d19cb4b7a3",
+    "bytes": 72042
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Detail/grass_tuft_lush.png",
+    "destination": "Assets/StrategyEnv/Textures/Detail/grass_tuft_lush.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Detail/grass_tuft_lush.png",
+    "sha256": "a5fc2c0789dfda564c78a7e2fbb2706a4a7b3548aa250c94ae3cd26ba82afd85",
+    "bytes": 67010
+  },
+  {
+    "source": "StrategyEnv_1_Core/StrategyEnv/Textures/Water/water_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Water/water_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Water/water_normal.png",
+    "sha256": "67732b7d4976facf665af5d20a2b8a384d1cf8df958c2d75d8da9cbbc636251c",
+    "bytes": 1914055
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_albedo.png",
+    "sha256": "0eae69b3eabd20c6f93215d488cdd34e7a8dda495e869cb3a6758ecbffbf06a7",
+    "bytes": 1247823
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_mask.png",
+    "sha256": "882294dd94ce55c801afd6b37a6a0a2dd9d06ca78de722729056f8b538e29045",
+    "bytes": 1218015
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/cliff_rock/cliff_rock_normal.png",
+    "sha256": "e7bbd36733e2dc19ddc64ff77450f13f2d0018d62cabe97287b84225bee1d6f2",
+    "bytes": 2091622
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_albedo.png",
+    "sha256": "108359a9d6b446d31791871c41f0d9334d972de11ecf4ea296fe374ab8cfb1e0",
+    "bytes": 1441966
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_mask.png",
+    "sha256": "2b069c07cc6734dd765b9ac97ee1fe98f6c5932a7beaa35de501614d1f9bb669",
+    "bytes": 1670906
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_dry/dirt_dry_normal.png",
+    "sha256": "bec2ed42c85fb347201ba5716fa75c4127fccdc7c8bbc33ab46da8d5aee13788",
+    "bytes": 2241415
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_albedo.png",
+    "sha256": "c1ecc69148504ea120db3769460e1e80a66f24e8c0d96fecf6b7df139a587eb2",
+    "bytes": 1159511
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_mask.png",
+    "sha256": "50115e8e9b3cc9f73f141677f32cf2de289aedb8e6a3e9d8386d0e14b39c1f9e",
+    "bytes": 1185267
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/dirt_wet/dirt_wet_normal.png",
+    "sha256": "981c2bc3773a752a77fe9f52ceaa34382526937bd9d12379b6e2d66451ed0aff",
+    "bytes": 1210906
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/farmland/farmland_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_albedo.png",
+    "sha256": "9b3090bc6e1fdc234ab3ee7ec8dd462be07ff03c6c45f9e372f6894cc6ba2415",
+    "bytes": 1222014
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/farmland/farmland_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_mask.png",
+    "sha256": "e13f3f21de7fe11f3b4512074e6aa2c306c57c51b24f5d76ba86b374ac8efd18",
+    "bytes": 1517580
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/farmland/farmland_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/farmland/farmland_normal.png",
+    "sha256": "f6f6f55e3697f95a3ecdb57624ef04968abc365425e98d170e024d61a19d0980",
+    "bytes": 2245359
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_albedo.png",
+    "sha256": "ffd4c7c2e79485a4adc05ef6c9af2896637c2618c644d7b85e8234ca395f5cb9",
+    "bytes": 1931273
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_mask.png",
+    "sha256": "4ce1b9bf3f141f96919bccf260954b2e977f19a4fc7175b04cf459572a14feee",
+    "bytes": 1993889
+  },
+  {
+    "source": "StrategyEnv_2_1of4_TerrainTextures/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/forest_floor/forest_floor_normal.png",
+    "sha256": "304bd92101a071d7a9e41b30ddeb76c05722b2a2ffb5ef37edaa67e95baa09b5",
+    "bytes": 2547115
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_albedo.png",
+    "sha256": "19dc795f466370b83b32c216841ac2e851b9b8d6b65e1987aed7522adea24b72",
+    "bytes": 1822751
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_mask.png",
+    "sha256": "1ca6e23bd56f795178191dfe37edb0b07413341193b66fda71d7ec7a8c102aae",
+    "bytes": 2058157
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_dry/grass_dry_normal.png",
+    "sha256": "701763d549ae293124f67fc18ed9f9fb257de0209008378c14e2afc159464586",
+    "bytes": 2287628
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_albedo.png",
+    "sha256": "c66e74ebc776089a8a710ce8e64cc6cebeee498279a42dd6d3c235b0069b8f94",
+    "bytes": 1799039
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_mask.png",
+    "sha256": "c3fe03272a6d02b01e456b54511bee8221fc461dcf2c0615a38ea0e0d68c23d9",
+    "bytes": 2242393
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_lush/grass_lush_normal.png",
+    "sha256": "5ccad3309e3089808d5454e323bf054736edf64139e208a7eb531c3e6e0ac242",
+    "bytes": 2342799
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_albedo.png",
+    "sha256": "369969edbad86970882d854edf70fedc5c1dddbc830653979e9239633374247e",
+    "bytes": 1871739
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_mask.png",
+    "sha256": "ab5e0742c7efbf2cca0ff2acd173808759dd4ec88fc2328f8e1613b5356aaa7f",
+    "bytes": 2224995
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/grass_meadow/grass_meadow_normal.png",
+    "sha256": "cffa13577047926b10b104abceef15b50fe3701520c9ff7ad0f425968427df10",
+    "bytes": 2345938
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/gravel/gravel_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_albedo.png",
+    "sha256": "283e9e47bb48bc008be2a878bc095a36d5748ec38403ae6a4c9940e3d30a9575",
+    "bytes": 1685494
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/gravel/gravel_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_mask.png",
+    "sha256": "34b53129d38be2a944a65d45a11274bd6ce848426767489da3b2d29f92420dd1",
+    "bytes": 1825386
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/gravel/gravel_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/gravel/gravel_normal.png",
+    "sha256": "f9d1216f311d9bf5dc42016e8958d1087d99a5eb9e14d5521236d28d04282667",
+    "bytes": 1750636
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_albedo.png",
+    "sha256": "a1f969ba5bea96b4a9375ea720b2cc1b2c858fd2b83d17418b46310c4f65de1c",
+    "bytes": 1330764
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_mask.png",
+    "sha256": "729a5ca2457bf6b947c27cf23485d97061fdf0edeacdea1e54ade41e94790c41",
+    "bytes": 1497071
+  },
+  {
+    "source": "StrategyEnv_2_2of4_TerrainTextures/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/iron_ore/iron_ore_normal.png",
+    "sha256": "16d30ef671cbada54fdf222dda81eb3ac0b1118f5c93cd2cf5edde21f5c32f3b",
+    "bytes": 2150999
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_albedo.png",
+    "sha256": "9c380d7d6b24c4551cedb0af13927853c7794f9e3a77ed80e97389a7c08a7126",
+    "bytes": 1272457
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_mask.png",
+    "sha256": "40d279fc15efb233948c5c0ca0871345f85b28896a0e90ab6ba0e3abf7f2263f",
+    "bytes": 1533204
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/mud_swamp/mud_swamp_normal.png",
+    "sha256": "e4789c06259a6ad47d050f28d8d6ecf4fcb33ff3032e1ecc35b153b08643174f",
+    "bytes": 1760312
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_albedo.png",
+    "sha256": "7e11a4f6c8737799c21ab21d05b6db6551ac3e07cde6309369944ffaaff29f30",
+    "bytes": 1431825
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_mask.png",
+    "sha256": "71198a204a403e6aa6b0616418b6b8a8a48fbe7d902954c790301d86fe33cbcc",
+    "bytes": 1213886
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/path_trodden/path_trodden_normal.png",
+    "sha256": "1bf65bc5f62649ffa34c9dad22973fdf3ef54d88f288d99f92347001b6056b48",
+    "bytes": 1412629
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_albedo.png",
+    "sha256": "9773d829bcbd1ac52e94d7348d7c9ee05b79ebf41afcae0fd2f0a1d0e55ed53f",
+    "bytes": 1347475
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_mask.png",
+    "sha256": "73a240a76de89573223fceddd134ed1970aedd52293660c0b8c6d9d515dfdc4f",
+    "bytes": 1633086
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/pebbles_shore/pebbles_shore_normal.png",
+    "sha256": "b3f9ddac651bd5f2b53a187c2e58dc2439796c2e21a8408b670d31360ea53068",
+    "bytes": 1225244
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_albedo.png",
+    "sha256": "2ef07e9227271ce83587bb9f5e0d039d67a83f50db06a000cb21532d6024c7e3",
+    "bytes": 1557340
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_mask.png",
+    "sha256": "52c24bb420f9232db9d1263b018eaac6c6dfbe5821bdff761d609cc875021c3a",
+    "bytes": 1467891
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/quarry_stone/quarry_stone_normal.png",
+    "sha256": "f649df7917eb5e344e67685c63224136e34d2c1403eb791f7ae744564429c97b",
+    "bytes": 2092052
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_albedo.png",
+    "sha256": "c291a2ae41cb01eb9bf409f13cdf934019cc21c5748f26782297ff2a399cf478",
+    "bytes": 1551428
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_mask.png",
+    "sha256": "786842c9d99248d158885cff522f0b8c0f68de1b563bd33c8920100fee5d6399",
+    "bytes": 1996923
+  },
+  {
+    "source": "StrategyEnv_2_3of4_TerrainTextures/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/road_cobble/road_cobble_normal.png",
+    "sha256": "7a4060c7f9da219232ce3895c15a7b392d5b7c33c919cb4f1501a54055ff2f01",
+    "bytes": 2291877
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_albedo.png",
+    "sha256": "f69201b833370c4276d9ff8362f94a8c286d15026d2c7dd4b10187e68394aebe",
+    "bytes": 1843843
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_mask.png",
+    "sha256": "cbf3746e830f2ebcec91618f714e2260936a4a273c5e672b0c3de3a87a6bdcd6",
+    "bytes": 1872437
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_dry/sand_dry_normal.png",
+    "sha256": "ff68f2a00bee861f43a3b5c5bdecccc74e5a1abe9b103cf6ed160801be74a71f",
+    "bytes": 2272854
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_albedo.png",
+    "sha256": "e4e91c003a44523822cf02b91303c43a2ef184e09a84969144e7b908b7232f9d",
+    "bytes": 869409
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_mask.png",
+    "sha256": "b908ddbce1265825f80e92ad198dbded2b918829cca562e6aaf9a3be8f8ad043",
+    "bytes": 1208378
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/sand_wet/sand_wet_normal.png",
+    "sha256": "8423821e020430cbe5cb71c36e3a06253e6142c1ed5a469fa5edfcede35a7e27",
+    "bytes": 1105751
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/scree/scree_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/scree/scree_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/scree/scree_albedo.png",
+    "sha256": "1f5da8839d401d2f30992cd1138a3fa909a05a1db4e681897d5c6502fa53108c",
+    "bytes": 774743
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/scree/scree_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/scree/scree_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/scree/scree_mask.png",
+    "sha256": "cd6e51f7f5460b6e114d291447d120dc9e180a74668cce77e3b4daf25641f848",
+    "bytes": 1443283
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/scree/scree_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/scree/scree_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/scree/scree_normal.png",
+    "sha256": "5447c1e308baedb84498561fc914e308203f1e6f58ba41f9a06822183c488494",
+    "bytes": 2011895
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/snow/snow_albedo.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/snow/snow_albedo.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/snow/snow_albedo.png",
+    "sha256": "0f5904297445722ada04a9e91dfbab5d31cea0374d1f0214974dc763d754b0ee",
+    "bytes": 818928
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/snow/snow_mask.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/snow/snow_mask.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/snow/snow_mask.png",
+    "sha256": "f5447b1a4ec5c46456881e343329c926181f309d053e9408a547d9c15d537758",
+    "bytes": 988300
+  },
+  {
+    "source": "StrategyEnv_2_4of4_TerrainTextures/StrategyEnv/Textures/Terrain/snow/snow_normal.png",
+    "destination": "Assets/StrategyEnv/Textures/Terrain/snow/snow_normal.png",
+    "verifiedCopy": "Assets/StrategyEnv/Textures/Terrain/snow/snow_normal.png",
+    "sha256": "cb695044162081c6937b116d0231be24198d1ba725788d21afb37574f55a3120",
+    "bytes": 959831
+  }
+]

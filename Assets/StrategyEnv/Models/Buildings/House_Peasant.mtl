@@ -1,0 +1,24 @@
+newmtl stone
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ns 10
+
+newmtl plaster
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ns 10
+
+newmtl timber
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ns 10
+
+newmtl thatch
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ns 10
+
+newmtl dark_wood
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ns 10

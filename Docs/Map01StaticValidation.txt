@@ -1,0 +1,10 @@
+Editor import/render only; no simulation.
+Terrain: (512.00, 64.00, 512.00), 19 layers.
+Rocks: 1031; forest objects: 364.
+Free placement: 0.75m footprint sampling, max 7 degrees / 0.45m relief; no snapping, no height edits.
+Imported OBJ models: 16; house material groups: House_Stone, House_Plaster, House_Timber, House_Thatch, House_DarkWood.
+All 19 terrain layers have albedo, normal and mask.
+Heightmap max quantization error: 0,000977 m; no flattening.
+Valid saved building foundations: 9; missing scripts: 0; grid placement components: 0.
+Perspective camera confirmed.
+No Play mode, gameplay or performance simulations executed.

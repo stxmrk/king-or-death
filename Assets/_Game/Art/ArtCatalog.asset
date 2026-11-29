@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ArtCatalog
   m_EditorClassIdentifier: Assembly-CSharp::KingOrDeath.ArtCatalog
   enemyCloth: {fileID: 2100000, guid: db0e0e91f6bf65e46af09b24a72f3f17, type: 2}
-  house: {fileID: 384578744122578677, guid: 0813fb3616f90f7498da89c18e6161e0, type: 3}
+  house: {fileID: 568794917117785852, guid: 3a29828fd48abe44b9b474d232c20fb5, type: 3}
   swordsman: {fileID: 3496292516461353069, guid: 200dba99f00ebed4fa3b775c01318b32, type: 3}
   worker: {fileID: 7254206357355058502, guid: c99331f12f892c64b9c190a92d73f51f, type: 3}
   wolf: {fileID: 8128394267051315974, guid: f6f4437aaaf3a614cbcc6fbaee7d860f, type: 3}

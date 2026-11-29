@@ -1,0 +1,11 @@
+{
+  "name": "StrategyEnv.Editor",
+  "rootNamespace": "StrategyEnv.EditorTools",
+  "references": [
+    "StrategyEnv.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

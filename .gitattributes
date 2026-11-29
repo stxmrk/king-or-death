@@ -13,3 +13,13 @@
 
 *.blend binary
 *.fbx binary
+
+# Preserve supplied originals and binary terrain without line-ending conversion.
+ArtSource/Incoming/** -text
+Docs/Imports/StrategyEnv/** -text
+Assets/StrategyEnv/Maps/** -text
+Assets/StrategyEnv/Generated/Map01_TerrainData.asset binary
+*.obj text eol=lf
+*.mtl text eol=lf
+*.terrainlayer text eol=lf
+

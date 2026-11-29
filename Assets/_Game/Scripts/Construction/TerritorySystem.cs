@@ -1,22 +1,25 @@
 using UnityEngine;
 namespace KingOrDeath {
-    public class TerritorySystem : MonoBehaviour {
+    public class TerritorySystem:MonoBehaviour {
         public static ResourceStore At(Vector3 position,float margin=0){
-            ResourceStore best=null;float d=float.MaxValue;
-            foreach(var s in FindObjectsByType<ResourceStore>()){
-                float dist=Vector3.Distance(s.transform.position,position);
-                if(s.owner==Faction.Player&&dist+margin<=s.radius&&dist<d){best=s;d=dist;}
+            ResourceStore best=null;float distance=float.MaxValue;
+            foreach(var store in FindObjectsByType<ResourceStore>()){
+                float d=Vector2.Distance(new Vector2(position.x,position.z),new Vector2(store.transform.position.x,store.transform.position.z));
+                if(store.owner==Faction.Player&&d+margin<=store.radius&&d<distance){best=store;distance=d;}
             }return best;
         }
-        public static bool Valid(Vector3 p,out ResourceStore store,out string reason){
-            store=At(p,4);reason="Outside controlled territory";if(!store)return false;
-            reason="River, road or blocked ground";
-            if(Mathf.Abs(p.z+5)<5||Mathf.Abs(p.x)>59||Mathf.Abs(p.z)>43)return false;
-            for(float x=-3;x<=3;x+=2)for(float z=-3;z<=3;z+=2)if(!NavGrid.I.Walkable(p+new Vector3(x,0,z)))return false;
-            foreach(var b in FindObjectsByType<Building>())if(Mathf.Abs(p.x-b.transform.position.x)<b.footprint.x/2+4&&Mathf.Abs(p.z-b.transform.position.z)<b.footprint.y/2+4)return false;
-            foreach(var n in FindObjectsByType<ResourceNode>())if(Vector3.Distance(p,n.transform.position)<4)return false;
-            reason="Need 50 wood and 20 stone in "+store.title;
-            if(store.wood<50||store.stone<20)return false;reason="Build from "+store.title;return true;
+        public static bool Valid(Vector3 p,out ResourceStore store,out string reason)=>Valid(p,0,out store,out reason,out _);
+        public static bool Valid(Vector3 p,float yaw,out ResourceStore store,out string reason,out float baseHeight){
+            var size=new Vector2(7.4f,9);store=At(p,size.magnitude*.5f);baseHeight=TerrainWorld.Height(p);reason=Loc.T("pl.outside");if(!store)return false;
+            if(!TerrainWorld.BuildSurface(p,size,yaw,out baseHeight,out reason))return false;
+            // An oriented physics footprint prevents overlap, without square-cell occupancy.
+            var center=new Vector3(p.x,baseHeight+2.7f,p.z);
+            foreach(var hit in Physics.OverlapBox(center,new Vector3(3.7f,2.65f,4.5f),Quaternion.Euler(0,yaw,0),~0,QueryTriggerInteraction.Ignore)){
+                if(hit is TerrainCollider || hit.GetComponentInParent<Unit>())continue;
+                if(hit.GetComponentInParent<Building>()||hit.GetComponentInParent<ResourceNode>()||hit.GetComponentInParent<ResourceStore>()||hit.GetComponentInParent<LandscapeObstacle>()) {reason="Место занято объектом";return false;}
+            }
+            reason=Loc.F("pl.cost",Loc.Name(store.title));if(store.wood<50||store.stone<20)return false;
+            reason=Loc.F("pl.from",Loc.Name(store.title));return true;
         }
     }
 }
