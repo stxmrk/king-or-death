@@ -1,0 +1,6 @@
+{
+  "name": "StrategyEnv.Runtime",
+  "rootNamespace": "StrategyEnv",
+  "references": [],
+  "autoReferenced": true
+}

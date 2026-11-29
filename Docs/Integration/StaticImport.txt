@@ -1,0 +1,6 @@
+Map01 standalone environment, GitHub base ae4e7fc.
+19 terrain layers, 1025 height resolution, 3019 renderers checked.
+Materials, meshes and script references: valid.
+Obsolete missing components removed during conversion: 0.
+No game scripts, game HUD or obsolete gameplay loop in this scene.
+No Play mode or simulations executed.
