@@ -9,7 +9,7 @@ using UnityEditor.Animations;
 namespace KingOrDeath.Editor {
     public class ArtPackPostprocessor:AssetPostprocessor {
         void OnPreprocessTexture(){if(!assetPath.Contains("/_Game/Art/Textures/KOD_"))return;var t=(TextureImporter)assetImporter;t.maxTextureSize=1024;t.mipmapEnabled=true;t.textureCompression=TextureImporterCompression.CompressedHQ;t.anisoLevel=4;if(assetPath.Contains("_Normal"))t.textureType=TextureImporterType.NormalMap;else if(!assetPath.Contains("_BaseColor"))t.sRGBTexture=false;}
-        void OnPreprocessModel(){if(!assetPath.Contains("/_Game/Art/Models/KOD_")&&!assetPath.Contains("/_Game/Art/Models/"))return;var m=(ModelImporter)assetImporter;m.globalScale=1;m.useFileScale=true;m.importBlendShapes=false;m.importCameras=false;m.importLights=false;m.importVisibility=false;m.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;m.materialLocation=ModelImporterMaterialLocation.InPrefab;m.isReadable=true;m.importAnimation=true;m.animationType=ModelImporterAnimationType.Generic;m.animationCompression=ModelImporterAnimationCompression.Off;}
+        void OnPreprocessModel(){if(!assetPath.Contains("/_Game/Art/Models/")||!Path.GetFileName(assetPath).StartsWith("KOD_"))return; /* pack models only: the game's own FBX keep their settings */var m=(ModelImporter)assetImporter;m.globalScale=1;m.useFileScale=true;m.importBlendShapes=false;m.importCameras=false;m.importLights=false;m.importVisibility=false;m.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;m.materialLocation=ModelImporterMaterialLocation.InPrefab;m.isReadable=true;m.importAnimation=true;m.animationType=ModelImporterAnimationType.Generic;m.animationCompression=ModelImporterAnimationCompression.Off;}
     }
     public static class ArtPackImporter {
         const string Art="Assets/_Game/Art";
@@ -18,7 +18,7 @@ namespace KingOrDeath.Editor {
             foreach(var path in Directory.GetFiles(Art+"/Textures","*_BaseColor.png")){
                 string name=Path.GetFileName(path).Replace("_BaseColor.png","");string output=Art+"/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(output);if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,output);}m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(Art+"/Textures/"+name+"_BaseColor.png"));m.SetColor("_BaseColor",Color.white);m.SetTexture("_BumpMap",AssetDatabase.LoadAssetAtPath<Texture2D>(Art+"/Textures/"+name+"_Normal.png"));m.SetFloat("_BumpScale",.35f);m.EnableKeyword("_NORMALMAP");m.SetTexture("_MetallicGlossMap",AssetDatabase.LoadAssetAtPath<Texture2D>(Art+"/Textures/"+name+"_MetallicSmoothness.png"));m.EnableKeyword("_METALLICSPECGLOSSMAP");m.SetFloat("_Smoothness",1);m.SetTexture("_OcclusionMap",AssetDatabase.LoadAssetAtPath<Texture2D>(Art+"/Textures/"+name+"_AO.png"));m.enableInstancing=true;EditorUtility.SetDirty(m);
             }
-            foreach(var file in Directory.GetFiles(Art+"/Models","*.fbx",SearchOption.AllDirectories)){
+            foreach(var file in Directory.GetFiles(Art+"/Models","KOD_*.fbx",SearchOption.AllDirectories)){
                 string path=file.Replace('\\','/');var model=AssetDatabase.LoadAssetAtPath<GameObject>(path);if(!model)throw new Exception("FBX failed: "+path);
                 var go=(GameObject)PrefabUtility.InstantiatePrefab(model);go.name=model.name;
                 // FBX stores original material names in the importer even with material creation disabled.
@@ -38,7 +38,7 @@ namespace KingOrDeath.Editor {
                 var bounds=new Bounds();bool first=true;foreach(var r in levels[0].renderers){if(first){bounds=r.bounds;first=false;}else bounds.Encapsulate(r.bounds);}var collider=go.AddComponent<BoxCollider>();collider.center=bounds.center-go.transform.position;collider.size=bounds.size;
                 PrefabUtility.SaveAsPrefabAsset(go,Art+"/Prefabs/"+go.name+".prefab");UnityEngine.Object.DestroyImmediate(go);
             }
-            AssetDatabase.SaveAssets();Showcase();InstallGameplay();Debug.Log("KOD ART IMPORT COMPLETE");
+            AssetDatabase.SaveAssets();Showcase();Debug.Log("KOD ART IMPORT COMPLETE");
         }
         static void ConfigureAnimations(GameObject go,string path){
             var clips=AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview__")).ToArray();if(clips.Length==0)return;
@@ -46,12 +46,6 @@ namespace KingOrDeath.Editor {
             foreach(var clip in clips){string n=AssetShowcase.StateName(clip.name,go.name);var state=machine.AddState(n);state.motion=clip;if(n=="Idle")machine.defaultState=state;var settings=AnimationUtility.GetAnimationClipSettings(clip);settings.loopTime=n!="Die"&&n!="Hit"&&n!="PickUp";AnimationUtility.SetAnimationClipSettings(clip,settings);}
             var animator=go.GetComponent<Animator>();if(!animator)animator=go.AddComponent<Animator>();animator.runtimeAnimatorController=controller;animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;EditorUtility.SetDirty(controller);
         }
-        static GameObject Prefab(string name)=>AssetDatabase.LoadAssetAtPath<GameObject>(Art+"/Prefabs/"+name+".prefab");
-        static void InstallGameplay(){
-            if(!Prefab("KOD_Wolf"))return;string path=Art+"/ArtCatalog.asset";var catalog=AssetDatabase.LoadAssetAtPath<ArtCatalog>(path);if(!catalog){catalog=ScriptableObject.CreateInstance<ArtCatalog>();AssetDatabase.CreateAsset(catalog,path);}catalog.enemyCloth=AssetDatabase.LoadAssetAtPath<Material>(Art+"/Materials/KOD_Burgundy.mat");catalog.house=Prefab("KOD_House");catalog.worker=Prefab("KOD_Human_Worker");catalog.swordsman=Prefab("KOD_Human_Swordsman");catalog.wolf=Prefab("KOD_Wolf");catalog.outpost=Prefab("KOD_Outpost");catalog.wagon=Prefab("KOD_TradingWagon");EditorUtility.SetDirty(catalog);
-            EditorSceneManager.OpenScene("Assets/_Game/Scenes/Prototype_01.unity");var session=UnityEngine.Object.FindAnyObjectByType<GameSession>();var integration=session.GetComponent<ArtIntegration>();if(!integration)integration=session.gameObject.AddComponent<ArtIntegration>();integration.catalog=catalog;EditorSceneManager.SaveScene(session.gameObject.scene);AssetDatabase.SaveAssets();
-        }
-        public static void BuildGameplay(){InstallGameplay();PrototypeBuilder.BuildWindows();}
         public static void BuildAll(){Import();BuildShowcase();PrototypeBuilder.BuildWindows();}
         public static void BuildShowcase(){var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{"Assets/_Game/Scenes/AssetShowcase_01.unity"},locationPathName="Builds/AssetShowcase/KingOrDeath-AssetShowcase.exe",target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});if(report.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)throw new Exception("Showcase build failed");Debug.Log("ASSET SHOWCASE BUILD SUCCEEDED");}
         public static void Showcase(){
