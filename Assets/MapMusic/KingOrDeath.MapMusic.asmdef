@@ -1,0 +1,6 @@
+{
+    "name": "KingOrDeath.MapMusic",
+    "rootNamespace": "KingOrDeath",
+    "references": ["KingOrDeath"],
+    "autoReferenced": true
+}

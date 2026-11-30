@@ -1,0 +1,46 @@
+[
+  {
+    "source": "76a75d8b-d660-4013-a410-d0cc24b10d02.mp3",
+    "title": "The Age of Legends",
+    "role": "menu",
+    "original": "Assets/MapMusic/Resources/Audio/kod_age_of_legends.mp3",
+    "sha256": "08f0397e1aaf8ffd83d495c8d6cd0f69fbc007bfc3a4e7df54936dfb2d919000",
+    "runtime": "Assets/MapMusic/Resources/Audio/kod_age_of_legends.mp3",
+    "runtimeSha256": "08f0397e1aaf8ffd83d495c8d6cd0f69fbc007bfc3a4e7df54936dfb2d919000",
+    "excerptStartSeconds": null,
+    "durationSeconds": 119.413
+  },
+  {
+    "source": "edf734b6-3631-45f7-98dd-0ce31251f34d.mp3",
+    "title": "Brotherhood of Stone",
+    "role": "peace",
+    "original": "Assets/MapMusic/Resources/Audio/kod_brotherhood_of_stone.mp3",
+    "sha256": "02ebb20f9c0394a3b2a9849d78a95291b9b7eff4ec139f5bb56e28ba4bdba282",
+    "runtime": "Assets/MapMusic/Resources/Audio/kod_brotherhood_of_stone.mp3",
+    "runtimeSha256": "02ebb20f9c0394a3b2a9849d78a95291b9b7eff4ec139f5bb56e28ba4bdba282",
+    "excerptStartSeconds": null,
+    "durationSeconds": 118.789
+  },
+  {
+    "source": "f8a278ec-9ef5-4e69-8960-062b58539fe8.mp3",
+    "title": "The Legacy of Ancient Kings",
+    "role": "battle",
+    "original": "ArtSource/Music/kod_legacy_of_ancient_kings.mp3",
+    "sha256": "4bd88ea3d8766a978ece7885c04f7f99e338721022199bb1ae9ecefc1fd640ed",
+    "runtime": "Assets/MapMusic/Resources/Audio/kod_legacy_of_ancient_kings.ogg",
+    "runtimeSha256": "909df7ec1ebfd9be9321ad59d223a365724f3d123c7bec7b1841c2c6e95544eb",
+    "excerptStartSeconds": 46.0,
+    "durationSeconds": 72.813
+  },
+  {
+    "source": "fc794ee1-cc88-4782-a404-89d7014bbd61.mp3",
+    "title": "The Last Kingdom",
+    "role": "battle",
+    "original": "ArtSource/Music/kod_the_last_kingdom.mp3",
+    "sha256": "54ddba770714c4c3bc3b2fe2cee50a7bb25aad0d15c0114f46e96421c37717dc",
+    "runtime": "Assets/MapMusic/Resources/Audio/kod_the_last_kingdom.ogg",
+    "runtimeSha256": "5df7e5968b78dfe9e04d2dedb1ce52408c1cfddfa40877bf58dbafcb9f0483dc",
+    "excerptStartSeconds": 65.0,
+    "durationSeconds": 54.4
+  }
+]
