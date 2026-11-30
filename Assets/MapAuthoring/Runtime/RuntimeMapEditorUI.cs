@@ -16,7 +16,7 @@ namespace KingOrDeath.Mapping {
         static readonly string[] Categories = { "all", "buildings", "trees", "resources", "props", "bushes", "rocks" };
         static readonly (EditorTool tool, Glyph glyph)[] Tools = {
             (EditorTool.Terrain, Glyph.Terrain), (EditorTool.Paint, Glyph.Paint), (EditorTool.Objects, Glyph.Objects),
-            (EditorTool.Players, Glyph.Players), (EditorTool.Water, Glyph.Water), (EditorTool.Select, Glyph.Select), (EditorTool.Erase, Glyph.Erase),
+            (EditorTool.Units, Glyph.Units), (EditorTool.Players, Glyph.Players), (EditorTool.Water, Glyph.Water), (EditorTool.Select, Glyph.Select), (EditorTool.Erase, Glyph.Erase),
         };
 
         UIDocument ui;
@@ -76,6 +76,7 @@ namespace KingOrDeath.Mapping {
             undoButton = ToolbarButton(top, Glyph.Undo, "ed.tb.undo", "Ctrl+Z", () => History(false));
             redoButton = ToolbarButton(top, Glyph.Redo, "ed.tb.redo", "Ctrl+Y", () => History(true));
             Div(top, "ed-sep");
+            ToolbarButton(top, Glyph.Scenario, "ed.tb.scenario", "", ShowScenario);
             ToolbarButton(top, Glyph.Play, "ed.tb.test", "F5", TestMap).AddToClassList("ed-tb--gold");
             ToolbarButton(top, Glyph.Exit, "ed.tb.exit", "", () => Guard(Exit));
 
@@ -185,7 +186,7 @@ namespace KingOrDeath.Mapping {
         }
 
         Toggle Check(string key, bool value, Action<bool> change, string hotkey = null) {
-            var t = new Toggle(T(key) + (hotkey != null ? "  [" + hotkey + "]" : "")) { value = value, focusable = false };
+            var t = new Toggle { text = T(key) + (hotkey != null ? "  [" + hotkey + "]" : ""), value = value, focusable = false };
             t.AddToClassList("ed-check");
             t.RegisterValueChangedCallback(e => {
                 change(e.newValue);
@@ -236,6 +237,7 @@ namespace KingOrDeath.Mapping {
                 case EditorTool.Terrain: TerrainPanel(); break;
                 case EditorTool.Paint: PaintPanel(); break;
                 case EditorTool.Objects: ObjectsPanel(); break;
+                case EditorTool.Units: UnitsPanel(); break;
                 case EditorTool.Players: PlayersPanel(); break;
                 case EditorTool.Water: WaterPanel(); break;
                 case EditorTool.Select: SelectPanel(); break;
@@ -248,7 +250,7 @@ namespace KingOrDeath.Mapping {
         string PanelKey() {
             string castles = string.Join(",", Enumerable.Range(0, 8).Select(s => Castle(s) ? (int)Castle(s).data.occupant : -1));
             return string.Join("|", tool, brush.sculpt, lowerMode, brush.shape, Mathf.Round(brush.radius * 10), paintLayer, mixPaint, smoothPaint,
-                selectedItem, category, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
+                selectedItem, selectedUnit, squad, category, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
                 selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
                 Mathf.Round(brush.targetHeight * 10), document.layerIds.Length, GameSettings.Language);
         }
@@ -440,21 +442,48 @@ namespace KingOrDeath.Mapping {
             grid.Clear();
             for (int i = 0; i < catalog.items.Length; i++) {
                 var item = catalog.items[i];
-                if (item.castle || category != "all" && item.category != category) continue;
+                if (item.castle || item.unit || category != "all" && item.category != category) continue;
                 string name = ItemName(item);
                 if (search.Length > 0 && name.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0 && item.title.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 int n = i;
-                var b = Btn(grid, "ed-object", () => {
-                    selectedItem = n;
-                    Refresh();
-                    Toast(T("ed.n.picked.obj", ItemName(catalog.items[n])));
-                });
-                var pic = new Image { image = Thumbnail(item), scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
-                pic.AddToClassList("ed-object-img");
-                b.Add(pic);
-                Text(b, "ed-object-name", name);
-                b.EnableInClassList("ed-on", n == selectedItem);
+                ObjectTile(grid, n, n == selectedItem, () => selectedItem = n);
             }
+        }
+
+        void ObjectTile(VisualElement grid, int n, bool on, Action pick) {
+            var item = catalog.items[n];
+            var b = Btn(grid, "ed-object", () => {
+                pick();
+                Refresh();
+                Toast(T("ed.n.picked.obj", ItemName(item)));
+            });
+            var pic = new Image { image = Thumbnail(item), scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            pic.AddToClassList("ed-object-img");
+            b.Add(pic);
+            Text(b, "ed-object-name", ItemName(item));
+            b.EnableInClassList("ed-on", on);
+        }
+
+        void UnitsPanel() {
+            foreach (var (faction, key) in new[] { (Faction.Player, "ed.faction.crown"), (Faction.Enemy, "ed.faction.ashen"), (Faction.Wildlife, "ed.faction.wild") }) {
+                Section(key);
+                var grid = Div(body, "ed-objects");
+                for (int i = 0; i < catalog.items.Length; i++) {
+                    var item = catalog.items[i];
+                    if (!item.unit || item.faction != faction) continue;
+                    int n = i;
+                    ObjectTile(grid, n, n == selectedUnit, () => selectedUnit = n);
+                }
+            }
+            Section("ed.sec.placement");
+            var count = new SliderInt(T("ed.s.squad"), 1, 12) { value = squad, showInputField = true, focusable = false };
+            count.AddToClassList("ed-slider");
+            count.RegisterValueChangedCallback(e => squad = e.newValue);
+            body.Add(count);
+            SliderRow("ed.s.rotation", 0, 360, yaw, v => yaw = v);
+            Check("ed.c.randomyaw", randomYaw, v => randomYaw = v, "R");
+            Note(T("ed.note.units"));
+            KeyHints(body, "ЛКМ / LMB", "ed.k.unit", "Q / E", "ed.k.turn", "R", "ed.k.random");
         }
 
         static Glyph CategoryGlyph(string c) => c switch {
@@ -670,6 +699,73 @@ namespace KingOrDeath.Mapping {
             var row = Div(box, "ed-dialog-buttons");
             Btn(row, "ed-btn", () => Application.OpenURL(new Uri(MapStorage.Folder + Path.DirectorySeparatorChar).AbsoluteUri), T("ed.d.folder"));
             Btn(row, "ed-btn", CloseDialog, T("ed.d.close"));
+        }
+
+        // The scenario: briefing text, the player's start, the bots' raids. One undo step for the whole dialog.
+        void ShowScenario() {
+            EndChange();
+            var before = MapStorage.Encode(Capture(), catalog, true);
+            var st = document.settings;
+            string was = JsonUtility.ToJson(st);
+            var box = Dialog(T("ed.d.scenario"), "ed-dialog--wide");
+            var scroll = new ScrollView();
+            scroll.AddToClassList("ed-library");
+            box.Add(scroll);
+            void Fill() {
+                scroll.Clear();
+                Text(scroll, "ed-dialog-label", T("ed.sc.description"));
+                var desc = new TextField { multiline = true, value = st.description, maxLength = 1000 };
+                desc.AddToClassList("ed-desc");
+                desc.textEdition.placeholder = T("ed.sc.description.hint");
+                desc.RegisterValueChangedCallback(e => st.description = e.newValue ?? "");
+                scroll.Add(desc);
+                Text(scroll, "ed-dialog-label", T("ed.sc.start"));
+                IntRow(scroll, "ed.sc.wood", 0, 2000, st.wood, v => st.wood = v);
+                IntRow(scroll, "ed.sc.stone", 0, 2000, st.stone, v => st.stone = v);
+                IntRow(scroll, "ed.sc.food", 0, 2000, st.food, v => st.food = v);
+                var troops = new Toggle { text = T("ed.sc.troops"), value = st.troops, focusable = false };
+                troops.AddToClassList("ed-check");
+                troops.RegisterValueChangedCallback(e => st.troops = e.newValue);
+                scroll.Add(troops);
+                Text(scroll, "ed-dialog-label", T("ed.sc.bots"));
+                var presets = Div(scroll, "ed-seg ed-seg--wide");
+                for (int i = 0; i < 4; i++) {
+                    int n = i;
+                    var b = Btn(presets, "ed-seg-btn", () => {
+                        if (n < 3) st.Use(n);
+                        else st.difficulty = 3;
+                        Fill();
+                    }, T("ed.sc.diff." + n));
+                    b.EnableInClassList("ed-on", st.difficulty == n);
+                }
+                void Custom() => st.difficulty = 3;
+                IntRow(scroll, "ed.sc.raidstart", 0, 30, Mathf.RoundToInt(st.raidStart / 60), v => { st.raidStart = v * 60; Custom(); });
+                IntRow(scroll, "ed.sc.interval", 1, 10, Mathf.RoundToInt(st.raidInterval / 60), v => { st.raidInterval = v * 60; Custom(); });
+                IntRow(scroll, "ed.sc.size", 1, 20, st.raidSize, v => { st.raidSize = v; Custom(); });
+                IntRow(scroll, "ed.sc.growth", 0, 6, st.raidGrowth, v => { st.raidGrowth = v; Custom(); });
+                IntRow(scroll, "ed.sc.guards", 0, 20, st.guards, v => { st.guards = v; Custom(); });
+                Text(scroll, "ed-note", T("ed.sc.note"));
+            }
+            Fill();
+            var row = Div(box, "ed-dialog-buttons");
+            Btn(row, "ed-btn ed-btn--gold", () => {
+                st.Clamp();
+                CloseDialog();
+                if (JsonUtility.ToJson(st) == was) return;
+                undo.Add(before);
+                redo.Clear();
+                TrimHistory();
+                dirty = true;
+                Toast(T("ed.n.scenario"));
+                Refresh();
+            }, T("ed.d.done"));
+        }
+
+        static void IntRow(VisualElement parent, string key, int min, int max, int value, Action<int> change) {
+            var s = new SliderInt(Loc.T(key), min, max) { value = Mathf.Clamp(value, min, max), showInputField = true, focusable = false };
+            s.AddToClassList("ed-slider");
+            s.RegisterValueChangedCallback(e => change(e.newValue));
+            parent.Add(s);
         }
 
         void ConfirmDelete(string path, string title) {

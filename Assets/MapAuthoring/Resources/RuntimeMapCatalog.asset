@@ -23,6 +23,9 @@ MonoBehaviour:
     building: 1
     castle: 1
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 335402e6454eff84f90bdf86e9dd13ec
     title: ashen_hall
     category: buildings
@@ -33,6 +36,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: b49294eda4b36b94487a9d2a11964e6e
     title: ashen_tower
     category: buildings
@@ -43,6 +49,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 2d4742cc7d407364a9b9ef3f49944b51
     title: barracks
     category: buildings
@@ -53,6 +62,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: c02afb469452d7043a8ccfaa67ab5a56
     title: farm
     category: buildings
@@ -63,6 +75,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 240feacafdd6e2141aea6a1c6c85b3e8
     title: house
     category: buildings
@@ -73,6 +88,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 0cf9c4912597539418f933d8679019ec
     title: lumbermill
     category: buildings
@@ -83,6 +101,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: bf75e15bbb79c9b4f9d8e485c63f26fb
     title: quarry
     category: buildings
@@ -93,6 +114,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 411c0021e25bb4642b6c185adbc7991f
     title: storehouse
     category: buildings
@@ -103,6 +127,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: d0574acc0cbe5ab4392ae61a19dff2f2
     title: tower
     category: buildings
@@ -113,6 +140,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: f34f391dce61d3443a7d182078448f38
     title: v2_autumn
     category: bushes
@@ -123,6 +153,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 81cbe30910549504890344da0a2a8d2b
     title: v2_berry
     category: bushes
@@ -133,6 +166,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: e94e62eeee1202b4586eb6d6a054d7eb
     title: v2_fern
     category: bushes
@@ -143,6 +179,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 28d86c1e27d0d8a4c904206aa4f2af6f
     title: v2_flower_pink
     category: bushes
@@ -153,6 +192,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: b6483c8de6e57b34aae9342dcc05f541
     title: v2_flower_white
     category: bushes
@@ -163,6 +205,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 71e024e788b8bdc4990e6765427f51f9
     title: v2_golden_twig
     category: bushes
@@ -173,6 +218,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: cc83ab9f0eb2f9b4abcfecf92bfe3e93
     title: v2_low_olive
     category: bushes
@@ -183,6 +231,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: f925eed5bcb4834419db875dcb8b6193
     title: v2_round_lush
     category: bushes
@@ -193,6 +244,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: ce434845fc19df04281aefcff05313f0
     title: v2_tall_juniper
     category: bushes
@@ -203,6 +257,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 53af1a1c5bbdbfb4c9bba97b28447f50
     title: v2_thorn_dark
     category: bushes
@@ -213,6 +270,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 27aaff6cd224fa846a367c4fa52c4f67
     title: AshenTent
     category: props
@@ -223,6 +283,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 556bd5e5db0cc0241a022c678a0fe8c6
     title: Boulder
     category: props
@@ -233,6 +296,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 727e5769eff19d5469b845bf6e41191a
     title: Campfire
     category: props
@@ -243,6 +309,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: bc390d1d8f0159d40933e4603c3221fa
     title: Crates
     category: props
@@ -253,6 +322,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 64d7160958d92a048a88b6c0792ac895
     title: Fence
     category: props
@@ -263,6 +335,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: ef2b7e9d6ba798943a5628de8eb444f9
     title: Haystack
     category: props
@@ -273,6 +348,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 07d4c9d123a52f742aaccde36e05a40a
     title: KingStatue
     category: props
@@ -283,6 +361,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: ac612f200a7484c4e97241ab173aa74a
     title: LogPile
     category: props
@@ -293,6 +374,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 8b1a074198e2dd345bde592490c54d4e
     title: Outpost
     category: props
@@ -303,6 +387,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 3b8adb03aa05da847a20abe0b860d8e6
     title: Palisade
     category: props
@@ -313,6 +400,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 1178ff8b82fed294982467bb53e4de30
     title: RuinWall
     category: props
@@ -323,6 +413,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 20b1d09ec9ccf0f4aa8975b3e2fe5a97
     title: Signpost
     category: props
@@ -333,6 +426,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 71754976c0d87874c9de207e82ceb453
     title: Tent
     category: props
@@ -343,6 +439,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 41f3e810fed07f741a3d0bab9b67126a
     title: Well
     category: props
@@ -353,6 +452,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 7a38f243e9da1554f8ad9b74f77290e0
     title: Wheat
     category: props
@@ -363,6 +465,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 8b8fbb9447f9eb148973dcfe6b48a3a8
     title: WolfDen
     category: props
@@ -373,6 +478,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 07d9686e3009067409bc27036bc08b0c
     title: BerryBush
     category: resources
@@ -383,6 +491,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: a1cd98b54d4d03643b1585b20261a2ad
     title: StoneDeposit
     category: resources
@@ -393,6 +504,9 @@ MonoBehaviour:
     building: 1
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 45943c913a755964baf53c966d5a4eeb
     title: SM_RF_329_00
     category: rocks
@@ -403,6 +517,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 307556fbd69d9eb4b8c5fcb3a786adcc
     title: SM_RF_329_01
     category: rocks
@@ -413,6 +530,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 2c5a84e669fe04244842c0873e4514ee
     title: SM_RF_329_02
     category: rocks
@@ -423,6 +543,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 7eb015d06bc9002438b1c94f3766eada
     title: SM_RF_329_03
     category: rocks
@@ -433,6 +556,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: b1296882da21fa244a4dfc56a9c6bb31
     title: SM_RF_329_04
     category: rocks
@@ -443,6 +569,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 574139f855c4f6d4aad5616e0ada3df9
     title: SM_RF_329_05
     category: rocks
@@ -453,6 +582,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: aac2b561ef600a64db78d7fd31578b0f
     title: DeadTree
     category: trees
@@ -463,6 +595,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 1
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 96ebdfd8b2a83ed48ae1a5a65615eece
     title: Oak
     category: trees
@@ -473,6 +608,9 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 1
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 988d56050925e1c4990f8930eabb39ff
     title: Pine
     category: trees
@@ -483,6 +621,100 @@ MonoBehaviour:
     building: 0
     castle: 0
     tree: 1
+    unit: 0
+    unitKind: 0
+    faction: 0
+  - id: 2e11bd4cc9604dc449c4708f21f15900
+    title: Ashen_Archer
+    category: units
+    prefab: {fileID: 7705732743266517567, guid: 662f145ddaf81f84b88416cf9bdb8b22, type: 3}
+    source: {fileID: 1591757333266297672, guid: 2e11bd4cc9604dc449c4708f21f15900, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 4
+    faction: 2
+  - id: ff519c5c3bb5a934d8ab46e80becfd80
+    title: Ashen_Raider
+    category: units
+    prefab: {fileID: 5453879307782449241, guid: 5ee456e24be73584ab98051a1d907f07, type: 3}
+    source: {fileID: 4239525319078689149, guid: ff519c5c3bb5a934d8ab46e80becfd80, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 0
+    faction: 2
+  - id: 953549ef5c7e2ce459876607049380d9
+    title: Crown_Archer
+    category: units
+    prefab: {fileID: 6700699373485427131, guid: a1070404607df01449b98c4eb262677d, type: 3}
+    source: {fileID: 3493197663030881161, guid: 953549ef5c7e2ce459876607049380d9, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 4
+    faction: 1
+  - id: 96f123b610ec7b440ade72749b16badf
+    title: Crown_Swordsman
+    category: units
+    prefab: {fileID: 6469377055135668345, guid: 0b03f27620760d04cbc339528d1a1343, type: 3}
+    source: {fileID: 2276050698180811405, guid: 96f123b610ec7b440ade72749b16badf, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 0
+    faction: 1
+  - id: f16cc7eed25a2dc4885f532852dc4e2b
+    title: Crown_Wagon
+    category: units
+    prefab: {fileID: 1569308626580614479, guid: c89d8a959d5aba147a9a1eb6f39881a7, type: 3}
+    source: {fileID: 3776088243118475614, guid: f16cc7eed25a2dc4885f532852dc4e2b, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 3, y: 3}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 2
+    faction: 1
+  - id: ca75c25a2b2f4264fbc8dc2f95109092
+    title: Crown_Worker
+    category: units
+    prefab: {fileID: 4079060792169420906, guid: 14fe71bffab42784f8880d6cb1e6c133, type: 3}
+    source: {fileID: 6949065388768088811, guid: ca75c25a2b2f4264fbc8dc2f95109092, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 1
+    faction: 1
+  - id: 4f35ae3f6dcce274eaa3ba20597f82c9
+    title: Wolf
+    category: units
+    prefab: {fileID: 3955345195581077956, guid: 67a20d57285bbea45b3d96c105df784b, type: 3}
+    source: {fileID: 3204602746392362495, guid: 4f35ae3f6dcce274eaa3ba20597f82c9, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 3
+    faction: 3
   layers:
   - {fileID: 8574412962073106934, guid: cc33b41b9036a554592e2e0dd074fcda, type: 2}
   - {fileID: 8574412962073106934, guid: bed7031449da2ef47a9515a904c05c92, type: 2}

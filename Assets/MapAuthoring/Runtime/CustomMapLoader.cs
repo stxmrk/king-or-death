@@ -53,9 +53,15 @@ namespace KingOrDeath.Mapping {
             var posts = new List<Outpost>();
             var dens = new List<Vector3>();
 
+            var st = map.settings;
             foreach (var o in map.objects) {
                 var item = catalog.Find(o.assetId);
                 if (item.tree || item.castle) continue;
+                if (item.unit) {
+                    // placed units: the catalog's prefab for that side, facing as placed
+                    if (fresh) WorldBuilder.SpawnUnit(item.unitKind, item.faction, o.position, UnitCatalog.I.Find(item.unitKind, item.faction).title).transform.rotation = Quaternion.Euler(0, o.yaw, 0);
+                    continue;
+                }
                 var go = Instantiate(item.source ? item.source : item.prefab, o.position, Quaternion.Euler(0, o.yaw, 0), world);
                 go.transform.localScale *= o.scale;
                 var building = go.GetComponent<Building>();
@@ -78,11 +84,11 @@ namespace KingOrDeath.Mapping {
                     var keep = Instantiate(item.source, s.position, Quaternion.Euler(0, s.yaw, 0), world);
                     var store = keep.GetComponent<ResourceStore>();
                     store.title = map.title;
-                    store.wood = 200;
-                    store.stone = 100;
-                    store.food = 150;
+                    store.wood = st.wood;
+                    store.stone = st.stone;
+                    store.food = st.food;
                     session.keep = store;
-                    if (fresh) Troops(keep.transform, map);
+                    if (fresh && st.troops) Troops(keep.transform, map);
                 } else {
                     var hall = Instantiate(catalog.enemyCastle, s.position, Quaternion.Euler(0, s.yaw, 0), world);
                     var camp = hall.AddComponent<WarCamp>();
@@ -92,12 +98,13 @@ namespace KingOrDeath.Mapping {
                     toward.y = 0;
                     gate.position = Level.Ground(s.position + (toward.sqrMagnitude > 1 ? toward.normalized : Vector3.back) * 15);
                     camp.gate = gate;
-                    camp.autoStart = 240;
-                    camp.firstDelay = 60;
-                    camp.interval = 150;
-                    camp.firstSize = 4;
-                    camp.growth = 2;
-                    camp.guards = 6;
+                    // the first raid comes at raidStart; 0: the camp only guards
+                    camp.autoStart = st.raidStart;
+                    camp.firstDelay = 1;
+                    camp.interval = st.raidInterval;
+                    camp.firstSize = st.raidSize;
+                    camp.growth = st.raidGrowth;
+                    camp.guards = st.guards;
                     halls.Add(hall.GetComponent<Building>());
                 }
             }
@@ -121,7 +128,8 @@ namespace KingOrDeath.Mapping {
             story.titleKey = map.title;
             story.hudTitleKey = map.title;
             story.chapterKey = "brief.custom.chapter";
-            story.briefingKey = war ? "brief.custom" : "brief.custom.sandbox";
+            // the author's description is shown as is (Loc falls back to the text itself)
+            story.briefingKey = !string.IsNullOrWhiteSpace(st.description) ? st.description : war ? "brief.custom" : "brief.custom.sandbox";
             story.goalKeys = war ? new[] { "brief.custom.goal.1", "brief.custom.goal.2", "brief.custom.goal.3" } : new[] { "brief.custom.goal.1" };
             story.voice = null;
             string key = war ? Conquer : Sandbox;

@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace KingOrDeath.Mapping {
-    public enum EditorTool { Terrain, Paint, Objects, Players, Water, Select, Erase }
+    public enum EditorTool { Terrain, Paint, Objects, Units, Players, Water, Select, Erase }
 
     // The in-game map editor (World Editor style): terrain sculpt and paint, objects, player starts, water, select
     // and erase, with undo, a minimap and a test match. This half is the world and input; RuntimeMapEditorUI the panels.
@@ -23,7 +23,7 @@ namespace KingOrDeath.Mapping {
 
         // tool state
         bool lowerMode, mixPaint, smoothPaint, randomYaw = true, randomScale, scatter, natureOnlyErase;
-        int selectedItem = -1, paintLayer, slot;
+        int selectedItem = -1, selectedUnit = -1, paintLayer, slot, squad = 1;
         float yaw, scale = 1, spacing = 4, eraseRadius = 6;
         CastleOccupant occupant;
         RuntimeMapObject selection, hover;
@@ -54,7 +54,13 @@ namespace KingOrDeath.Mapping {
         public bool CanRedo => redo.Count > 0;
         public Camera View => view;
         public RuntimeMapObject Selection => selection;
-        public RuntimeMapCatalog.Item SelectedItem => selectedItem >= 0 && selectedItem < catalog.items.Length ? catalog.items[selectedItem] : null;
+        // the Objects and Units tools each keep their own pick
+        public RuntimeMapCatalog.Item SelectedItem {
+            get {
+                int i = tool == EditorTool.Units ? selectedUnit : selectedItem;
+                return i >= 0 && i < catalog.items.Length ? catalog.items[i] : null;
+            }
+        }
 
         public void Initialize(RuntimeMapCatalog assets, PanelSettings panel) {
             catalog = assets;
@@ -407,6 +413,23 @@ namespace KingOrDeath.Mapping {
             if (randomYaw) yaw = UnityEngine.Random.Range(0, 360f);
         }
 
+        // A unit squad in a loose grid round p; each unit is checked on its own.
+        void StampSquad(Vector3 p) {
+            var item = SelectedItem;
+            int n = item != null && item.unit ? squad : 1, columns = Mathf.CeilToInt(Mathf.Sqrt(n));
+            float gap = item != null && item.unitKind == UnitKind.Wagon ? 4.5f : 2.2f;
+            var turn = Quaternion.Euler(0, yaw, 0);
+            for (int i = 0; i < n; i++) {
+                var offset = new Vector3((i % columns - (columns - 1) / 2f) * gap, 0, (i / columns - (n - 1) / columns / 2f) * gap);
+                var at = p + turn * offset;
+                at.y = terrain.SampleHeight(at);
+                float keep = yaw;
+                StampObject(at);
+                if (n > 1) yaw = keep; // a squad faces one way
+            }
+            if (n > 1 && randomYaw) yaw = UnityEngine.Random.Range(0, 360f);
+        }
+
         public RuntimeMapObject Castle(int s) => placed.FirstOrDefault(o => o && o.data.castleSlot == s);
 
         // Puts slot s's castle at p (moves it when it already stands somewhere).
@@ -610,11 +633,11 @@ namespace KingOrDeath.Mapping {
                 return;
             }
             if (Input.GetKeyDown(KeyCode.F5)) TestMap();
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < 8; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) SetTool((EditorTool)i);
             float grow = Input.GetKeyDown(KeyCode.RightBracket) ? 1.25f : Input.GetKeyDown(KeyCode.LeftBracket) ? .8f : 1;
             if (grow != 1) {
-                if (tool == EditorTool.Objects) scale = Mathf.Clamp(scale * grow, .2f, 3);
+                if (tool == EditorTool.Objects || tool == EditorTool.Units) scale = Mathf.Clamp(scale * grow, .2f, 3);
                 else if (tool == EditorTool.Erase) eraseRadius = Mathf.Clamp(eraseRadius * grow, 1, 60);
                 else brush.radius = Mathf.Clamp(brush.radius * grow, .5f, 60);
                 Refresh();
@@ -627,7 +650,7 @@ namespace KingOrDeath.Mapping {
                     Refresh();
                 }
             }
-            if (Input.GetKeyDown(KeyCode.R) && tool == EditorTool.Objects) {
+            if (Input.GetKeyDown(KeyCode.R) && (tool == EditorTool.Objects || tool == EditorTool.Units)) {
                 randomYaw = !randomYaw;
                 Refresh();
             }
@@ -714,9 +737,10 @@ namespace KingOrDeath.Mapping {
                     }
                     break;
                 case EditorTool.Objects:
+                case EditorTool.Units:
                     if (down) {
                         BeginChange();
-                        StampObject(hit);
+                        StampSquad(hit);
                         previousHit = hit;
                     } else if (stroke && held && scatter && SelectedItem != null && !SelectedItem.building && Vector3.Distance(previousHit, hit) > spacing) {
                         StampObject(hit + UnityEngine.Random.insideUnitSphere.WithY(0) * spacing * .35f);
@@ -795,7 +819,7 @@ namespace KingOrDeath.Mapping {
 
         void Preview() {
             bool brushTool = tool == EditorTool.Terrain || tool == EditorTool.Paint || tool == EditorTool.Erase;
-            bool objectTool = tool == EditorTool.Objects && SelectedItem != null || tool == EditorTool.Players;
+            bool objectTool = (tool == EditorTool.Objects || tool == EditorTool.Units) && SelectedItem != null || tool == EditorTool.Players;
             ring.enabled = hasHit && (brushTool || objectTool) && !moving;
             if (!ring.enabled) {
                 if (ghost) ghost.SetActive(false);
@@ -803,7 +827,7 @@ namespace KingOrDeath.Mapping {
             }
             var item = tool == EditorTool.Players ? catalog.items.First(i => i.castle) : SelectedItem;
             bool valid = true;
-            if (tool == EditorTool.Objects) valid = CanPlace(hit, out _);
+            if (tool == EditorTool.Objects || tool == EditorTool.Units) valid = CanPlace(hit, out _);
             if (tool == EditorTool.Players) valid = Placement(hit, item, 0, 1, Castle(slot), slot, Castle(slot) ? Castle(slot).data.occupant : occupant, out _);
             var color = !valid ? new Color(1, .3f, .2f) : tool == EditorTool.Erase ? new Color(1, .45f, .3f) : tool == EditorTool.Paint ? new Color(.55f, .9f, .6f) : new Color(.95f, .8f, .45f);
             ringMaterial.SetColor("_BaseColor", color);
@@ -822,7 +846,7 @@ namespace KingOrDeath.Mapping {
                 if (ghost) ghost.SetActive(false);
                 return;
             }
-            int key = tool == EditorTool.Players ? -2 - (int)(Castle(slot) ? Castle(slot).data.occupant : occupant) : selectedItem;
+            int key = tool == EditorTool.Players ? -2 - (int)(Castle(slot) ? Castle(slot).data.occupant : occupant) : Array.IndexOf(catalog.items, item);
             if (ghostItem != key || !ghost) {
                 if (ghost) Destroy(ghost);
                 var prefab = tool == EditorTool.Players ? VisualFor(new MapObjectData { assetId = item.id, castleSlot = slot, occupant = Castle(slot) ? Castle(slot).data.occupant : occupant }) : item.prefab;

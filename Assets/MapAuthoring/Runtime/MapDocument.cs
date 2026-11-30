@@ -14,6 +14,43 @@ namespace KingOrDeath.Mapping {
         public int castleSlot = -1;
         public CastleOccupant occupant;
     }
+    // The scenario of a map: briefing text, the player's start and how hard the bots raid.
+    [Serializable] public sealed class MapSettings {
+        public string description = "";
+        public int wood = 200, stone = 100, food = 150;
+        [Tooltip("The player's keep comes with workers, swordsmen and archers.")]
+        public bool troops = true;
+        [Tooltip("0 easy, 1 normal, 2 hard, 3 custom (the values below as set).")]
+        public int difficulty = 1;
+        [Tooltip("First raid after this many seconds; 0: bots never raid, they only guard.")]
+        public float raidStart = 240;
+        public float raidInterval = 150;
+        public int raidSize = 4, raidGrowth = 2, guards = 6;
+
+        public static readonly (float start, float interval, int size, int growth, int guards)[] Presets = {
+            (420, 210, 3, 1, 4), (240, 150, 4, 2, 6), (150, 110, 6, 3, 9),
+        };
+
+        public void Use(int preset) {
+            difficulty = preset;
+            if (preset < 0 || preset >= Presets.Length) return;
+            (raidStart, raidInterval, raidSize, raidGrowth, guards) = Presets[preset];
+        }
+
+        // Files are user data: keep every value in range instead of trusting it.
+        public void Clamp() {
+            description = (description ?? "").Length > 1000 ? description.Substring(0, 1000) : description ?? "";
+            wood = Mathf.Clamp(wood, 0, 10000);
+            stone = Mathf.Clamp(stone, 0, 10000);
+            food = Mathf.Clamp(food, 0, 10000);
+            difficulty = Mathf.Clamp(difficulty, 0, 3);
+            raidStart = float.IsFinite(raidStart) && raidStart > 0 ? Mathf.Clamp(raidStart, 30, 3600) : 0;
+            raidInterval = float.IsFinite(raidInterval) ? Mathf.Clamp(raidInterval, 30, 1200) : 150;
+            raidSize = Mathf.Clamp(raidSize, 1, 30);
+            raidGrowth = Mathf.Clamp(raidGrowth, 0, 10);
+            guards = Mathf.Clamp(guards, 0, 30);
+        }
+    }
     [Serializable] public sealed class MapDocument {
         public int version = 1, heightResolution = 257, alphaResolution = 256;
         public string id = Guid.NewGuid().ToString("N"), title = "Новая карта", savedUtc;
@@ -21,9 +58,12 @@ namespace KingOrDeath.Mapping {
         public float waterLevel = 4;
         public string[] layerIds;
         public MapObjectData[] objects = new MapObjectData[0];
+        public MapSettings settings = new MapSettings();
         [NonSerialized] public float[] heights, splats;
 
         public void Validate(RuntimeMapCatalog catalog) {
+            if (settings == null) settings = new MapSettings(); // maps saved before scenarios
+            settings.Clamp();
             if (version != 1 || !Guid.TryParseExact(id, "N", out _)) throw new InvalidDataException("Неизвестный формат карты");
             if (string.IsNullOrWhiteSpace(title) || title.Length > 80) throw new InvalidDataException("Название карты: 1–80 символов");
             if (heightResolution != 257 || alphaResolution != 256 || !Finite(size.x) || !Finite(size.y) || !Finite(size.z) || size.x < 64 || size.x > 1024 || size.z < 64 || size.z > 1024 || size.y != 128 || !Finite(waterLevel) || waterLevel < 0 || waterLevel > 128) throw new InvalidDataException("Недопустимый размер карты");

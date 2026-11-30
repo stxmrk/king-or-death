@@ -5,7 +5,7 @@ namespace KingOrDeath.Mapping {
     public sealed class RuntimeMapCatalog : ScriptableObject {
         [Serializable] public sealed class Item {
             public string id, title;
-            [Tooltip("castle, buildings, trees, resources, props, bushes or rocks (MapEditorText names them).")]
+            [Tooltip("castle, buildings, trees, resources, props, bushes, rocks or units (MapEditorText names them).")]
             public string category;
             [Tooltip("Inert visual the editor places: no game scripts.")]
             public GameObject prefab;
@@ -14,6 +14,10 @@ namespace KingOrDeath.Mapping {
             public Texture2D thumbnail;
             public Vector2 footprint;
             public bool building, castle, tree;
+            [Tooltip("A unit: the match spawns its kind for its faction (UnitCatalog) instead of placing a prefab.")]
+            public bool unit;
+            public UnitKind unitKind;
+            public Faction faction;
         }
         public Item[] items;
         public TerrainLayer[] layers;

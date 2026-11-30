@@ -1010,3 +1010,26 @@
     font-size: 12px;
     color: rgb(150, 148, 128);
 }
+
+/* scenario dialog */
+
+.ed .ed-desc {
+    margin: 0 0 6px 0;
+}
+
+.ed .ed-desc .unity-base-text-field__input {
+    min-height: 96px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+    font-size: 14px;
+}
+
+.ed-seg--wide {
+    margin: 2px 0 8px 0;
+}
+
+.ed-seg--wide .ed-seg-btn {
+    width: 120px;
+    height: 32px;
+    font-size: 14px;
+}

@@ -10,6 +10,7 @@ namespace KingOrDeath.Mapping {
         ShapeSoft, ShapeHard, ShapeNoise, ShapeRidge, ShapeSquare,
         Move, RotateLeft, RotateRight, Copy, Delete, Focus,
         Grid, House, Ore, Crate, Bush, Rock,
+        Units, Scenario, Road, River, Dice, Eye, GridLines,
     }
 
     // Line icons drawn in the element's text colour, so hover and active states recolour them from USS.
@@ -227,6 +228,57 @@ namespace KingOrDeath.Mapping {
                     Circle(.5f, .36f, .2f);
                     Line(P(.1f, .9f), P(.9f, .9f));
                     break;
+                case Glyph.Units:
+                    Circle(.5f, .26f, .15f);
+                    Line(P(.2f, .9f), P(.24f, .6f), P(.36f, .48f), P(.64f, .48f), P(.76f, .6f), P(.8f, .9f));
+                    Line(P(.86f, .1f), P(.86f, .74f));
+                    Line(P(.78f, .58f), P(.94f, .58f));
+                    break;
+                case Glyph.Scenario:
+                    Shape(false, P(.24f, .14f), P(.84f, .14f), P(.84f, .78f), P(.24f, .78f));
+                    Line(P(.12f, .86f), P(.72f, .86f), P(.72f, .78f));
+                    Line(P(.12f, .86f), P(.12f, .26f), P(.24f, .26f));
+                    Line(P(.38f, .34f), P(.7f, .34f));
+                    Line(P(.38f, .48f), P(.7f, .48f));
+                    Line(P(.38f, .62f), P(.6f, .62f));
+                    break;
+                case Glyph.Road:
+                    Line(P(.18f, .94f), P(.42f, .06f));
+                    Line(P(.82f, .94f), P(.58f, .06f));
+                    Line(P(.5f, .18f), P(.5f, .3f));
+                    Line(P(.5f, .46f), P(.5f, .58f));
+                    Line(P(.5f, .74f), P(.5f, .88f));
+                    break;
+                case Glyph.River:
+                    p.BeginPath();
+                    p.MoveTo(P(.2f, .06f));
+                    p.BezierCurveTo(P(.6f, .3f), P(.1f, .6f), P(.5f, .94f));
+                    p.Stroke();
+                    p.BeginPath();
+                    p.MoveTo(P(.5f, .06f));
+                    p.BezierCurveTo(P(.9f, .3f), P(.4f, .6f), P(.8f, .94f));
+                    p.Stroke();
+                    break;
+                case Glyph.Dice:
+                    Shape(false, P(.14f, .14f), P(.86f, .14f), P(.86f, .86f), P(.14f, .86f));
+                    Circle(.32f, .32f, .06f, true);
+                    Circle(.5f, .5f, .06f, true);
+                    Circle(.68f, .68f, .06f, true);
+                    break;
+                case Glyph.Eye:
+                    p.BeginPath();
+                    p.MoveTo(P(.06f, .5f));
+                    p.BezierCurveTo(P(.3f, .16f), P(.7f, .16f), P(.94f, .5f));
+                    p.BezierCurveTo(P(.7f, .84f), P(.3f, .84f), P(.06f, .5f));
+                    p.Stroke();
+                    Circle(.5f, .5f, .12f, true);
+                    break;
+                case Glyph.GridLines:
+                    for (int i = 0; i < 3; i++) {
+                        Line(P(.2f + i * .3f, .08f), P(.2f + i * .3f, .92f));
+                        Line(P(.08f, .2f + i * .3f), P(.92f, .2f + i * .3f));
+                    }
+                    break;
                 case Glyph.Rock:
                     Shape(false, P(.08f, .86f), P(.2f, .44f), P(.46f, .2f), P(.72f, .3f), P(.92f, .62f), P(.86f, .86f));
                     Line(P(.46f, .2f), P(.5f, .52f), P(.72f, .3f));
@@ -246,12 +298,12 @@ namespace KingOrDeath.Mapping {
             generateVisualContent += Draw;
         }
 
-        void Ring(Painter2D p, Camera cam, Vector3 at, float radius, Color c, float width) {
+        void Ring(Painter2D p, Camera cam, Vector3 at, float radius, Color c, float width, int segments = 48) {
             p.strokeColor = c;
             p.lineWidth = width;
             p.BeginPath();
-            for (int i = 0; i <= 48; i++) {
-                float a = i * Mathf.PI * 2 / 48;
+            for (int i = 0; i <= segments; i++) {
+                float a = i * Mathf.PI * 2 / segments;
                 var w = at + new Vector3(Mathf.Cos(a) * radius, 0, Mathf.Sin(a) * radius);
                 w.y = editor.terrain.SampleHeight(w) + .2f;
                 var s = RuntimePanelUtils.CameraTransformWorldToPanel(panel, w, cam);
@@ -265,6 +317,15 @@ namespace KingOrDeath.Mapping {
             var cam = editor.View;
             if (!cam || panel == null || !editor.terrain) return;
             var p = ctx.painter2D;
+            // units: a small ring in their side's colour (Crown teal, Ashen red, wild grey)
+            var eye = cam.transform.position;
+            foreach (var o in editor.placed) {
+                if (!o) continue;
+                var item = editor.catalog.Find(o.data.assetId);
+                if (!item.unit || (o.transform.position - eye).sqrMagnitude > 300 * 300 || cam.WorldToScreenPoint(o.transform.position).z <= 0) continue;
+                var c = item.faction == Faction.Player ? new Color(.25f, .78f, .8f, .9f) : item.faction == Faction.Enemy ? new Color(.92f, .28f, .2f, .9f) : new Color(.75f, .75f, .7f, .8f);
+                Ring(p, cam, o.transform.position, item.unitKind == UnitKind.Wagon ? 1.8f : .9f, c, 2, 16);
+            }
             for (int s = 0; s < 8; s++) {
                 var castle = editor.Castle(s);
                 if (!castle || cam.WorldToScreenPoint(castle.transform.position).z <= 0) continue;

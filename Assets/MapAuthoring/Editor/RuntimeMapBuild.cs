@@ -18,7 +18,7 @@ namespace KingOrDeath.Mapping.Editor {
         public static void PrepareCatalog(bool refreshVisuals){
             Directory.CreateDirectory(Folder+"/Prefabs");Directory.CreateDirectory("Docs/MapEditor");AssetDatabase.Refresh();
             var path="Assets/MapAuthoring/Resources/RuntimeMapCatalog.asset";var catalog=AssetDatabase.LoadAssetAtPath<RuntimeMapCatalog>(path);if(!catalog){catalog=ScriptableObject.CreateInstance<RuntimeMapCatalog>();AssetDatabase.CreateAsset(catalog,path);}
-            var sources=AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/_Game/Prefabs/Kit/Buildings","Assets/_Game/Prefabs/Kit/Nature","Assets/RockForge/Prefabs","Assets/VegetationV2/Prefabs"}.Where(AssetDatabase.IsValidFolder).ToArray()).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p=>p).ToArray();
+            var sources=AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/_Game/Prefabs/Kit/Buildings","Assets/_Game/Prefabs/Kit/Nature","Assets/_Game/Prefabs/Kit/Units","Assets/RockForge/Prefabs","Assets/VegetationV2/Prefabs"}.Where(AssetDatabase.IsValidFolder).ToArray()).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p=>p).ToArray();
             // Rock importer stores prefabs next to generated assets in some deliveries.
             sources=sources.Concat(AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/RockForge"}).Select(AssetDatabase.GUIDToAssetPath)).Distinct().ToArray();
             var items=new List<RuntimeMapCatalog.Item>();
@@ -26,14 +26,15 @@ namespace KingOrDeath.Mapping.Editor {
                 if(source.IndexOf("bridge",StringComparison.OrdinalIgnoreCase)>=0)continue;
                 var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(source);if(!prefab)continue;
                 var building=prefab.GetComponent<Building>();bool isBuilding=building;bool castle=prefab.name.Equals("keep",StringComparison.OrdinalIgnoreCase);var footprint=building?building.footprint:Vector2.one*1.4f;
-                bool resource=prefab.GetComponent<ResourceNode>();
+                bool resource=prefab.GetComponent<ResourceNode>();var unit=prefab.GetComponent<Unit>();
+                if(unit)footprint=Vector2.one*(unit.kind==UnitKind.Wagon?3:1.2f);
                 // kit trees carry their mesh on the root (terrain tree prototypes); a match plants them on the terrain
                 bool tree=!isBuilding&&!resource&&prefab.GetComponent<MeshFilter>();
                 string id=AssetDatabase.AssetPathToGUID(source);string dest=Folder+"/Prefabs/"+id+".prefab";
                 var visual=refreshVisuals?null:AssetDatabase.LoadAssetAtPath<GameObject>(dest);
                 if(!visual){
                     var staging=new GameObject("Inactive asset preparation");staging.SetActive(false);var go=Object.Instantiate(prefab,staging.transform);go.name=prefab.name;
-                    foreach(var script in go.GetComponentsInChildren<MonoBehaviour>(true))Object.DestroyImmediate(script);
+                    foreach(var script in go.GetComponentsInChildren<MonoBehaviour>(true).Reverse())Object.DestroyImmediate(script); // dependents (RequireComponent) were added later: remove them first
                     foreach(var body in go.GetComponentsInChildren<Rigidbody>(true))Object.DestroyImmediate(body);
                     foreach(var listener in go.GetComponentsInChildren<AudioSource>(true))Object.DestroyImmediate(listener);
                     if(!go.GetComponentInChildren<Collider>()){
@@ -41,8 +42,8 @@ namespace KingOrDeath.Mapping.Editor {
                     }
                     visual=PrefabUtility.SaveAsPrefabAsset(go,dest);Object.DestroyImmediate(staging);
                 }
-                string category=castle?"castle":isBuilding&&building.def?"buildings":source.Contains("VegetationV2")?"bushes":source.Contains("RockForge")?"rocks":tree?"trees":resource?"resources":"props";
-                items.Add(new RuntimeMapCatalog.Item{id=id,title=prefab.name,category=category,prefab=visual,source=prefab,building=isBuilding,castle=castle,tree=tree,footprint=footprint});
+                string category=unit?"units":castle?"castle":isBuilding&&building.def?"buildings":source.Contains("VegetationV2")?"bushes":source.Contains("RockForge")?"rocks":tree?"trees":resource?"resources":"props";
+                items.Add(new RuntimeMapCatalog.Item{id=id,title=prefab.name,category=category,prefab=visual,source=prefab,building=isBuilding,castle=castle,tree=tree,footprint=footprint,unit=unit,unitKind=unit?unit.kind:default,faction=unit?unit.faction:default});
             }
             catalog.items=items.OrderByDescending(i=>i.castle).ThenBy(i=>i.category).ThenBy(i=>i.title).ToArray();
             // the game's hand-painted layers first (new maps use them), then the older StrategyEnv set that saved maps may use
