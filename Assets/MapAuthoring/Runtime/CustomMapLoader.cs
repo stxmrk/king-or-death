@@ -132,6 +132,7 @@ namespace KingOrDeath.Mapping {
             story.briefingKey = !string.IsNullOrWhiteSpace(st.description) ? st.description : war ? "brief.custom" : "brief.custom.sandbox";
             story.goalKeys = war ? new[] { "brief.custom.goal.1", "brief.custom.goal.2", "brief.custom.goal.3" } : new[] { "brief.custom.goal.1" };
             story.voice = null;
+            story.hostKey = "hud.host.camps";
             string key = war ? Conquer : Sandbox;
             story.beats = new[] { new Story.Beat { key = key, goal = Story.Goal.Milestone, target = key } };
         }

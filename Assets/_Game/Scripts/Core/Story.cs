@@ -49,6 +49,9 @@ namespace KingOrDeath
         public string art = "briefing-art--stoneford";
         public string[] goalKeys = { "brief.sf.goal.1", "brief.sf.goal.2", "brief.sf.goal.3" };
 
+        [Tooltip("HUD threats line under the Ashen host while no raid is on (Loc key).")]
+        public string hostKey = "hud.host.bridge";
+
         [Tooltip("Narrator line under Resources/Audio, without the _en/_ru suffix; empty for none.")]
         public string voice;
 

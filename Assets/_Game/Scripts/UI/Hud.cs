@@ -1193,7 +1193,7 @@ namespace KingOrDeath
                 host += u.faction == Faction.Enemy ? 1 : 0;
             hostThreat.EnableInClassList("threat--active", host > 0);
             hostLabel.text = string.Format(Loc.T("hud.host"), host);
-            hostDetail.text = Loc.T(host == 0 ? "hud.host.none" : session.raidCalled ? "hud.host.raid" : "hud.host.bridge");
+            hostDetail.text = Loc.T(host == 0 ? "hud.host.none" : session.raidCalled ? "hud.host.raid" : session.story ? session.story.hostKey : "hud.host.bridge");
         }
 
         void RefreshSelection(SelectionController select)

@@ -216,6 +216,12 @@ namespace KingOrDeath.Mapping {
                 "Каждый лагерь шлёт набеги на вашу крепость. Обучите солдат в казармах и сожгите залы."),
             ("obj.cm_sandbox", "Build freely", "Стройте свободно"),
             ("obj.cm_sandbox.hint", "No enemy camps on this map.", "На этой карте нет вражеских лагерей."),
+            ("hud.host.camps", "Holding their camps.", "Держат свои лагеря."),
+            ("menu.mymaps", "YOUR MAPS", "СВОИ КАРТЫ"),
+            ("menu.mymap.meta", "{0} m · bots: {1}", "{0} м · ботов: {1}"),
+            ("menu.mymap.tags", "Your map · {0} m · bots: {1} · from the map editor", "Своя карта · {0} м · ботов: {1} · из редактора карт"),
+            ("menu.mymap.new", "Make a map", "Создать карту"),
+            ("menu.mymap.new.meta", "Opens the map editor", "Откроется редактор карт"),
             ("n.cm.fail", "The map could not be loaded: {0}", "Не удалось загрузить карту: {0}"),
         };
     }
