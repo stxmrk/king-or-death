@@ -1033,3 +1033,20 @@
     height: 32px;
     font-size: 14px;
 }
+
+/* new map: random */
+
+.ed .ed-seed {
+    width: 260px;
+}
+
+.ed .ed-icon-btn--big {
+    width: 36px;
+    height: 36px;
+    margin-left: 8px;
+}
+
+.ed-icon-btn--big .ed-icon {
+    width: 24px;
+    height: 24px;
+}

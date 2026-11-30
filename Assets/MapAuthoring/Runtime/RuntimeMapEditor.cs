@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace KingOrDeath.Mapping {
-    public enum EditorTool { Terrain, Paint, Objects, Units, Players, Water, Select, Erase }
+    public enum EditorTool { Terrain, Paint, Paths, Objects, Units, Players, Water, Select, Erase }
 
     // The in-game map editor (World Editor style): terrain sculpt and paint, objects, player starts, water, select
     // and erase, with undo, a minimap and a test match. This half is the world and input; RuntimeMapEditorUI the panels.
@@ -132,17 +132,19 @@ namespace KingOrDeath.Mapping {
         // ---------- document ----------
 
         public void NewMap(int metres, int baseLayer, float height) {
-            int layers = Mathf.Min(catalog.starterLayers, catalog.layers.Length);
+            int layers = Mathf.Min(catalog.starterLayers, catalog.layers.Length), res = MapDocument.HeightResolutionFor(metres);
             var map = new MapDocument {
                 size = new Vector3(metres, 128, metres),
+                heightResolution = res,
+                alphaResolution = res - 1,
                 title = T("ed.untitled"),
                 layerIds = catalog.layers.Take(layers).Select(l => l.name).ToArray(),
                 waterLevel = Mathf.Max(0, height - 4),
             };
-            map.heights = Enumerable.Repeat(Mathf.Clamp01(height / 128), 257 * 257).ToArray();
-            map.splats = new float[256 * 256 * layers];
+            map.heights = Enumerable.Repeat(Mathf.Clamp01(height / 128), res * res).ToArray();
+            map.splats = new float[(res - 1) * (res - 1) * layers];
             baseLayer = Mathf.Clamp(baseLayer, 0, layers - 1);
-            for (int i = 0; i < 256 * 256; i++)
+            for (int i = 0; i < (res - 1) * (res - 1); i++)
                 map.splats[i * layers + baseLayer] = 1;
             Apply(map);
             undo.Clear();
@@ -170,8 +172,8 @@ namespace KingOrDeath.Mapping {
 
         public MapDocument Capture() {
             var data = terrain.terrainData;
-            var h = data.GetHeights(0, 0, 257, 257);
-            var a = data.GetAlphamaps(0, 0, 256, 256);
+            var h = data.GetHeights(0, 0, document.heightResolution, document.heightResolution);
+            var a = data.GetAlphamaps(0, 0, document.alphaResolution, document.alphaResolution);
             document.heights = new float[h.Length];
             Buffer.BlockCopy(h, 0, document.heights, 0, h.Length * sizeof(float));
             document.splats = new float[a.Length];
@@ -203,12 +205,12 @@ namespace KingOrDeath.Mapping {
                 }
             placed.Clear();
             document = map;
-            var data = new TerrainData { heightmapResolution = 257, alphamapResolution = 256, size = map.size };
+            var data = new TerrainData { heightmapResolution = map.heightResolution, alphamapResolution = map.alphaResolution, size = map.size };
             data.terrainLayers = map.layerIds.Select(id => catalog.layers.First(l => l.name == id)).ToArray();
-            var h = new float[257, 257];
+            var h = new float[map.heightResolution, map.heightResolution];
             Buffer.BlockCopy(map.heights, 0, h, 0, map.heights.Length * sizeof(float));
             data.SetHeights(0, 0, h);
-            var a = new float[256, 256, map.layerIds.Length];
+            var a = new float[map.alphaResolution, map.alphaResolution, map.layerIds.Length];
             Buffer.BlockCopy(map.splats, 0, a, 0, map.splats.Length * sizeof(float));
             data.SetAlphamaps(0, 0, a);
             terrain = Terrain.CreateTerrainGameObject(data).GetComponent<Terrain>();
@@ -612,6 +614,14 @@ namespace KingOrDeath.Mapping {
         }
 
         void Keys(bool ctrl, bool shift) {
+            if (tool == EditorTool.Paths) {
+                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) ApplyPath();
+                if (Input.GetKeyDown(KeyCode.Backspace)) UndoPathPoint();
+                if (Input.GetKeyDown(KeyCode.Escape) && pathPoints.Count > 0) {
+                    ClearPath();
+                    return;
+                }
+            }
             if (Input.GetKeyDown(KeyCode.Escape)) {
                 if (moving && selection) {
                     selection.transform.position = moveOrigin;
@@ -633,7 +643,7 @@ namespace KingOrDeath.Mapping {
                 return;
             }
             if (Input.GetKeyDown(KeyCode.F5)) TestMap();
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 9; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) SetTool((EditorTool)i);
             float grow = Input.GetKeyDown(KeyCode.RightBracket) ? 1.25f : Input.GetKeyDown(KeyCode.LeftBracket) ? .8f : 1;
             if (grow != 1) {
@@ -654,7 +664,7 @@ namespace KingOrDeath.Mapping {
                 randomYaw = !randomYaw;
                 Refresh();
             }
-            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace)) DeleteSelection();
+            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace) && tool != EditorTool.Paths) DeleteSelection();
             if (Input.GetKeyDown(KeyCode.G)) StartMove();
             if (Input.GetKeyDown(KeyCode.F)) FocusOn(selection ? selection.transform.position : Castle(slot) ? Castle(slot).transform.position : focus);
             if (Input.GetKeyDown(KeyCode.Home)) Frame();
@@ -749,6 +759,9 @@ namespace KingOrDeath.Mapping {
                     break;
                 case EditorTool.Players:
                     if (down) PlaceCastle(hit);
+                    break;
+                case EditorTool.Paths:
+                    if (down) PathClick(hit);
                     break;
                 case EditorTool.Water:
                     if (down) {
@@ -880,6 +893,7 @@ namespace KingOrDeath.Mapping {
                 selection.attachment.Snap();
             }
             moving = dragging = false;
+            if (next != tool) pathPoints.Clear();
             tool = next;
             if (tool != EditorTool.Select) selection = null;
             Refresh();

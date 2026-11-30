@@ -15,7 +15,7 @@ namespace KingOrDeath.Mapping {
         };
         static readonly string[] Categories = { "all", "buildings", "trees", "resources", "props", "bushes", "rocks" };
         static readonly (EditorTool tool, Glyph glyph)[] Tools = {
-            (EditorTool.Terrain, Glyph.Terrain), (EditorTool.Paint, Glyph.Paint), (EditorTool.Objects, Glyph.Objects),
+            (EditorTool.Terrain, Glyph.Terrain), (EditorTool.Paint, Glyph.Paint), (EditorTool.Paths, Glyph.Road), (EditorTool.Objects, Glyph.Objects),
             (EditorTool.Units, Glyph.Units), (EditorTool.Players, Glyph.Players), (EditorTool.Water, Glyph.Water), (EditorTool.Select, Glyph.Select), (EditorTool.Erase, Glyph.Erase),
         };
 
@@ -236,6 +236,7 @@ namespace KingOrDeath.Mapping {
             switch (tool) {
                 case EditorTool.Terrain: TerrainPanel(); break;
                 case EditorTool.Paint: PaintPanel(); break;
+                case EditorTool.Paths: PathsPanel(); break;
                 case EditorTool.Objects: ObjectsPanel(); break;
                 case EditorTool.Units: UnitsPanel(); break;
                 case EditorTool.Players: PlayersPanel(); break;
@@ -250,7 +251,7 @@ namespace KingOrDeath.Mapping {
         string PanelKey() {
             string castles = string.Join(",", Enumerable.Range(0, 8).Select(s => Castle(s) ? (int)Castle(s).data.occupant : -1));
             return string.Join("|", tool, brush.sculpt, lowerMode, brush.shape, Mathf.Round(brush.radius * 10), paintLayer, mixPaint, smoothPaint,
-                selectedItem, selectedUnit, squad, category, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
+                selectedItem, selectedUnit, squad, category, pathKind, pathPoints.Count, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
                 selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
                 Mathf.Round(brush.targetHeight * 10), document.layerIds.Length, GameSettings.Language);
         }
@@ -395,6 +396,26 @@ namespace KingOrDeath.Mapping {
                 SliderRow("ed.s.variety", 0, 1, brush.noiseAmount, v => brush.noiseAmount = v);
             }
             KeyHints(body, "ЛКМ / LMB", "ed.k.paintlayer", "Shift", "ed.k.blend", "[  ]", "ed.k.size");
+        }
+
+        void PathsPanel() {
+            Section("ed.sec.path");
+            Tiles(body, new[] { (PathKind.Road, Glyph.Road, "ed.path.road"), (PathKind.River, Glyph.River, "ed.path.river") }, pathKind, v => pathKind = v);
+            Section("ed.sec.brush");
+            if (pathKind == PathKind.Road) {
+                SliderRow("ed.s.width", 2, 16, roadWidth, v => roadWidth = v);
+                SliderRow("ed.s.flatten", 0, 1, roadFlatten, v => roadFlatten = v);
+            } else {
+                SliderRow("ed.s.width", 4, 40, riverWidth, v => riverWidth = v);
+                SliderRow("ed.s.depth", .5f, 8, riverDepth, v => riverDepth = v);
+                Note(T("ed.note.river", document.waterLevel.ToString("0.0")));
+            }
+            Text(body, "ed-big", T("ed.path.points", pathPoints.Count));
+            var row = Div(body, "ed-actions");
+            ActionButton(row, Glyph.Play, "ed.a.lay", "Enter", ApplyPath).SetEnabled(pathPoints.Count >= 2);
+            ActionButton(row, Glyph.Undo, "ed.a.backpoint", "Backspace", UndoPathPoint).SetEnabled(pathPoints.Count > 0);
+            ActionButton(row, Glyph.Delete, "ed.a.clearpath", "Esc", ClearPath).SetEnabled(pathPoints.Count > 0);
+            KeyHints(body, "ЛКМ / LMB", "ed.k.point", "2× LMB", "ed.k.lay", "Enter", "ed.k.lay", "Backspace", "ed.k.backpoint", "Esc", "ed.k.clearpath");
         }
 
         public static string LayerName(string id) => Loc.T("ed.layer." + id, id.Replace('_', ' '));
@@ -622,48 +643,86 @@ namespace KingOrDeath.Mapping {
             Btn(row, "ed-btn", CloseDialog, T("ed.d.cancel"));
         }
 
+        static MapGenerator.Options generator = MapGenerator.Default;
+        static bool randomMap;
+
+        // New map: empty (one ground layer) or generated (seed, hills, water, forest, bots).
         void ShowNew() {
             int size = 256, ground = 0;
             var box = Dialog(T("ed.d.new"), "ed-dialog--wide");
-            Text(box, "ed-dialog-label", T("ed.d.size"));
-            var sizes = Div(box, "ed-sizes");
-            var groundRow = (VisualElement)null;
-            void Sizes() {
-                sizes.Clear();
+            var kind = Div(box, "ed-seg ed-seg--wide");
+            var content = new VisualElement();
+            box.Add(content);
+            void Fill() {
+                kind.Clear();
+                foreach (var (random, key) in new[] { (false, "ed.d.empty"), (true, "ed.d.random") }) {
+                    var b = Btn(kind, "ed-seg-btn", () => {
+                        randomMap = random;
+                        Fill();
+                    }, T(key));
+                    b.EnableInClassList("ed-on", randomMap == random);
+                }
+                content.Clear();
+                Text(content, "ed-dialog-label", T("ed.d.size"));
+                var sizes = Div(content, "ed-sizes");
                 foreach (var (m, key) in new[] { (128, "ed.size.s"), (256, "ed.size.m"), (512, "ed.size.l"), (1024, "ed.size.xl") }) {
                     var b = Btn(sizes, "ed-size", () => {
                         size = m;
-                        Sizes();
+                        Fill();
                     });
                     Text(b, "ed-size-name", T(key));
                     Text(b, "ed-size-m", m + " × " + m + " m");
                     b.EnableInClassList("ed-on", m == size);
                 }
-            }
-            Sizes();
-            Text(box, "ed-dialog-label", T("ed.d.ground"));
-            groundRow = Div(box, "ed-swatches ed-swatches--row");
-            void Grounds() {
-                groundRow.Clear();
-                int count = Mathf.Min(catalog.starterLayers, catalog.layers.Length);
-                for (int i = 0; i < count; i++) {
-                    int n = i;
-                    var b = Btn(groundRow, "ed-swatch", () => {
-                        ground = n;
-                        Grounds();
-                    });
-                    Div(b, "ed-swatch-img").style.backgroundImage = catalog.layers[i].diffuseTexture;
-                    Text(b, "ed-swatch-name", LayerName(catalog.layers[i].name));
-                    b.EnableInClassList("ed-on", n == ground);
+                if (!randomMap) {
+                    Text(content, "ed-dialog-label", T("ed.d.ground"));
+                    var row = Div(content, "ed-swatches ed-swatches--row");
+                    int count = Mathf.Min(catalog.starterLayers, catalog.layers.Length);
+                    for (int i = 0; i < count; i++) {
+                        int n = i;
+                        var b = Btn(row, "ed-swatch", () => {
+                            ground = n;
+                            Fill();
+                        });
+                        Div(b, "ed-swatch-img").style.backgroundImage = catalog.layers[i].diffuseTexture;
+                        Text(b, "ed-swatch-name", LayerName(catalog.layers[i].name));
+                        b.EnableInClassList("ed-on", n == ground);
+                    }
+                    return;
                 }
+                Text(content, "ed-dialog-label", T("ed.d.landscape"));
+                var seedRow = Div(content, "ed-row");
+                var seed = new IntegerField(T("ed.gen.seed")) { value = generator.seed };
+                seed.AddToClassList("ed-seed");
+                seed.RegisterValueChangedCallback(e => generator.seed = e.newValue);
+                seedRow.Add(seed);
+                var dice = Btn(seedRow, "ed-icon-btn ed-icon-btn--big", () => {
+                    generator.seed = UnityEngine.Random.Range(1, 99999);
+                    Fill();
+                });
+                dice.Add(new EdIcon(Glyph.Dice));
+                Tip(dice, T("ed.gen.dice"));
+                SliderRowIn(content, "ed.gen.hills", 0, 1, generator.hills, v => generator.hills = v);
+                SliderRowIn(content, "ed.gen.water", 0, 1, generator.water, v => generator.water = v);
+                SliderRowIn(content, "ed.gen.forest", 0, 1, generator.forest, v => generator.forest = v);
+                IntRow(content, "ed.gen.bots", 0, 7, generator.bots, v => generator.bots = v);
+                Text(content, "ed-note", T("ed.gen.note"));
             }
-            Grounds();
-            var row = Div(box, "ed-dialog-buttons");
-            Btn(row, "ed-btn ed-btn--gold", () => {
+            Fill();
+            var buttons = Div(box, "ed-dialog-buttons");
+            Btn(buttons, "ed-btn ed-btn--gold", () => {
                 CloseDialog();
-                NewMap(size, ground, 8);
+                if (!randomMap) {
+                    NewMap(size, ground, 8);
+                    return;
+                }
+                var map = MapGenerator.Generate(catalog, size, generator);
+                Open(map);
+                dirty = true; // generated work: leaving asks to save it
+                Toast(T("ed.n.generated", map.objects.Length));
+                Refresh();
             }, T("ed.d.create"));
-            Btn(row, "ed-btn", CloseDialog, T("ed.d.cancel"));
+            Btn(buttons, "ed-btn", CloseDialog, T("ed.d.cancel"));
         }
 
         void ShowLibrary() {

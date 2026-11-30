@@ -313,6 +313,48 @@ namespace KingOrDeath.Mapping {
             p.Stroke();
         }
 
+        // The path being laid: its smooth course, the clicked points and a dashed leg to the cursor.
+        void DrawPath(Painter2D p, Camera cam) {
+            var points = editor.PathPoints;
+            if (editor.tool != EditorTool.Paths || points.Count == 0) return;
+            var color = editor.CurrentPath == PathKind.Road ? new Color(.95f, .78f, .45f, .95f) : new Color(.35f, .7f, 1f, .95f);
+            Vector2 Screen(Vector3 w) => RuntimePanelUtils.CameraTransformWorldToPanel(panel, w + Vector3.up * .3f, cam);
+            if (points.Count >= 2) {
+                var curve = editor.Curve(points, 2);
+                p.strokeColor = new Color(0, 0, 0, .5f);
+                p.lineWidth = 6;
+                p.BeginPath();
+                p.MoveTo(Screen(curve[0]));
+                foreach (var q in curve) p.LineTo(Screen(q));
+                p.Stroke();
+                p.strokeColor = color;
+                p.lineWidth = 3;
+                p.BeginPath();
+                p.MoveTo(Screen(curve[0]));
+                foreach (var q in curve) p.LineTo(Screen(q));
+                p.Stroke();
+            }
+            if (editor.CursorOnMap) {
+                p.strokeColor = new Color(color.r, color.g, color.b, .5f);
+                p.lineWidth = 2;
+                p.BeginPath();
+                p.MoveTo(Screen(points[points.Count - 1]));
+                p.LineTo(Screen(editor.Cursor));
+                p.Stroke();
+            }
+            foreach (var q in points) {
+                var s = Screen(q);
+                p.fillColor = Color.black;
+                p.BeginPath();
+                p.Arc(s, 6, 0, 360);
+                p.Fill();
+                p.fillColor = color;
+                p.BeginPath();
+                p.Arc(s, 4.5f, 0, 360);
+                p.Fill();
+            }
+        }
+
         void Draw(MeshGenerationContext ctx) {
             var cam = editor.View;
             if (!cam || panel == null || !editor.terrain) return;
@@ -326,6 +368,7 @@ namespace KingOrDeath.Mapping {
                 var c = item.faction == Faction.Player ? new Color(.25f, .78f, .8f, .9f) : item.faction == Faction.Enemy ? new Color(.92f, .28f, .2f, .9f) : new Color(.75f, .75f, .7f, .8f);
                 Ring(p, cam, o.transform.position, item.unitKind == UnitKind.Wagon ? 1.8f : .9f, c, 2, 16);
             }
+            DrawPath(p, cam);
             for (int s = 0; s < 8; s++) {
                 var castle = editor.Castle(s);
                 if (!castle || cam.WorldToScreenPoint(castle.transform.position).z <= 0) continue;

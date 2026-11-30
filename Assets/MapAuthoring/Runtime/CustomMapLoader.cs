@@ -155,13 +155,13 @@ namespace KingOrDeath.Mapping {
 
         static Terrain BuildTerrain(MapDocument map, RuntimeMapCatalog catalog) {
             var size = map.size;
-            var data = new TerrainData { heightmapResolution = 257, alphamapResolution = 256, baseMapResolution = 1024 };
+            var data = new TerrainData { heightmapResolution = map.heightResolution, alphamapResolution = map.alphaResolution, baseMapResolution = 1024 };
             data.size = size;
             data.terrainLayers = map.layerIds.Select(id => catalog.layers.First(l => l.name == id)).ToArray();
-            var h = new float[257, 257];
+            var h = new float[map.heightResolution, map.heightResolution];
             Buffer.BlockCopy(map.heights, 0, h, 0, map.heights.Length * sizeof(float));
             data.SetHeights(0, 0, h);
-            var a = new float[256, 256, map.layerIds.Length];
+            var a = new float[map.alphaResolution, map.alphaResolution, map.layerIds.Length];
             Buffer.BlockCopy(map.splats, 0, a, 0, map.splats.Length * sizeof(float));
             data.SetAlphamaps(0, 0, a);
             // trees are terrain trees: Forest makes each one fellable wood and NavGrid blocks their trunks

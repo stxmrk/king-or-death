@@ -53,6 +53,10 @@ namespace KingOrDeath.Mapping {
     }
     [Serializable] public sealed class MapDocument {
         public int version = 1, heightResolution = 257, alphaResolution = 256;
+
+        // Large maps get twice the detail: 513 heights (2 m at 1024 m) instead of 257 (4 m).
+        public static int HeightResolutionFor(float metres) => metres >= 512 ? 513 : 257;
+        public static bool KnownResolution(int heights, int alpha) => heights == 257 && alpha == 256 || heights == 513 && alpha == 512;
         public string id = Guid.NewGuid().ToString("N"), title = "Новая карта", savedUtc;
         public Vector3 size = new Vector3(256,128,256);
         public float waterLevel = 4;
@@ -66,7 +70,7 @@ namespace KingOrDeath.Mapping {
             settings.Clamp();
             if (version != 1 || !Guid.TryParseExact(id, "N", out _)) throw new InvalidDataException("Неизвестный формат карты");
             if (string.IsNullOrWhiteSpace(title) || title.Length > 80) throw new InvalidDataException("Название карты: 1–80 символов");
-            if (heightResolution != 257 || alphaResolution != 256 || !Finite(size.x) || !Finite(size.y) || !Finite(size.z) || size.x < 64 || size.x > 1024 || size.z < 64 || size.z > 1024 || size.y != 128 || !Finite(waterLevel) || waterLevel < 0 || waterLevel > 128) throw new InvalidDataException("Недопустимый размер карты");
+            if (!KnownResolution(heightResolution, alphaResolution) || !Finite(size.x) || !Finite(size.y) || !Finite(size.z) || size.x < 64 || size.x > 1024 || size.z < 64 || size.z > 1024 || size.y != 128 || !Finite(waterLevel) || waterLevel < 0 || waterLevel > 128) throw new InvalidDataException("Недопустимый размер карты");
             if (layerIds == null || layerIds.Length < 5 || layerIds.Length > 32 || layerIds.Distinct().Count() != layerIds.Length || layerIds.Any(id => !catalog.layers.Any(l => l.name == id))) throw new InvalidDataException("Не найдены слои ландшафта");
             if (heights == null || heights.Length != heightResolution * heightResolution || heights.Any(v => !Finite(v) || v < 0 || v > 1)) throw new InvalidDataException("Повреждён рельеф");
             if (splats == null || splats.Length != alphaResolution * alphaResolution * layerIds.Length || splats.Any(v => !Finite(v) || v < 0 || v > 1)) throw new InvalidDataException("Повреждены текстуры");
@@ -88,15 +92,18 @@ namespace KingOrDeath.Mapping {
         public static string PathFor(string folder,string id) { if(!Guid.TryParseExact(id,"N",out _))throw new InvalidDataException("Некорректное имя файла");return Path.Combine(folder,id+".kodmap"); }
         // fast: undo snapshots, taken on every click, trade file size for speed.
         public static byte[] Encode(MapDocument map,RuntimeMapCatalog catalog,bool fast=false) {
-            map.Validate(catalog);
+            if(!fast)map.Validate(catalog); // snapshots come from the editor's own terrain; Decode validates on undo
             using(var memory=new MemoryStream()) {
                 using(var zip=new GZipStream(memory,fast?System.IO.Compression.CompressionLevel.Fastest:System.IO.Compression.CompressionLevel.Optimal,true)) using(var writer=new BinaryWriter(zip)) {
                     writer.Write(0x4b4f4431);var json=System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(map));writer.Write(json.Length);writer.Write(json);
-                    writer.Write(map.heights.Length);foreach(var h in map.heights)writer.Write(h);
-                    writer.Write(map.splats.Length);foreach(var a in map.splats)writer.Write(a);
+                    writer.Write(map.heights.Length);writer.Write(Bytes(map.heights));
+                    writer.Write(map.splats.Length);writer.Write(Bytes(map.splats));
                 }return memory.ToArray();
             }
         }
+        // Whole arrays at once (little-endian floats, the same bytes BinaryWriter wrote one by one before).
+        static byte[] Bytes(float[] values){var b=new byte[values.Length*sizeof(float)];Buffer.BlockCopy(values,0,b,0,b.Length);return b;}
+        static float[] Floats(BinaryReader reader,int count){var b=reader.ReadBytes(count*sizeof(float));if(b.Length!=count*sizeof(float))throw new EndOfStreamException();var values=new float[count];Buffer.BlockCopy(b,0,values,0,b.Length);return values;}
         public static MapDocument Decode(byte[] bytes,RuntimeMapCatalog catalog) {
             if(bytes.Length>64*1024*1024)throw new InvalidDataException("Файл карты слишком велик");
             using(var memory=new MemoryStream(bytes))using(var zip=new GZipStream(memory,CompressionMode.Decompress))using(var reader=new BinaryReader(zip)) {
@@ -104,9 +111,9 @@ namespace KingOrDeath.Mapping {
                 int length=reader.ReadInt32();if(length<1||length>8*1024*1024)throw new InvalidDataException("Повреждён заголовок");
                 var json=reader.ReadBytes(length);if(json.Length!=length)throw new EndOfStreamException();
                 var map=JsonUtility.FromJson<MapDocument>(System.Text.Encoding.UTF8.GetString(json));
-                if(map==null||map.heightResolution!=257||map.alphaResolution!=256||map.layerIds==null||map.layerIds.Length<5||map.layerIds.Length>32)throw new InvalidDataException("Недопустимое разрешение карты");
-                int count=reader.ReadInt32();if(count!=257*257)throw new InvalidDataException("Повреждён рельеф");map.heights=new float[count];for(int i=0;i<count;i++)map.heights[i]=reader.ReadSingle();
-                count=reader.ReadInt32();if(count!=256*256*map.layerIds.Length)throw new InvalidDataException("Повреждена смесь");map.splats=new float[count];for(int i=0;i<count;i++)map.splats[i]=reader.ReadSingle();
+                if(map==null||!MapDocument.KnownResolution(map.heightResolution,map.alphaResolution)||map.layerIds==null||map.layerIds.Length<5||map.layerIds.Length>32)throw new InvalidDataException("Недопустимое разрешение карты");
+                int count=reader.ReadInt32();if(count!=map.heightResolution*map.heightResolution)throw new InvalidDataException("Повреждён рельеф");map.heights=Floats(reader,count);
+                count=reader.ReadInt32();if(count!=map.alphaResolution*map.alphaResolution*map.layerIds.Length)throw new InvalidDataException("Повреждена смесь");map.splats=Floats(reader,count);
                 if(reader.Read()!=-1)throw new InvalidDataException("Лишние данные карты");map.Validate(catalog);return map;
             }
         }
