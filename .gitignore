@@ -31,3 +31,7 @@ __pycache__/
 # Generated sources kept locally: object views for 3D (tools/level_art.py) and raw models (tools/model_gen.py)
 tools/.art_src/
 tools/.models_raw/
+
+# Blender autosave backups
+*.blend1
+*.blend2
