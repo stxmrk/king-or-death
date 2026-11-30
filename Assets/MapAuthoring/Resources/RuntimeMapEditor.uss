@@ -1,29 +1,1012 @@
-.map-studio .unity-button {
-    background-color: rgb(35, 49, 54);
-    color: rgb(238, 229, 205);
-    border-color: rgb(74, 91, 94);
-    border-width: 1px;
+/* In-game map editor: the game shell's look (Shell.uss) — dark textured panels, gold, Cormorant SC + PT Sans. */
+
+.ed {
+    color: rgb(222, 222, 191);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Regular.ttf");
+}
+
+.ed .unity-text-element {
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Regular.ttf");
+}
+
+.ed-panel-bg,
+.ed-top,
+.ed-rail,
+.ed-side,
+.ed-mini,
+.ed-dialog,
+.ed-toast {
+    background-color: rgba(14, 19, 20, 0.96);
+    background-image: url("project://database/Assets/_Game/Art/UI/Texture/panel.png");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    -unity-background-image-tint-color: rgba(190, 190, 190, 0.94);
+}
+
+.ed-icon {
+    flex-shrink: 0;
+}
+
+.ed-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.ed-grow {
+    flex-grow: 1;
+}
+
+.ed-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* ---------- top bar ---------- */
+
+.ed-top {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 10px 0 14px;
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(191, 158, 92);
+}
+
+.ed-emblem {
+    width: 38px;
+    height: 47px;
+    margin-right: 12px;
+    background-image: url("project://database/Assets/_Game/Art/UI/Ornament/emblem.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ed-app {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgb(191, 158, 92);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed .ed-mapname {
+    width: 330px;
+    margin: 0;
+}
+
+.ed .ed-mapname .unity-base-text-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-bottom-width: 1px;
+    border-color: rgba(191, 158, 92, 0.35);
+    color: rgb(241, 235, 210);
+    font-size: 24px;
+    padding: 0 2px;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed .ed-mapname .unity-base-text-field__input:focus,
+.ed .ed-mapname .unity-base-text-field__input:hover {
+    border-color: rgb(191, 158, 92);
+}
+
+.ed-meta {
+    margin-left: 14px;
+    font-size: 13px;
+    color: rgb(150, 150, 128);
+}
+
+.ed .ed-tb {
+    width: 70px;
+    height: 54px;
+    margin: 0 2px;
+    padding: 6px 0 4px 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
     border-radius: 3px;
-    padding: 6px 10px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(214, 210, 184);
+    transition-duration: 0.1s;
+}
+
+.ed .ed-tb:hover {
+    background-color: rgba(191, 158, 92, 0.18);
+    color: rgb(250, 240, 210);
+}
+
+.ed .ed-tb:active {
+    background-color: rgba(191, 158, 92, 0.32);
+}
+
+.ed .ed-tb:disabled {
+    opacity: 0.32;
+}
+
+.ed-tb .ed-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.ed-tb-text {
+    font-size: 12px;
+    margin-top: 3px;
+    -unity-text-align: middle-center;
+}
+
+.ed .ed-tb--gold {
+    width: 86px;
+    margin: 0 8px;
+    background-color: rgb(191, 158, 92);
+    color: rgb(14, 19, 20);
+}
+
+.ed .ed-tb--gold:hover {
+    background-color: rgb(222, 190, 124);
+    color: rgb(14, 19, 20);
+}
+
+.ed-tb--gold .ed-tb-text {
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-tb--dirty .ed-tb-text {
+    color: rgb(240, 200, 110);
+}
+
+.ed-sep {
+    width: 1px;
+    height: 38px;
+    margin: 0 6px;
+    background-color: rgba(191, 158, 92, 0.3);
+}
+
+/* ---------- tool rail ---------- */
+
+.ed-rail {
+    position: absolute;
+    left: 0;
+    top: 64px;
+    bottom: 34px;
+    width: 78px;
+    padding-top: 6px;
+    border-right-width: 1px;
+    border-right-color: rgba(191, 158, 92, 0.35);
+}
+
+.ed .ed-tool {
+    height: 70px;
+    margin: 1px 0;
+    padding: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-left-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(196, 192, 168);
+    transition-duration: 0.1s;
+}
+
+.ed .ed-tool:hover {
+    background-color: rgba(191, 158, 92, 0.12);
+    color: rgb(245, 236, 208);
+}
+
+.ed .ed-tool.ed-on {
+    background-color: rgba(191, 158, 92, 0.24);
+    border-left-color: rgb(191, 158, 92);
+    color: rgb(246, 214, 140);
+}
+
+.ed-tool .ed-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.ed-tool-name {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.ed-key {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    font-size: 10px;
+    color: rgb(130, 128, 110);
+}
+
+/* ---------- tool panel ---------- */
+
+.ed-side {
+    position: absolute;
+    left: 78px;
+    top: 64px;
+    bottom: 34px;
+    width: 326px;
+    padding: 14px 10px 6px 16px;
+    border-right-width: 1px;
+    border-right-color: rgba(191, 158, 92, 0.35);
+}
+
+.ed-side-title {
+    font-size: 30px;
+    color: rgb(241, 235, 210);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-side-hint {
+    font-size: 13px;
+    color: rgb(156, 154, 132);
+    white-space: normal;
+    margin: 2px 6px 0 0;
+}
+
+.ed-divider {
+    height: 14px;
+    margin: 8px 0 4px 0;
+    background-image: url("project://database/Assets/_Game/Art/UI/Ornament/divider.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ed-body {
+    flex-grow: 1;
+}
+
+.ed .unity-scroller--vertical {
+    width: 8px;
+}
+
+.ed .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 0;
+}
+
+.ed .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: rgba(191, 158, 92, 0.5);
+    border-width: 0;
+    border-radius: 4px;
+}
+
+.ed .unity-scroller .unity-repeat-button {
+    display: none;
+}
+
+.ed-section {
+    margin: 14px 0 6px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgb(191, 158, 92);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-note {
+    margin: 10px 8px 4px 0;
+    font-size: 13px;
+    color: rgb(170, 168, 146);
+    white-space: normal;
+}
+
+.ed-big {
+    margin: 8px 0;
+    font-size: 26px;
+    color: rgb(241, 235, 210);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.ed .ed-tile {
+    width: 92px;
+    height: 62px;
+    margin: 0 4px 4px 0;
+    padding: 4px 0 2px 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.22);
+    border-radius: 4px;
+    color: rgb(204, 200, 176);
+}
+
+.ed .ed-tile:hover {
+    background-color: rgba(191, 158, 92, 0.14);
+    border-color: rgba(191, 158, 92, 0.6);
+}
+
+.ed .ed-tile--small {
+    width: 54px;
+    height: 54px;
+}
+
+.ed-tile--small .ed-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.ed-tile--small .ed-tile-name {
+    font-size: 10px;
+}
+
+.ed-tile .ed-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.ed-tile-name {
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.ed .ed-on,
+.ed .ed-tile.ed-on,
+.ed .ed-swatch.ed-on,
+.ed .ed-object.ed-on,
+.ed .ed-cat.ed-on,
+.ed .ed-size.ed-on {
+    background-color: rgba(191, 158, 92, 0.26);
+    border-color: rgb(214, 182, 118);
+    color: rgb(250, 222, 150);
+}
+
+/* fields */
+
+.ed .unity-base-field__label {
+    min-width: 96px;
+    width: 96px;
+    color: rgb(200, 196, 172);
     font-size: 13px;
 }
-.map-studio .unity-button:hover { background-color: rgb(58, 76, 76); border-color: rgb(196, 167, 96); }
-.map-studio .unity-button:focus { border-color: rgb(221, 186, 107); }
-.map-studio .unity-base-field__label { min-width: 100px; max-width: 100px; width: 100px; white-space: normal; }
-.map-studio .unity-base-field__input {
-    color: rgb(232, 238, 234);
-    background-color: rgb(24, 34, 40);
-    border-color: rgb(84, 102, 108);
-    border-width: 1px;
-    min-width: 40px;
-    padding-left: 5px;
-    padding-right: 5px;
+
+.ed .ed-slider {
+    margin: 6px 0 2px 0;
 }
-.map-studio .unity-base-slider__input { width: 48px; min-width: 48px; }
-.map-studio .unity-base-slider__tracker { background-color: rgb(93, 113, 116); }
-.map-studio .unity-base-slider__dragger { background-color: rgb(213, 184, 114); }
-.map-studio .unity-base-popup-field__text { color: rgb(232, 238, 234); }
-.map-studio .unity-toggle__input { min-width: 20px; background-color: transparent; border-width: 0; }
-.map-studio .unity-toggle__label { max-width: none; width: auto; }
-.map-studio .unity-scroller { width: 14px; }
-.map-studio .unity-scroller .unity-button { min-height: 14px; padding: 0; }
+
+.ed .unity-base-slider__tracker {
+    height: 4px;
+    margin-top: -2px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-width: 0;
+}
+
+.ed .unity-base-slider__dragger {
+    width: 12px;
+    height: 16px;
+    margin-top: -8px;
+    background-color: rgb(191, 158, 92);
+    border-width: 0;
+    border-radius: 2px;
+}
+
+.ed .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.ed .unity-base-slider__input {
+    width: 52px;
+    min-width: 52px;
+}
+
+.ed .unity-base-text-field__input,
+.ed .unity-base-popup-field__input {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-color: rgba(191, 158, 92, 0.3);
+    border-width: 1px;
+    border-radius: 2px;
+    color: rgb(236, 232, 210);
+    font-size: 13px;
+}
+
+.ed .ed-check {
+    margin: 6px 0 2px 0;
+}
+
+.ed .unity-toggle__checkmark {
+    width: 16px;
+    height: 16px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-color: rgba(191, 158, 92, 0.55);
+    border-width: 1px;
+    -unity-background-image-tint-color: rgb(240, 205, 130);
+}
+
+.ed .unity-toggle__label,
+.ed .unity-toggle__text {
+    color: rgb(214, 210, 186);
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.ed .ed-fold {
+    margin-top: 10px;
+}
+
+.ed .unity-foldout__text {
+    color: rgb(191, 158, 92);
+    font-size: 12px;
+}
+
+.ed .ed-search {
+    margin: 8px 0;
+}
+
+.ed .ed-dropdown {
+    margin-top: 6px;
+}
+
+/* paint swatches */
+
+.ed-swatches {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.ed .ed-swatch {
+    width: 92px;
+    height: 92px;
+    margin: 0 4px 4px 0;
+    padding: 3px;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.2);
+    border-radius: 4px;
+    color: rgb(204, 200, 176);
+}
+
+.ed .ed-swatch:hover {
+    border-color: rgba(191, 158, 92, 0.7);
+}
+
+.ed-swatch-img {
+    width: 84px;
+    height: 62px;
+    border-radius: 3px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.ed-swatch-name {
+    font-size: 11px;
+    margin-top: 3px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* objects */
+
+.ed-cats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.ed .ed-cat {
+    width: 37px;
+    height: 36px;
+    margin: 0 3px 3px 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.2);
+    border-radius: 4px;
+    color: rgb(204, 200, 176);
+}
+
+.ed-cat .ed-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.ed-objects {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.ed .ed-object {
+    width: 92px;
+    height: 108px;
+    margin: 0 4px 4px 0;
+    padding: 3px;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.035);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.18);
+    border-radius: 4px;
+    color: rgb(214, 210, 186);
+}
+
+.ed .ed-object:hover {
+    background-color: rgba(191, 158, 92, 0.12);
+    border-color: rgba(191, 158, 92, 0.65);
+}
+
+.ed-object-img {
+    width: 82px;
+    height: 74px;
+}
+
+.ed-object-name {
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* players */
+
+.ed .ed-slot {
+    flex-direction: row;
+    align-items: center;
+    height: 54px;
+    margin-bottom: 3px;
+    padding: 0 4px 0 6px;
+    border-left-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.ed .ed-slot:hover {
+    background-color: rgba(191, 158, 92, 0.1);
+}
+
+.ed .ed-slot.ed-on {
+    border-left-color: rgb(191, 158, 92);
+    background-color: rgba(191, 158, 92, 0.18);
+}
+
+.ed-chip {
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.6);
+    color: rgb(255, 255, 255);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-slot-info {
+    flex-grow: 1;
+    margin-left: 8px;
+}
+
+.ed-slot-name {
+    font-size: 14px;
+    color: rgb(236, 232, 210);
+}
+
+.ed-slot-state {
+    font-size: 11px;
+    color: rgb(140, 138, 120);
+}
+
+.ed-seg {
+    flex-direction: row;
+}
+
+.ed .ed-seg-btn {
+    width: 50px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    border-width: 1px;
+    border-radius: 0;
+    border-color: rgba(191, 158, 92, 0.3);
+    background-color: rgba(0, 0, 0, 0.3);
+    color: rgb(190, 186, 162);
+}
+
+.ed .ed-icon-btn {
+    width: 28px;
+    height: 28px;
+    margin-left: 3px;
+    padding: 4px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(190, 186, 162);
+}
+
+.ed .ed-icon-btn:hover {
+    color: rgb(250, 222, 150);
+    background-color: rgba(191, 158, 92, 0.16);
+}
+
+.ed-icon-btn .ed-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* key hints */
+
+.ed-keys {
+    margin: 18px 0 10px 0;
+    padding-top: 8px;
+    border-top-width: 1px;
+    border-top-color: rgba(191, 158, 92, 0.2);
+}
+
+.ed-keyrow {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 0;
+}
+
+.ed-kbd {
+    min-width: 76px;
+    margin-right: 8px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    font-size: 11px;
+    color: rgb(226, 220, 196);
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-keydesc {
+    font-size: 12px;
+    color: rgb(156, 154, 132);
+}
+
+/* selection card */
+
+.ed-card {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+}
+
+.ed-card-img {
+    width: 92px;
+    height: 92px;
+}
+
+.ed-card-info {
+    flex-grow: 1;
+    margin-left: 10px;
+}
+
+.ed-card-name {
+    font-size: 22px;
+    color: rgb(241, 235, 210);
+    white-space: normal;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-card-meta {
+    font-size: 12px;
+    color: rgb(150, 148, 128);
+    white-space: normal;
+}
+
+.ed-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 10px 0 6px 0;
+}
+
+.ed .ed-action {
+    width: 92px;
+    height: 58px;
+    margin: 0 4px 4px 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.22);
+    border-radius: 4px;
+    color: rgb(214, 210, 186);
+}
+
+.ed .ed-action:hover {
+    background-color: rgba(191, 158, 92, 0.16);
+    border-color: rgb(191, 158, 92);
+}
+
+.ed .ed-action--danger {
+    color: rgb(236, 128, 106);
+}
+
+.ed-action .ed-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.ed-action-name {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ---------- minimap ---------- */
+
+.ed-mini {
+    position: absolute;
+    right: 12px;
+    bottom: 46px;
+    width: 244px;
+    padding: 8px 10px 10px 10px;
+    border-top-width: 2px;
+    border-top-color: rgb(191, 158, 92);
+}
+
+.ed-mini-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgb(191, 158, 92);
+    margin-bottom: 6px;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-mini-map {
+    overflow: hidden;
+    width: 224px;
+    height: 224px;
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.45);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ---------- status, toast, tooltip ---------- */
+
+.ed-status {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 16px;
+    background-color: rgba(8, 11, 12, 0.97);
+    border-top-width: 1px;
+    border-top-color: rgba(191, 158, 92, 0.35);
+}
+
+.ed-status-hint {
+    font-size: 13px;
+    color: rgb(196, 192, 168);
+}
+
+.ed-status-info,
+.ed-status-coords {
+    font-size: 13px;
+    color: rgb(150, 148, 128);
+    margin-left: 22px;
+}
+
+.ed-status-coords {
+    min-width: 190px;
+    -unity-text-align: middle-right;
+    color: rgb(214, 196, 150);
+}
+
+.ed-toast {
+    position: absolute;
+    top: 76px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 9px 22px;
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.7);
+    border-radius: 3px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.ed-toast--on {
+    opacity: 1;
+}
+
+.ed-toast--alert {
+    border-color: rgb(214, 90, 64);
+}
+
+.ed-toast-text {
+    font-size: 15px;
+    color: rgb(241, 235, 210);
+}
+
+.ed-toast--alert .ed-toast-text {
+    color: rgb(255, 170, 150);
+}
+
+.ed-tip {
+    position: absolute;
+    max-width: 320px;
+    padding: 6px 10px;
+    background-color: rgba(10, 13, 14, 0.97);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.55);
+    border-radius: 3px;
+}
+
+.ed-tip-text {
+    font-size: 12px;
+    color: rgb(230, 226, 204);
+    white-space: normal;
+}
+
+.ed-castle-label {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.75);
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+/* ---------- dialogs ---------- */
+
+.ed-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.62);
+}
+
+.ed-dialog {
+    width: 540px;
+    max-height: 86%;
+    padding: 22px 28px;
+    border-top-width: 2px;
+    border-top-color: rgb(191, 158, 92);
+}
+
+.ed-dialog--wide {
+    width: 780px;
+}
+
+.ed-dialog-title {
+    font-size: 36px;
+    color: rgb(241, 235, 210);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-dialog-text {
+    font-size: 15px;
+    margin: 8px 0;
+    white-space: normal;
+}
+
+.ed-dialog-label {
+    margin: 14px 0 8px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgb(191, 158, 92);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed-dialog-buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.ed .ed-btn {
+    height: 40px;
+    margin-left: 8px;
+    padding: 0 22px;
+    font-size: 15px;
+    border-width: 1px;
+    border-radius: 2px;
+    border-color: rgba(191, 158, 92, 0.45);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgb(226, 222, 196);
+}
+
+.ed .ed-btn:hover {
+    background-color: rgba(191, 158, 92, 0.18);
+    border-color: rgb(191, 158, 92);
+}
+
+.ed .ed-btn--gold {
+    background-color: rgb(191, 158, 92);
+    color: rgb(14, 19, 20);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/PT_Sans-Web-Bold.ttf");
+}
+
+.ed .ed-btn--gold:hover {
+    background-color: rgb(222, 190, 124);
+}
+
+.ed .ed-btn--danger {
+    background-color: rgb(150, 44, 32);
+    border-color: rgb(200, 80, 60);
+    color: rgb(255, 235, 225);
+}
+
+.ed .ed-btn--small {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.ed-sizes {
+    flex-direction: row;
+}
+
+.ed .ed-size {
+    width: 168px;
+    height: 78px;
+    margin-right: 8px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-width: 1px;
+    border-color: rgba(191, 158, 92, 0.25);
+    border-radius: 4px;
+    color: rgb(214, 210, 186);
+}
+
+.ed-size-name {
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-size-m {
+    font-size: 12px;
+    color: rgb(150, 148, 128);
+}
+
+.ed-library {
+    max-height: 430px;
+}
+
+.ed-mapcard {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(191, 158, 92, 0.18);
+}
+
+.ed-mapcard-info {
+    flex-grow: 1;
+}
+
+.ed-mapcard-name {
+    font-size: 22px;
+    color: rgb(241, 235, 210);
+    -unity-font-definition: url("project://database/Assets/_Game/Art/Fonts/CormorantSC-Bold.ttf");
+}
+
+.ed-mapcard-meta {
+    font-size: 12px;
+    color: rgb(150, 148, 128);
+}

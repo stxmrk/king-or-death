@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/StoneFord.unity
     guid: 499fd4bd9706c6844a63d0792c5f77e4
+  - enabled: 1
+    path: Assets/_Game/Scenes/CustomMap.unity
+    guid: 54df78d68e9ca4147a1198718aa053fc
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

@@ -207,6 +207,8 @@ namespace KingOrDeath
         IEnumerator LoadGame(SaveData save)
         {
             SaveSystem.Pending = save;
+            if (save != null && !string.IsNullOrEmpty(save.map))
+                SaveSystem.CustomMap = save.map;
             Show(loading);
             root.Q<Label>("loadingTip").text = Loc.T("tip." + UnityEngine.Random.Range(1, 9));
             var op = SceneManager.LoadSceneAsync(save != null && !string.IsNullOrEmpty(save.scene) ? save.scene : gameScene);

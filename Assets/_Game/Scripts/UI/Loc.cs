@@ -560,6 +560,9 @@ namespace KingOrDeath
 
         public static bool Has(string key) => table.ContainsKey(key);
 
+        // Modules outside this assembly (the map editor) bring their own strings.
+        public static void Add(string key, string en, string ru) => table[key] = new[] { en, ru };
+
         public static string T(string key) => T(key, key);
 
         public static string T(string key, string fallback) =>

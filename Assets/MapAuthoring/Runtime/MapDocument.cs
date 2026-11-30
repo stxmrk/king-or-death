@@ -46,10 +46,11 @@ namespace KingOrDeath.Mapping {
     public static class MapStorage {
         public static string Folder => Path.Combine(Application.persistentDataPath,"UserMaps");
         public static string PathFor(string folder,string id) { if(!Guid.TryParseExact(id,"N",out _))throw new InvalidDataException("Некорректное имя файла");return Path.Combine(folder,id+".kodmap"); }
-        public static byte[] Encode(MapDocument map,RuntimeMapCatalog catalog) {
+        // fast: undo snapshots, taken on every click, trade file size for speed.
+        public static byte[] Encode(MapDocument map,RuntimeMapCatalog catalog,bool fast=false) {
             map.Validate(catalog);
             using(var memory=new MemoryStream()) {
-                using(var zip=new GZipStream(memory,System.IO.Compression.CompressionLevel.Optimal,true)) using(var writer=new BinaryWriter(zip)) {
+                using(var zip=new GZipStream(memory,fast?System.IO.Compression.CompressionLevel.Fastest:System.IO.Compression.CompressionLevel.Optimal,true)) using(var writer=new BinaryWriter(zip)) {
                     writer.Write(0x4b4f4431);var json=System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(map));writer.Write(json.Length);writer.Write(json);
                     writer.Write(map.heights.Length);foreach(var h in map.heights)writer.Write(h);
                     writer.Write(map.splats.Length);foreach(var a in map.splats)writer.Write(a);

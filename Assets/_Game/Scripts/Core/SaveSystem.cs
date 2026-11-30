@@ -25,6 +25,7 @@ namespace KingOrDeath
         public int version = 1;
         public string scenario = "The First Frontier";
         public string scene; // empty in saves made before level scenes: the tutorial
+        public string map; // id of the player's .kodmap a custom-map match was built from
         public string label;
         public long savedAtTicks;
         public float playTime;
@@ -166,6 +167,10 @@ namespace KingOrDeath
             Quick = "quicksave";
         public static SaveData Pending;
 
+        // The player's map (.kodmap id) the custom-map scene builds its world from; set before loading that scene.
+        public static string CustomMap;
+        public const string CustomMapScene = "CustomMap";
+
         public static string Folder => Path.Combine(Application.persistentDataPath, "saves");
 
         public class Slot
@@ -274,6 +279,8 @@ namespace KingOrDeath
         {
             Pending = data;
             Time.timeScale = 1;
+            if (!string.IsNullOrEmpty(data.map))
+                CustomMap = data.map;
             SceneManager.LoadScene(string.IsNullOrEmpty(data.scene) ? MainMenu.GameScene : data.scene);
         }
 
@@ -289,6 +296,7 @@ namespace KingOrDeath
                 raidCalled = g.raidCalled,
                 victory = g.outcome == Outcome.Victory,
                 scene = SceneManager.GetActiveScene().name,
+                map = SceneManager.GetActiveScene().name == CustomMapScene ? CustomMap : null,
                 scenario = g.story ? g.story.titleKey : "The First Frontier",
                 milestones = g.milestones.ToList(),
                 stats = JsonUtility.FromJson<MatchStats>(JsonUtility.ToJson(g.stats)),

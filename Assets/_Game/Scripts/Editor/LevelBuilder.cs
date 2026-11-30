@@ -138,7 +138,7 @@ namespace KingOrDeath.Editor
         }
 
         // The level's root: map rules (a town with a shared stock and the full build menu) and every match system.
-        internal static (Level, GameSession, Story) Systems(string name, Terrain terrain, float size, Vector3 home)
+        public static (Level, GameSession, Story) Systems(string name, Terrain terrain, float size, Vector3 home)
         {
             var root = new GameObject(name);
             var level = root.AddComponent<Level>();
@@ -164,7 +164,7 @@ namespace KingOrDeath.Editor
         }
 
         // HUD and pause menu, then the scene is saved and listed in the build.
-        internal static void SaveScene(string path)
+        public static void SaveScene(string path)
         {
             PrototypeBuilder.AddPauseMenu();
             EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), path);
@@ -399,7 +399,7 @@ namespace KingOrDeath.Editor
             };
         }
 
-        internal static void AddWater(float size)
+        public static void AddWater(float size)
         {
             var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
             water.name = "Water";
@@ -411,7 +411,7 @@ namespace KingOrDeath.Editor
             water.AddComponent<WaterFlow>();
         }
 
-        internal static void AddCameraAndLight(Vector3 home)
+        public static void AddCameraAndLight(Vector3 home)
         {
             var cam = new GameObject("RTS Camera");
             cam.tag = "MainCamera";

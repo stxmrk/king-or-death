@@ -1,67 +1,688 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace KingOrDeath.Mapping {
+    // The editor's panels: top toolbar, tool rail, the active tool's panel, minimap, status bar, toasts, dialogs.
+    // Styles: Resources/RuntimeMapEditor.uss (the game shell's look). Strings: MapEditorText (EN/RU).
     public sealed partial class RuntimeMapEditor {
-        RuntimeMapObject selection;
-        bool moving;
-        void BuildUI(){
-            var style=Resources.Load<StyleSheet>("RuntimeMapEditor");if(style)root.styleSheets.Add(style);root.AddToClassList("map-studio");
-            root.style.flexGrow=1;root.pickingMode=PickingMode.Ignore;
-            var header=new VisualElement();header.style.flexDirection=FlexDirection.Row;header.style.height=48;header.style.backgroundColor=new Color(.07f,.10f,.12f,.97f);root.Add(header);
-            titleLabel=new Label("РЕДАКТОР КАРТ");titleLabel.style.fontSize=19;titleLabel.style.color=new Color(.95f,.85f,.58f);titleLabel.style.flexGrow=1;titleLabel.style.marginLeft=16;titleLabel.style.unityTextAlign=TextAnchor.MiddleLeft;header.Add(titleLabel);
-            Button(header,"Новая",()=>Guard(()=>ShowNew()));Button(header,"Мои карты",()=>Guard(()=>ShowLibrary()));Button(header,"Сохранить",SaveMap);Button(header,"Отмена",()=>History(false));Button(header,"Повтор",()=>History(true));Button(header,"В меню",ConfirmExit);
-            sidebar=new VisualElement();sidebar.style.position=Position.Absolute;sidebar.style.top=56;sidebar.style.left=8;sidebar.style.bottom=50;sidebar.style.width=310;sidebar.style.backgroundColor=new Color(.08f,.12f,.14f,.96f);sidebar.style.paddingLeft=10;sidebar.style.paddingRight=10;sidebar.style.paddingTop=10;root.Add(sidebar);
-            var tabs=new VisualElement();tabs.style.flexDirection=FlexDirection.Row;tabs.style.flexWrap=Wrap.Wrap;sidebar.Add(tabs);
-            string[] names={"Рельеф","5 текстур","Объекты","Выбор"};for(int i=0;i<names.Length;i++){int t=i;Button(tabs,names[i],()=>{EndStroke();tool=t;moving=false;RebuildControls();});}
-            controls=new ScrollView();controls.style.flexGrow=1;sidebar.Add(controls);
-            notice=new Label(status);notice.style.position=Position.Absolute;notice.style.left=8;notice.style.right=8;notice.style.bottom=8;notice.style.minHeight=32;notice.style.paddingLeft=12;notice.style.paddingTop=8;notice.style.backgroundColor=new Color(.07f,.1f,.12f,.95f);notice.style.color=Color.white;root.Add(notice);
-            root.style.color=new Color(.9f,.92f,.9f);root.style.fontSize=14;
-        }
-        static Button Button(VisualElement parent,string label,Action clicked){var b=new Button(clicked){text=label};b.style.minHeight=30;b.style.marginTop=3;b.style.marginBottom=3;parent.Add(b);return b;}
-        static void Label(VisualElement parent,string value){var l=new Label(value);l.style.whiteSpace=WhiteSpace.Normal;l.style.marginTop=8;l.style.marginBottom=6;parent.Add(l);}
-        static void Slider(VisualElement parent,string name,float min,float max,float value,Action<float> change){var s=new Slider(name,min,max){value=value,showInputField=true};s.style.marginTop=8;parent.Add(s);s.RegisterValueChangedCallback(e=>change(e.newValue));}
-        static void Choice(VisualElement parent,string name,string[] choices,int index,Action<int> change){var d=new DropdownField(name,choices.ToList(),Mathf.Clamp(index,0,choices.Length-1));d.style.marginTop=8;parent.Add(d);d.RegisterValueChangedCallback(e=>change(d.index));}
-        void RebuildControls(){
-            if(controls==null||document==null)return;controls.Clear();
-            var title=new TextField("Название"){value=document.title,maxLength=80};controls.Add(title);title.RegisterValueChangedCallback(e=>{document.title=string.IsNullOrWhiteSpace(e.newValue)?"Новая карта":e.newValue;dirty=true;UpdateTitle();});
-            Label(controls,"WASD — камера · колесо — зум\nПКМ — поворот · СКМ — сдвиг\nЛКМ — кисть · Shift — обратный мазок");
-            if(tool<2){
-                Choice(controls,"Кисть",new[]{"Мягкая","Жёсткая","Шум","Гребень","Квадрат"},(int)brush.shape,v=>brush.shape=(BrushShape)v);
-                Slider(controls,"Радиус",.5f,60,brush.radius,v=>brush.radius=v);Slider(controls,"Сила",.02f,1,brush.strength,v=>brush.strength=v);Slider(controls,"Жёсткость",0,.95f,brush.hardness,v=>brush.hardness=v);Slider(controls,"Поворот",0,360,brush.rotation,v=>brush.rotation=v);
-                if(tool==0){Choice(controls,"Действие",new[]{"Поднять / опустить","Сгладить","Высота","Шум","Террасы"},(int)brush.sculpt,v=>brush.sculpt=(SculptMode)v);Slider(controls,"Высота",0,100,brush.targetHeight,v=>brush.targetHeight=v);Slider(controls,"Скорость",.1f,25,brush.heightRate,v=>brush.heightRate=v);Slider(controls,"Ступень",.2f,12,brush.terraceStep,v=>brush.terraceStep=v);Label(controls,"Объекты следуют земле. Замки сохраняют вертикальное положение; для основания на склоне выровняйте площадку.");}
-                else {var layers=terrain.terrainData.terrainLayers;string[] names=layers.Select(l=>l.name).ToArray();for(int i=0;i<5;i++){int n=i;Choice(controls,"Слой "+(i+1),names,Array.IndexOf(layers,brush.layers[i]),v=>brush.layers[n]=layers[v]);Slider(controls,"Доля "+(i+1),0,1,brush.weights[i],v=>brush.weights[n]=v);}Slider(controls,"Неоднородность",0,1,brush.noiseAmount,v=>brush.noiseAmount=v);var smooth=new Toggle("Сглаживать переход"){value=smoothPaint};smooth.RegisterValueChangedCallback(e=>smoothPaint=e.newValue);controls.Add(smooth);Label(controls,"Все пять выбранных слоёв смешиваются в одном мазке. Shift смягчает существующую границу.");}
-            }else if(tool==2){
-                Slider(controls,"Масштаб",.2f,3,scale,v=>scale=v);Slider(controls,"Поворот",0,360,yaw,v=>yaw=v);
-                var sc=new Toggle("Расстановка вдоль мазка"){value=scatter};sc.RegisterValueChangedCallback(e=>scatter=e.newValue);controls.Add(sc);Slider(controls,"Интервал",1,15,spacing,v=>spacing=v);
-                Choice(controls,"Стартовое место",Enumerable.Range(1,8).Select(n=>"Замок "+n).ToArray(),slot,v=>slot=v);Choice(controls,"Владелец замка",new[]{"Игрок","Бот"},(int)occupant,v=>occupant=(CastleOccupant)v);
-                Label(controls,"Один замок = одно стартовое место. Эти параметры применяются к следующему замку.");
-                string[] groups=new[]{"Все"}.Concat(catalog.items.Select(i=>i.category).Distinct()).ToArray();var filter=new DropdownField("Категория",groups.ToList(),0);controls.Add(filter);var list=new VisualElement();controls.Add(list);
-                Action fill=()=>{list.Clear();for(int i=0;i<catalog.items.Length;i++){int n=i;var item=catalog.items[i];if(filter.index>0&&item.category!=filter.value)continue;var b=Button(list,(item.castle?"♜ ":"")+item.title,()=>{selectedItem=n;SetStatus("Выбрано: "+item.title);});if(item.thumbnail){var pic=new Image{image=item.thumbnail,scaleMode=ScaleMode.ScaleToFit};pic.style.width=56;pic.style.height=48;pic.pickingMode=PickingMode.Ignore;b.Insert(0,pic);b.style.flexDirection=FlexDirection.Row;}b.style.minHeight=52;}};filter.RegisterValueChangedCallback(_=>fill());fill();
-            }else{
-                Label(controls,"Нажмите на объект на карте, чтобы изменить его или удалить.");
-                if(selection){var chosen=selection;Label(controls,catalog.Find(chosen.data.assetId).title);Button(controls,"Переместить выбранный",()=>{moving=true;SetStatus("Нажмите на свободное место карты. Escape — отмена.");});Button(controls,"Удалить выбранный",()=>{Remember();placed.Remove(chosen);chosen.gameObject.SetActive(false);Destroy(chosen.gameObject);selection=null;RebuildControls();UpdateTitle();});
-                    var turn=new FloatField("Поворот"){value=chosen.transform.eulerAngles.y};controls.Add(turn);Button(controls,"Применить поворот",()=>{if(!float.IsFinite(turn.value))return;Remember();chosen.transform.rotation=Quaternion.Euler(0,turn.value,0);chosen.attachment.Snap();UpdateTitle();});
-                    if(chosen.data.castleSlot>=0){Choice(controls,"Стартовое место",Enumerable.Range(1,8).Select(n=>"Замок "+n).ToArray(),chosen.data.castleSlot,v=>{if(placed.Any(p=>p!=chosen&&p.data.castleSlot==v)){SetStatus("Это место уже занято");RebuildControls();return;}Remember();chosen.data.castleSlot=v;});Choice(controls,"Управление",new[]{"Игрок","Бот"},(int)chosen.data.occupant,v=>{if(v==0&&placed.Any(p=>p!=chosen&&p.data.castleSlot>=0&&p.data.occupant==CastleOccupant.Player)){SetStatus("Сначала назначьте предыдущего игрока ботом");RebuildControls();return;}Remember();chosen.data.occupant=(CastleOccupant)v;});}
-                }
-                Label(controls,Capture().SlotSummary());
+        public static readonly Color[] SlotColors = {
+            new Color(.2f, .45f, .95f), new Color(.9f, .22f, .18f), new Color(.15f, .75f, .7f), new Color(.55f, .3f, .85f),
+            new Color(.95f, .85f, .2f), new Color(.98f, .55f, .12f), new Color(.3f, .75f, .25f), new Color(.95f, .45f, .7f),
+        };
+        static readonly string[] Categories = { "all", "buildings", "trees", "resources", "props", "bushes", "rocks" };
+        static readonly (EditorTool tool, Glyph glyph)[] Tools = {
+            (EditorTool.Terrain, Glyph.Terrain), (EditorTool.Paint, Glyph.Paint), (EditorTool.Objects, Glyph.Objects),
+            (EditorTool.Players, Glyph.Players), (EditorTool.Water, Glyph.Water), (EditorTool.Select, Glyph.Select), (EditorTool.Erase, Glyph.Erase),
+        };
+
+        UIDocument ui;
+        VisualElement root, overlay, modal, side, toast, tip;
+        ScrollView body;
+        Label sideTitle, sideHint, statusHint, statusInfo, statusCoords, toastText, tipText, meta;
+        TextField titleField;
+        Button undoButton, redoButton, saveButton;
+        readonly Dictionary<EditorTool, Button> railButtons = new Dictionary<EditorTool, Button>();
+        readonly Label[] castleLabels = new Label[8];
+        string category = "all", search = "", panelKey;
+        float toastUntil;
+
+        void BuildUI(PanelSettings panel) {
+            ui = gameObject.AddComponent<UIDocument>();
+            ui.panelSettings = panel;
+            ui.sortingOrder = 50;
+            root = ui.rootVisualElement;
+            var style = Resources.Load<StyleSheet>("RuntimeMapEditor");
+            if (style) root.styleSheets.Add(style);
+            root.AddToClassList("ed");
+            root.pickingMode = PickingMode.Ignore;
+            root.RegisterCallback<FocusInEvent>(e => typing = IsTextInput(e.target as VisualElement));
+            root.RegisterCallback<FocusOutEvent>(_ => typing = false);
+
+            overlay = new EditorOverlay(this);
+            root.Add(overlay);
+            for (int i = 0; i < 8; i++) {
+                var l = new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore };
+                l.AddToClassList("ed-castle-label");
+                l.style.backgroundColor = SlotColors[i];
+                root.Add(l);
+                castleLabels[i] = l;
             }
-            Label(controls,"Уровень воды");var waterHeight=new FloatField("Высота, м"){value=document.waterLevel};controls.Add(waterHeight);Button(controls,"Применить уровень воды",()=>{Remember();document.waterLevel=Mathf.Clamp(float.IsFinite(waterHeight.value)?waterHeight.value:4,0,128);UpdateWater();});
+
+            // top bar
+            var top = Div(root, "ed-top");
+            Div(top, "ed-emblem");
+            var titles = Div(top, "ed-titles");
+            Text(titles, "ed-app", T("ed.app"));
+            var row = Div(titles, "ed-row");
+            titleField = new TextField { maxLength = 80 };
+            titleField.AddToClassList("ed-mapname");
+            titleField.RegisterValueChangedCallback(e => {
+                if (document == null || e.newValue == document.title) return;
+                document.title = string.IsNullOrWhiteSpace(e.newValue) ? T("ed.untitled") : e.newValue;
+                dirty = true;
+                RefreshChrome();
+            });
+            row.Add(titleField);
+            meta = Text(row, "ed-meta", "");
+            Div(top, "ed-grow");
+            ToolbarButton(top, Glyph.New, "ed.tb.new", "Ctrl+N", () => Guard(ShowNew));
+            ToolbarButton(top, Glyph.Open, "ed.tb.open", "Ctrl+O", () => Guard(ShowLibrary));
+            saveButton = ToolbarButton(top, Glyph.Save, "ed.tb.save", "Ctrl+S", () => Save());
+            Div(top, "ed-sep");
+            undoButton = ToolbarButton(top, Glyph.Undo, "ed.tb.undo", "Ctrl+Z", () => History(false));
+            redoButton = ToolbarButton(top, Glyph.Redo, "ed.tb.redo", "Ctrl+Y", () => History(true));
+            Div(top, "ed-sep");
+            ToolbarButton(top, Glyph.Play, "ed.tb.test", "F5", TestMap).AddToClassList("ed-tb--gold");
+            ToolbarButton(top, Glyph.Exit, "ed.tb.exit", "", () => Guard(Exit));
+
+            // tool rail
+            var rail = Div(root, "ed-rail");
+            for (int i = 0; i < Tools.Length; i++) {
+                var (t, glyph) = Tools[i];
+                var b = Btn(rail, "ed-tool", () => SetTool(t));
+                b.Add(new EdIcon(glyph) { name = "icon" });
+                Text(b, "ed-tool-name", T("ed.tool." + t.ToString().ToLowerInvariant()));
+                Text(b, "ed-key", (i + 1).ToString());
+                Tip(b, T("ed.tool." + t.ToString().ToLowerInvariant() + ".tip") + "  [" + (i + 1) + "]");
+                railButtons[t] = b;
+            }
+
+            // tool panel
+            side = Div(root, "ed-side");
+            sideTitle = Text(side, "ed-side-title", "");
+            sideHint = Text(side, "ed-side-hint", "");
+            Div(side, "ed-divider");
+            body = new ScrollView(ScrollViewMode.Vertical);
+            body.AddToClassList("ed-body");
+            side.Add(body);
+
+            // minimap
+            var mini = Div(root, "ed-mini");
+            Text(mini, "ed-mini-title", T("ed.minimap"));
+            mini.Add(new MinimapView(this));
+
+            // status bar, toast, tooltip
+            var status = Div(root, "ed-status");
+            statusHint = Text(status, "ed-status-hint", "");
+            Div(status, "ed-grow");
+            statusInfo = Text(status, "ed-status-info", "");
+            statusCoords = Text(status, "ed-status-coords", "");
+            toast = Div(root, "ed-toast");
+            toast.pickingMode = PickingMode.Ignore;
+            toastText = Text(toast, "ed-toast-text", "");
+            tip = Div(root, "ed-tip");
+            tip.pickingMode = PickingMode.Ignore;
+            tipText = Text(tip, "ed-tip-text", "");
+            tip.style.display = DisplayStyle.None;
         }
-        void SelectObject(){
-            if(moving&&selection){var chosen=selection;var oldScale=scale;var oldYaw=yaw;scale=chosen.data.scale;yaw=chosen.transform.eulerAngles.y;int oldSlot=slot;var oldOwner=occupant;slot=chosen.data.castleSlot;occupant=chosen.data.occupant;placed.Remove(chosen);bool okay=Placement(hit,catalog.Find(chosen.data.assetId),out var reason);placed.Add(chosen);scale=oldScale;yaw=oldYaw;slot=oldSlot;occupant=oldOwner;if(!okay){SetStatus(reason);return;}Remember();chosen.transform.position=hit;chosen.attachment.Snap();moving=false;SetStatus("Объект перемещён");return;}
-            if(Physics.Raycast(view.ScreenPointToRay(Input.mousePosition),out var result,5000))selection=result.collider.GetComponentInParent<RuntimeMapObject>();else selection=null;RebuildControls();
+
+        static bool IsTextInput(VisualElement e) {
+            for (var v = e; v != null; v = v.parent)
+                if (v is TextField || v is FloatField || v is IntegerField) return true;
+            return false;
         }
-        void SaveMap(){try{EndStroke();MapStorage.Save(Capture(),catalog);dirty=false;UpdateTitle();SetStatus("Карта сохранена · "+document.SlotSummary());}catch(Exception e){SetStatus("Не удалось сохранить: "+e.Message);}}
-        void Guard(Action proceed){EndStroke();if(!dirty){proceed();return;}Dialog("Есть несохранённые изменения",box=>{Button(box,"Сохранить и продолжить",()=>{SaveMap();if(!dirty){CloseDialog();proceed();}});Button(box,"Продолжить без сохранения",()=>{CloseDialog();proceed();});Button(box,"Остаться в редакторе",CloseDialog);});}
-        void ConfirmExit(){Guard(()=>SceneManager.LoadScene(MainMenu.MenuScene));}
-        void Dialog(string title,Action<VisualElement> contents){CloseDialog();modal=new VisualElement();modal.style.position=Position.Absolute;modal.style.left=0;modal.style.right=0;modal.style.top=0;modal.style.bottom=0;modal.style.backgroundColor=new Color(0,0,0,.72f);modal.style.alignItems=Align.Center;modal.style.justifyContent=Justify.Center;root.Add(modal);var box=new VisualElement();box.style.width=580;box.style.maxHeight=Length.Percent(85);box.style.backgroundColor=new Color(.10f,.14f,.17f);box.style.paddingLeft=24;box.style.paddingRight=24;box.style.paddingTop=18;box.style.paddingBottom=18;modal.Add(box);Label(box,title);contents(box);}
-        void CloseDialog(){if(modal!=null){modal.RemoveFromHierarchy();modal=null;}}
-        void ShowNew(){Dialog("Создать карту",box=>{foreach(int size in new[]{128,256,512,1024}){int n=size;Button(box,$"{n} × {n} м",()=>{CloseDialog();NewMap(n);});}Button(box,"Назад",CloseDialog);});}
-        void ShowLibrary(){Dialog("Мои карты",box=>{var list=new ScrollView();list.style.maxHeight=430;box.Add(list);Directory.CreateDirectory(MapStorage.Folder);var files=Directory.GetFiles(MapStorage.Folder,"*.kodmap").OrderByDescending(File.GetLastWriteTimeUtc).ToArray();if(files.Length==0)Label(list,"Сохранённых карт пока нет");foreach(var file in files){try{var map=MapStorage.Load(file,catalog);Button(list,map.title+" · "+map.size.x+" м\n"+map.SlotSummary(),()=>{try{Apply(MapStorage.Load(file,catalog));undo.Clear();redo.Clear();dirty=false;selection=null;focus=new Vector3(document.size.x/2,10,document.size.z/2);distance=document.size.x*.65f;CloseDialog();UpdateTitle();SetStatus("Карта загружена");}catch(Exception e){SetStatus("Не удалось открыть карту: "+e.Message);}});}catch(Exception e){Label(list,Path.GetFileName(file)+": "+e.Message);}}Button(box,"Открыть папку карт",()=>Application.OpenURL(new Uri(MapStorage.Folder+Path.DirectorySeparatorChar).AbsoluteUri));Button(box,"Назад",CloseDialog);});}
+
+        // ---------- small builders ----------
+
+        static void Classes(VisualElement e, string cls) {
+            foreach (var c in cls.Split(' ')) e.AddToClassList(c);
+        }
+
+        static VisualElement Div(VisualElement parent, string cls) {
+            var d = new VisualElement();
+            Classes(d, cls);
+            parent.Add(d);
+            return d;
+        }
+
+        static Label Text(VisualElement parent, string cls, string text) {
+            var l = new Label(text);
+            l.AddToClassList(cls);
+            parent.Add(l);
+            return l;
+        }
+
+        static Button Btn(VisualElement parent, string cls, Action click, string text = null) {
+            var b = new Button(click) { text = text ?? "", focusable = false };
+            Classes(b, cls);
+            parent.Add(b);
+            return b;
+        }
+
+        Button ToolbarButton(VisualElement parent, Glyph glyph, string key, string hotkey, Action click) {
+            var b = Btn(parent, "ed-tb", click);
+            b.Add(new EdIcon(glyph));
+            Text(b, "ed-tb-text", T(key));
+            Tip(b, T(key + ".tip") + (hotkey.Length > 0 ? "  [" + hotkey + "]" : ""));
+            return b;
+        }
+
+        void Tip(VisualElement e, string text) {
+            e.RegisterCallback<PointerEnterEvent>(_ => {
+                tipText.text = text;
+                tip.style.display = DisplayStyle.Flex;
+                var r = e.worldBound;
+                tip.style.left = Mathf.Min(r.xMax + 8, root.layout.width - 330);
+                tip.style.top = r.y + 2;
+            });
+            e.RegisterCallback<PointerLeaveEvent>(_ => tip.style.display = DisplayStyle.None);
+        }
+
+        void Section(string key) => Text(body, "ed-section", T(key));
+
+        void Note(string text) => Text(body, "ed-note", text);
+
+        Slider SliderRow(string key, float min, float max, float value, Action<float> change) {
+            var s = new Slider(T(key), min, max) { value = value, showInputField = true, focusable = false };
+            s.AddToClassList("ed-slider");
+            s.RegisterValueChangedCallback(e => change(e.newValue));
+            body.Add(s);
+            return s;
+        }
+
+        Toggle Check(string key, bool value, Action<bool> change, string hotkey = null) {
+            var t = new Toggle(T(key) + (hotkey != null ? "  [" + hotkey + "]" : "")) { value = value, focusable = false };
+            t.AddToClassList("ed-check");
+            t.RegisterValueChangedCallback(e => {
+                change(e.newValue);
+                Refresh();
+            });
+            body.Add(t);
+            return t;
+        }
+
+        // A row of icon tiles, one active.
+        void Tiles<TValue>(VisualElement parent, IEnumerable<(TValue value, Glyph glyph, string key)> tiles, TValue current, Action<TValue> pick, string cls = "ed-tile") {
+            var grid = Div(parent, "ed-tiles");
+            foreach (var (value, glyph, key) in tiles) {
+                var b = Btn(grid, cls, () => {
+                    pick(value);
+                    Refresh();
+                });
+                b.Add(new EdIcon(glyph));
+                if (key != null) {
+                    Text(b, "ed-tile-name", T(key));
+                    Tip(b, T(key + ".tip"));
+                }
+                b.EnableInClassList("ed-on", EqualityComparer<TValue>.Default.Equals(value, current));
+            }
+        }
+
+        static void KeyHints(VisualElement parent, params string[] pairs) {
+            var box = Div(parent, "ed-keys");
+            for (int i = 0; i + 1 < pairs.Length; i += 2) {
+                var r = Div(box, "ed-keyrow");
+                Text(r, "ed-kbd", pairs[i]);
+                Text(r, "ed-keydesc", Loc.T(pairs[i + 1]));
+            }
+        }
+
+        // ---------- refresh ----------
+
+        public void Refresh() {
+            RefreshChrome();
+            string key = PanelKey();
+            if (key == panelKey) return;
+            panelKey = key;
+            float scroll = body.scrollOffset.y;
+            body.Clear();
+            sideTitle.text = T("ed.tool." + tool.ToString().ToLowerInvariant());
+            sideHint.text = T("ed.tool." + tool.ToString().ToLowerInvariant() + ".hint");
+            switch (tool) {
+                case EditorTool.Terrain: TerrainPanel(); break;
+                case EditorTool.Paint: PaintPanel(); break;
+                case EditorTool.Objects: ObjectsPanel(); break;
+                case EditorTool.Players: PlayersPanel(); break;
+                case EditorTool.Water: WaterPanel(); break;
+                case EditorTool.Select: SelectPanel(); break;
+                case EditorTool.Erase: ErasePanel(); break;
+            }
+            body.schedule.Execute(() => body.scrollOffset = new Vector2(0, scroll));
+        }
+
+        // What the panel shows; it is rebuilt only when this changes, so sliders keep their drag.
+        string PanelKey() {
+            string castles = string.Join(",", Enumerable.Range(0, 8).Select(s => Castle(s) ? (int)Castle(s).data.occupant : -1));
+            return string.Join("|", tool, brush.sculpt, lowerMode, brush.shape, Mathf.Round(brush.radius * 10), paintLayer, mixPaint, smoothPaint,
+                selectedItem, category, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
+                selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
+                Mathf.Round(brush.targetHeight * 10), document.layerIds.Length, GameSettings.Language);
+        }
+
+        void RefreshChrome() {
+            if (document == null || titleField == null) return;
+            if (titleField.value != document.title) titleField.SetValueWithoutNotify(document.title);
+            meta.text = (dirty ? "● " : "") + T("ed.meta", document.size.x, placed.Count);
+            undoButton.SetEnabled(CanUndo);
+            redoButton.SetEnabled(CanRedo);
+            saveButton.EnableInClassList("ed-tb--dirty", dirty);
+            foreach (var kv in railButtons) kv.Value.EnableInClassList("ed-on", kv.Key == tool);
+        }
+
+        void UpdateStatus() {
+            statusHint.text = T("ed.tool." + tool.ToString().ToLowerInvariant() + ".status");
+            int castles = placed.Count(o => o.data.castleSlot >= 0);
+            statusInfo.text = T("ed.status.info", placed.Count, castles);
+            statusCoords.text = hasHit ? T("ed.status.at", hit.x.ToString("0"), hit.z.ToString("0"), hit.y.ToString("0.0")) : "";
+            bool showToast = Time.unscaledTime < toastUntil;
+            toast.EnableInClassList("ed-toast--on", showToast);
+            // castle numbers over their start rings
+            for (int s = 0; s < 8; s++) {
+                var c = Castle(s);
+                var l = castleLabels[s];
+                if (!c || modal != null) {
+                    l.style.display = DisplayStyle.None;
+                    continue;
+                }
+                var p = c.transform.position + Vector3.up * 16;
+                if (view.WorldToScreenPoint(p).z <= 0) {
+                    l.style.display = DisplayStyle.None;
+                    continue;
+                }
+                var at = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, p, view);
+                l.style.display = DisplayStyle.Flex;
+                l.style.left = at.x - 14;
+                l.style.top = at.y - 14;
+            }
+        }
+
+        public void Toast(string message, bool alert = false) {
+            if (toastText == null) return;
+            toastText.text = message;
+            toast.EnableInClassList("ed-toast--alert", alert);
+            toastUntil = Time.unscaledTime + (alert ? 3.5f : 2.2f);
+        }
+
+        // ---------- tool panels ----------
+
+        void BrushSliders(bool rotation) {
+            SliderRow("ed.s.size", .5f, 60, brush.radius, v => brush.radius = v);
+            SliderRow("ed.s.strength", .02f, 1, brush.strength, v => brush.strength = v);
+            SliderRow("ed.s.hardness", 0, .95f, brush.hardness, v => brush.hardness = v);
+            if (rotation) SliderRow("ed.s.rotation", 0, 360, brush.rotation, v => brush.rotation = v);
+        }
+
+        void Shapes() {
+            Section("ed.sec.shape");
+            Tiles(body, new[] {
+                (BrushShape.Soft, Glyph.ShapeSoft, "ed.shape.soft"), (BrushShape.Hard, Glyph.ShapeHard, "ed.shape.hard"),
+                (BrushShape.Noise, Glyph.ShapeNoise, "ed.shape.noise"), (BrushShape.Ridge, Glyph.ShapeRidge, "ed.shape.ridge"),
+                (BrushShape.Square, Glyph.ShapeSquare, "ed.shape.square"),
+            }, brush.shape, v => brush.shape = v, "ed-tile ed-tile--small");
+        }
+
+        void TerrainPanel() {
+            Section("ed.sec.action");
+            int mode = lowerMode && brush.sculpt == SculptMode.Raise ? 1 : brush.sculpt == SculptMode.Raise ? 0 : (int)brush.sculpt + 1;
+            Tiles(body, new[] {
+                (0, Glyph.Raise, "ed.mode.raise"), (1, Glyph.Lower, "ed.mode.lower"), (2, Glyph.Smooth, "ed.mode.smooth"),
+                (3, Glyph.Flatten, "ed.mode.flatten"), (4, Glyph.Noise, "ed.mode.noise"), (5, Glyph.Terrace, "ed.mode.terrace"),
+            }, mode, v => {
+                lowerMode = v == 1;
+                brush.sculpt = v <= 1 ? SculptMode.Raise : (SculptMode)(v - 1);
+            });
+            Shapes();
+            Section("ed.sec.brush");
+            BrushSliders(brush.shape == BrushShape.Square || brush.shape == BrushShape.Ridge);
+            switch (brush.sculpt) {
+                case SculptMode.Flatten:
+                    SliderRow("ed.s.height", 0, 120, brush.targetHeight, v => brush.targetHeight = v);
+                    Note(T("ed.note.pickheight"));
+                    break;
+                case SculptMode.Terrace:
+                    SliderRow("ed.s.step", .2f, 12, brush.terraceStep, v => brush.terraceStep = v);
+                    break;
+                case SculptMode.Noise:
+                    SliderRow("ed.s.noisescale", .02f, .5f, brush.noiseScale, v => brush.noiseScale = v);
+                    SliderRow("ed.s.speed", .1f, 25, brush.heightRate, v => brush.heightRate = v);
+                    break;
+                case SculptMode.Raise:
+                    SliderRow("ed.s.speed", .1f, 25, brush.heightRate, v => brush.heightRate = v);
+                    break;
+            }
+            var limits = new Foldout { text = T("ed.sec.limits"), value = false };
+            limits.AddToClassList("ed-fold");
+            body.Add(limits);
+            SliderRowIn(limits, "ed.s.minslope", 0, 90, brush.minSlope, v => brush.minSlope = v);
+            SliderRowIn(limits, "ed.s.maxslope", 0, 90, brush.maxSlope, v => brush.maxSlope = v);
+            KeyHints(body, "ЛКМ / LMB", "ed.k.paint", "Shift", "ed.k.invert", "Ctrl+LMB", "ed.k.pick", "[  ]", "ed.k.size");
+        }
+
+        void SliderRowIn(VisualElement parent, string key, float min, float max, float value, Action<float> change) {
+            var s = new Slider(T(key), min, max) { value = value, showInputField = true, focusable = false };
+            s.AddToClassList("ed-slider");
+            s.RegisterValueChangedCallback(e => change(e.newValue));
+            parent.Add(s);
+        }
+
+        void PaintPanel() {
+            var layers = terrain.terrainData.terrainLayers;
+            Section("ed.sec.layers");
+            var grid = Div(body, "ed-swatches");
+            for (int i = 0; i < layers.Length; i++) {
+                int n = i;
+                var b = Btn(grid, "ed-swatch", () => {
+                    paintLayer = n;
+                    mixPaint = false;
+                    Refresh();
+                });
+                var img = Div(b, "ed-swatch-img");
+                img.style.backgroundImage = layers[i].diffuseTexture;
+                Text(b, "ed-swatch-name", LayerName(layers[i].name));
+                b.EnableInClassList("ed-on", !mixPaint && i == paintLayer);
+            }
+            Shapes();
+            Section("ed.sec.brush");
+            BrushSliders(brush.shape == BrushShape.Square || brush.shape == BrushShape.Ridge);
+            Check("ed.c.smooth", smoothPaint, v => smoothPaint = v, "Shift");
+            Check("ed.c.mix", mixPaint, v => mixPaint = v);
+            if (mixPaint) {
+                var names = layers.Select(l => LayerName(l.name)).ToList();
+                for (int i = 0; i < 5; i++) {
+                    int n = i;
+                    var d = new DropdownField(T("ed.s.layer", i + 1), names, Mathf.Max(0, Array.IndexOf(layers, brush.layers[i])));
+                    d.AddToClassList("ed-dropdown");
+                    d.RegisterValueChangedCallback(_ => brush.layers[n] = layers[d.index]);
+                    body.Add(d);
+                    SliderRow("ed.s.share", 0, 1, brush.weights[i], v => brush.weights[n] = v);
+                }
+                SliderRow("ed.s.variety", 0, 1, brush.noiseAmount, v => brush.noiseAmount = v);
+            }
+            KeyHints(body, "ЛКМ / LMB", "ed.k.paintlayer", "Shift", "ed.k.blend", "[  ]", "ed.k.size");
+        }
+
+        public static string LayerName(string id) => Loc.T("ed.layer." + id, id.Replace('_', ' '));
+
+        public static string ItemName(RuntimeMapCatalog.Item item) {
+            if (item.castle) return Loc.T("ed.obj.castle");
+            if (item.title.StartsWith("SM_RF_")) return Loc.F("ed.obj.rock", int.TryParse(item.title.Substring(item.title.LastIndexOf('_') + 1), out int k) ? k + 1 : 1);
+            return Loc.T("ed.obj." + item.title, item.title.Replace('_', ' '));
+        }
+
+        void ObjectsPanel() {
+            var bar = Div(body, "ed-cats");
+            foreach (var c in Categories) {
+                if (c != "all" && !catalog.items.Any(i => i.category == c)) continue;
+                var b = Btn(bar, "ed-cat", () => {
+                    category = c;
+                    Refresh();
+                });
+                b.Add(new EdIcon(CategoryGlyph(c)));
+                b.EnableInClassList("ed-on", category == c);
+                Tip(b, T("ed.cat." + c));
+            }
+            var find = new TextField { value = search };
+            find.AddToClassList("ed-search");
+            find.textEdition.placeholder = T("ed.search");
+            find.RegisterValueChangedCallback(e => {
+                search = e.newValue ?? "";
+                FillObjects(body.Q("objects"));
+            });
+            body.Add(find);
+            var grid = Div(body, "ed-objects");
+            grid.name = "objects";
+            FillObjects(grid);
+            Section("ed.sec.placement");
+            SliderRow("ed.s.rotation", 0, 360, yaw, v => yaw = v);
+            Check("ed.c.randomyaw", randomYaw, v => randomYaw = v, "R");
+            SliderRow("ed.s.scale", .2f, 3, scale, v => scale = v);
+            Check("ed.c.randomscale", randomScale, v => randomScale = v);
+            Check("ed.c.scatter", scatter, v => scatter = v);
+            if (scatter) SliderRow("ed.s.spacing", 1, 15, spacing, v => spacing = v);
+            KeyHints(body, "ЛКМ / LMB", "ed.k.place", "Q / E", "ed.k.turn", "[  ]", "ed.k.scale", "R", "ed.k.random");
+        }
+
+        void FillObjects(VisualElement grid) {
+            grid.Clear();
+            for (int i = 0; i < catalog.items.Length; i++) {
+                var item = catalog.items[i];
+                if (item.castle || category != "all" && item.category != category) continue;
+                string name = ItemName(item);
+                if (search.Length > 0 && name.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0 && item.title.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                int n = i;
+                var b = Btn(grid, "ed-object", () => {
+                    selectedItem = n;
+                    Refresh();
+                    Toast(T("ed.n.picked.obj", ItemName(catalog.items[n])));
+                });
+                var pic = new Image { image = Thumbnail(item), scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                pic.AddToClassList("ed-object-img");
+                b.Add(pic);
+                Text(b, "ed-object-name", name);
+                b.EnableInClassList("ed-on", n == selectedItem);
+            }
+        }
+
+        static Glyph CategoryGlyph(string c) => c switch {
+            "buildings" => Glyph.House, "trees" => Glyph.Objects, "resources" => Glyph.Ore, "props" => Glyph.Crate,
+            "bushes" => Glyph.Bush, "rocks" => Glyph.Rock, _ => Glyph.Grid,
+        };
+
+        void PlayersPanel() {
+            Note(T("ed.note.players"));
+            for (int s = 0; s < 8; s++) {
+                int n = s;
+                var c = Castle(s);
+                var r = Div(body, "ed-slot");
+                r.EnableInClassList("ed-on", s == slot);
+                r.RegisterCallback<ClickEvent>(_ => {
+                    slot = n;
+                    Refresh();
+                });
+                var chip = Text(r, "ed-chip", (s + 1).ToString());
+                chip.style.backgroundColor = SlotColors[s];
+                var info = Div(r, "ed-slot-info");
+                Text(info, "ed-slot-name", T("ed.slot", s + 1));
+                Text(info, "ed-slot-state", c ? T("ed.slot.at", c.transform.position.x.ToString("0"), c.transform.position.z.ToString("0")) : T("ed.slot.empty"));
+                var who = c ? c.data.occupant : s == slot ? occupant : CastleOccupant.Bot;
+                var seg = Div(r, "ed-seg");
+                foreach (var o in new[] { CastleOccupant.Player, CastleOccupant.Bot }) {
+                    var b = Btn(seg, "ed-seg-btn", () => {
+                        slot = n;
+                        SetOccupant(n, o);
+                    }, T(o == CastleOccupant.Player ? "ed.player" : "ed.bot"));
+                    b.EnableInClassList("ed-on", c ? c.data.occupant == o : n == slot && occupant == o);
+                }
+                if (c) {
+                    var show = Btn(r, "ed-icon-btn", () => FocusOn(Castle(n).transform.position));
+                    show.Add(new EdIcon(Glyph.Focus));
+                    Tip(show, T("ed.slot.show"));
+                    var del = Btn(r, "ed-icon-btn", () => RemoveCastle(n));
+                    del.Add(new EdIcon(Glyph.Delete));
+                    Tip(del, T("ed.slot.remove"));
+                }
+            }
+            bool hasPlayer = placed.Any(o => o.data.castleSlot >= 0 && o.data.occupant == CastleOccupant.Player);
+            Note(hasPlayer ? T("ed.note.ready") : T("ed.note.noplayer"));
+            KeyHints(body, "ЛКМ / LMB", "ed.k.castle", "F", "ed.k.focus");
+        }
+
+        void WaterPanel() {
+            Text(body, "ed-big", T("ed.water.level", document.waterLevel.ToString("0.0")));
+            var s = SliderRow("ed.s.water", 0, 60, document.waterLevel, v => SetWater(v, false));
+            s.RegisterCallback<PointerDownEvent>(_ => Remember(), TrickleDown.TrickleDown);
+            Note(T("ed.note.water"));
+            KeyHints(body, "ЛКМ / LMB", "ed.k.waterclick");
+        }
+
+        void SelectPanel() {
+            if (!selection) {
+                Note(T("ed.note.select"));
+                KeyHints(body, "ЛКМ / LMB", "ed.k.select", "Drag", "ed.k.drag", "G", "ed.k.move", "Q / E", "ed.k.turn",
+                    "Ctrl+D", "ed.k.copy", "Del", "ed.k.delete", "F", "ed.k.focus", "Esc", "ed.k.deselect");
+                return;
+            }
+            var item = catalog.Find(selection.data.assetId);
+            var card = Div(body, "ed-card");
+            var pic = new Image { image = Thumbnail(item), scaleMode = ScaleMode.ScaleToFit };
+            pic.AddToClassList("ed-card-img");
+            card.Add(pic);
+            var info = Div(card, "ed-card-info");
+            Text(info, "ed-card-name", selection.data.castleSlot >= 0 ? T("ed.slot", selection.data.castleSlot + 1) : ItemName(item));
+            Text(info, "ed-card-meta", T("ed.cat." + item.category) + " · " + T("ed.status.at", selection.transform.position.x.ToString("0"), selection.transform.position.z.ToString("0"), selection.transform.position.y.ToString("0.0")));
+            var actions = Div(body, "ed-actions");
+            ActionButton(actions, Glyph.Move, "ed.a.move", "G", StartMove);
+            ActionButton(actions, Glyph.RotateLeft, "ed.a.left", "Q", () => RotateSelection(-15));
+            ActionButton(actions, Glyph.RotateRight, "ed.a.right", "E", () => RotateSelection(15));
+            if (selection.data.castleSlot < 0) ActionButton(actions, Glyph.Copy, "ed.a.copy", "Ctrl+D", DuplicateSelection);
+            ActionButton(actions, Glyph.Focus, "ed.a.focus", "F", () => FocusOn(selection.transform.position));
+            ActionButton(actions, Glyph.Delete, "ed.a.delete", "Del", DeleteSelection).AddToClassList("ed-action--danger");
+            if (selection.data.castleSlot < 0) {
+                var s = SliderRow("ed.s.scale", .2f, 3, selection.transform.localScale.x, ScaleSelection);
+                s.RegisterCallback<PointerDownEvent>(_ => Remember(), TrickleDown.TrickleDown);
+            }
+        }
+
+        Button ActionButton(VisualElement parent, Glyph glyph, string key, string hotkey, Action click) {
+            var b = Btn(parent, "ed-action", click);
+            b.Add(new EdIcon(glyph));
+            Text(b, "ed-action-name", T(key));
+            Tip(b, T(key) + "  [" + hotkey + "]");
+            return b;
+        }
+
+        void ErasePanel() {
+            SliderRow("ed.s.size", 1, 60, eraseRadius, v => eraseRadius = v);
+            Check("ed.c.natureonly", natureOnlyErase, v => natureOnlyErase = v);
+            Note(T("ed.note.erase"));
+            KeyHints(body, "ЛКМ / LMB", "ed.k.erase", "[  ]", "ed.k.size");
+        }
+
+        // ---------- dialogs ----------
+
+        VisualElement Dialog(string title, string cls = "") {
+            CloseDialog();
+            modal = Div(root, "ed-modal");
+            var box = Div(modal, "ed-dialog");
+            if (cls.Length > 0) box.AddToClassList(cls);
+            Text(box, "ed-dialog-title", title);
+            Div(box, "ed-divider");
+            return box;
+        }
+
+        void CloseDialog() {
+            if (modal == null) return;
+            modal.RemoveFromHierarchy();
+            modal = null;
+        }
+
+        void Guard(Action proceed) {
+            EndChange();
+            if (!dirty) {
+                proceed();
+                return;
+            }
+            var box = Dialog(T("ed.d.unsaved"));
+            Text(box, "ed-dialog-text", T("ed.d.unsaved.text", document.title));
+            var row = Div(box, "ed-dialog-buttons");
+            Btn(row, "ed-btn ed-btn--gold", () => {
+                if (Save()) {
+                    CloseDialog();
+                    proceed();
+                }
+            }, T("ed.d.save"));
+            Btn(row, "ed-btn", () => {
+                CloseDialog();
+                dirty = false;
+                proceed();
+            }, T("ed.d.discard"));
+            Btn(row, "ed-btn", CloseDialog, T("ed.d.cancel"));
+        }
+
+        void ShowNew() {
+            int size = 256, ground = 0;
+            var box = Dialog(T("ed.d.new"), "ed-dialog--wide");
+            Text(box, "ed-dialog-label", T("ed.d.size"));
+            var sizes = Div(box, "ed-sizes");
+            var groundRow = (VisualElement)null;
+            void Sizes() {
+                sizes.Clear();
+                foreach (var (m, key) in new[] { (128, "ed.size.s"), (256, "ed.size.m"), (512, "ed.size.l"), (1024, "ed.size.xl") }) {
+                    var b = Btn(sizes, "ed-size", () => {
+                        size = m;
+                        Sizes();
+                    });
+                    Text(b, "ed-size-name", T(key));
+                    Text(b, "ed-size-m", m + " × " + m + " m");
+                    b.EnableInClassList("ed-on", m == size);
+                }
+            }
+            Sizes();
+            Text(box, "ed-dialog-label", T("ed.d.ground"));
+            groundRow = Div(box, "ed-swatches ed-swatches--row");
+            void Grounds() {
+                groundRow.Clear();
+                int count = Mathf.Min(catalog.starterLayers, catalog.layers.Length);
+                for (int i = 0; i < count; i++) {
+                    int n = i;
+                    var b = Btn(groundRow, "ed-swatch", () => {
+                        ground = n;
+                        Grounds();
+                    });
+                    Div(b, "ed-swatch-img").style.backgroundImage = catalog.layers[i].diffuseTexture;
+                    Text(b, "ed-swatch-name", LayerName(catalog.layers[i].name));
+                    b.EnableInClassList("ed-on", n == ground);
+                }
+            }
+            Grounds();
+            var row = Div(box, "ed-dialog-buttons");
+            Btn(row, "ed-btn ed-btn--gold", () => {
+                CloseDialog();
+                NewMap(size, ground, 8);
+            }, T("ed.d.create"));
+            Btn(row, "ed-btn", CloseDialog, T("ed.d.cancel"));
+        }
+
+        void ShowLibrary() {
+            var box = Dialog(T("ed.d.library"), "ed-dialog--wide");
+            var list = new ScrollView();
+            list.AddToClassList("ed-library");
+            box.Add(list);
+            Directory.CreateDirectory(MapStorage.Folder);
+            var files = Directory.GetFiles(MapStorage.Folder, "*.kodmap").OrderByDescending(File.GetLastWriteTimeUtc).ToArray();
+            if (files.Length == 0) Text(list, "ed-dialog-text", T("ed.d.nomaps"));
+            foreach (var file in files) {
+                try {
+                    var map = MapStorage.Load(file, catalog);
+                    var card = Div(list, "ed-mapcard");
+                    var info = Div(card, "ed-mapcard-info");
+                    Text(info, "ed-mapcard-name", map.title);
+                    int castles = map.objects.Count(o => o.castleSlot >= 0), bots = map.objects.Count(o => o.castleSlot >= 0 && o.occupant == CastleOccupant.Bot);
+                    Text(info, "ed-mapcard-meta", T("ed.d.mapmeta", map.size.x, castles, bots, File.GetLastWriteTime(file).ToString("g")));
+                    Btn(card, "ed-btn ed-btn--small ed-btn--gold", () => {
+                        try {
+                            CloseDialog();
+                            Open(MapStorage.Load(file, catalog));
+                        } catch (Exception e) {
+                            Toast(T("ed.n.openfail", e.Message), true);
+                        }
+                    }, T("ed.d.open"));
+                    string path = file;
+                    Btn(card, "ed-btn ed-btn--small", () => ConfirmDelete(path, map.title), T("ed.d.delete"));
+                } catch (Exception e) {
+                    Text(list, "ed-dialog-text", Path.GetFileName(file) + ": " + e.Message);
+                }
+            }
+            var row = Div(box, "ed-dialog-buttons");
+            Btn(row, "ed-btn", () => Application.OpenURL(new Uri(MapStorage.Folder + Path.DirectorySeparatorChar).AbsoluteUri), T("ed.d.folder"));
+            Btn(row, "ed-btn", CloseDialog, T("ed.d.close"));
+        }
+
+        void ConfirmDelete(string path, string title) {
+            var box = Dialog(T("ed.d.delete.title"));
+            Text(box, "ed-dialog-text", T("ed.d.delete.text", title));
+            var row = Div(box, "ed-dialog-buttons");
+            Btn(row, "ed-btn ed-btn--danger", () => {
+                File.Delete(path);
+                if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
+                Toast(T("ed.n.mapdeleted", title));
+                ShowLibrary();
+            }, T("ed.d.delete"));
+            Btn(row, "ed-btn", ShowLibrary, T("ed.d.cancel"));
+        }
     }
 }

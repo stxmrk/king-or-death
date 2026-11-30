@@ -11,7 +11,11 @@ using Object=UnityEngine.Object;
 namespace KingOrDeath.Mapping.Editor {
     public static class RuntimeMapBuild {
         const string Folder="Assets/MapAuthoring/RuntimeContent";
-        public static void Prepare(){
+        public static void Prepare(){PrepareCatalog(true);Validate();RepairWorkshop();AssetDatabase.SaveAssets();Debug.Log("RUNTIME MAP EDITOR PREPARED AND VERIFIED");}
+
+        // The palette alone: safe to re-run, touches no scene. refreshVisuals re-saves the inert editor prefabs
+        // (after kit models change); otherwise existing ones are kept so their files do not churn.
+        public static void PrepareCatalog(bool refreshVisuals){
             Directory.CreateDirectory(Folder+"/Prefabs");Directory.CreateDirectory("Docs/MapEditor");AssetDatabase.Refresh();
             var path="Assets/MapAuthoring/Resources/RuntimeMapCatalog.asset";var catalog=AssetDatabase.LoadAssetAtPath<RuntimeMapCatalog>(path);if(!catalog){catalog=ScriptableObject.CreateInstance<RuntimeMapCatalog>();AssetDatabase.CreateAsset(catalog,path);}
             var sources=AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/_Game/Prefabs/Kit/Buildings","Assets/_Game/Prefabs/Kit/Nature","Assets/RockForge/Prefabs","Assets/VegetationV2/Prefabs"}.Where(AssetDatabase.IsValidFolder).ToArray()).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p=>p).ToArray();
@@ -21,24 +25,36 @@ namespace KingOrDeath.Mapping.Editor {
             foreach(var source in sources){
                 if(source.IndexOf("bridge",StringComparison.OrdinalIgnoreCase)>=0)continue;
                 var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(source);if(!prefab)continue;
-                var staging=new GameObject("Inactive asset preparation");staging.SetActive(false);var go=Object.Instantiate(prefab,staging.transform);go.name=prefab.name;
-                var building=go.GetComponent<Building>();bool isBuilding=building;bool castle=go.name.Equals("keep",StringComparison.OrdinalIgnoreCase);var footprint=building?building.footprint:Vector2.one*1.4f;
-                foreach(var script in go.GetComponentsInChildren<MonoBehaviour>(true))Object.DestroyImmediate(script);
-                foreach(var body in go.GetComponentsInChildren<Rigidbody>(true))Object.DestroyImmediate(body);
-                foreach(var listener in go.GetComponentsInChildren<AudioSource>(true))Object.DestroyImmediate(listener);
-                if(!go.GetComponentInChildren<Collider>()){
-                    var rs=go.GetComponentsInChildren<Renderer>();if(rs.Length>0){var bounds=rs[0].bounds;foreach(var r in rs)bounds.Encapsulate(r.bounds);var collider=go.AddComponent<BoxCollider>();collider.center=go.transform.InverseTransformPoint(bounds.center);collider.size=bounds.size;}
+                var building=prefab.GetComponent<Building>();bool isBuilding=building;bool castle=prefab.name.Equals("keep",StringComparison.OrdinalIgnoreCase);var footprint=building?building.footprint:Vector2.one*1.4f;
+                bool resource=prefab.GetComponent<ResourceNode>();
+                // kit trees carry their mesh on the root (terrain tree prototypes); a match plants them on the terrain
+                bool tree=!isBuilding&&!resource&&prefab.GetComponent<MeshFilter>();
+                string id=AssetDatabase.AssetPathToGUID(source);string dest=Folder+"/Prefabs/"+id+".prefab";
+                var visual=refreshVisuals?null:AssetDatabase.LoadAssetAtPath<GameObject>(dest);
+                if(!visual){
+                    var staging=new GameObject("Inactive asset preparation");staging.SetActive(false);var go=Object.Instantiate(prefab,staging.transform);go.name=prefab.name;
+                    foreach(var script in go.GetComponentsInChildren<MonoBehaviour>(true))Object.DestroyImmediate(script);
+                    foreach(var body in go.GetComponentsInChildren<Rigidbody>(true))Object.DestroyImmediate(body);
+                    foreach(var listener in go.GetComponentsInChildren<AudioSource>(true))Object.DestroyImmediate(listener);
+                    if(!go.GetComponentInChildren<Collider>()){
+                        var rs=go.GetComponentsInChildren<Renderer>();if(rs.Length>0){var bounds=rs[0].bounds;foreach(var r in rs)bounds.Encapsulate(r.bounds);var collider=go.AddComponent<BoxCollider>();collider.center=go.transform.InverseTransformPoint(bounds.center);collider.size=bounds.size;}
+                    }
+                    visual=PrefabUtility.SaveAsPrefabAsset(go,dest);Object.DestroyImmediate(staging);
                 }
-                string id=AssetDatabase.AssetPathToGUID(source);string dest=Folder+"/Prefabs/"+id+".prefab";var visual=PrefabUtility.SaveAsPrefabAsset(go,dest);Object.DestroyImmediate(staging);
-                items.Add(new RuntimeMapCatalog.Item{id=id,title=castle?"Стартовый замок":prefab.name,category=castle?"Стартовые замки":isBuilding?"Здания":source.Contains("VegetationV2")?"Кусты":source.Contains("RockForge")?"Скалы":"Природа",prefab=visual,building=isBuilding,castle=castle,footprint=footprint});
+                string category=castle?"castle":isBuilding&&building.def?"buildings":source.Contains("VegetationV2")?"bushes":source.Contains("RockForge")?"rocks":tree?"trees":resource?"resources":"props";
+                items.Add(new RuntimeMapCatalog.Item{id=id,title=prefab.name,category=category,prefab=visual,source=prefab,building=isBuilding,castle=castle,tree=tree,footprint=footprint});
             }
             catalog.items=items.OrderByDescending(i=>i.castle).ThenBy(i=>i.category).ThenBy(i=>i.title).ToArray();
+            // the game's hand-painted layers first (new maps use them), then the older StrategyEnv set that saved maps may use
+            var game=new[]{"grass","meadow","flowers","dirt","road","rock","sand","forest","field"}.Select(n=>AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/_Game/Art/Terrain/"+n+".terrainlayer")).Where(l=>l).ToArray();
             string layerRoot="Assets/StrategyEnv/Generated/TerrainLayers/";
-            catalog.layers=new[]{"grass_meadow","path_trodden","cliff_rock","grass_dry","gravel","forest_floor","sand_dry","sand_wet"}.Select(n=>AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerRoot+n+".terrainlayer")).Concat(new[]{Update2Importer.Layer("grass_green_painted"),Update2Importer.Layer("grass_golden"),Update2Importer.Layer("cobblestone")}).Where(l=>l).ToArray();
+            var legacy=new[]{"grass_meadow","path_trodden","cliff_rock","grass_dry","gravel","forest_floor","sand_dry","sand_wet"}.Select(n=>AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerRoot+n+".terrainlayer")).Concat(new[]{Update2Importer.Layer("grass_green_painted"),Update2Importer.Layer("grass_golden"),Update2Importer.Layer("cobblestone")}).Where(l=>l);
+            catalog.layers=game.Concat(legacy).ToArray();catalog.starterLayers=Mathf.Max(5,game.Length);
+            catalog.enemyCastle=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Kit/Buildings/ashen_hall.prefab");catalog.water=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Art/Terrain/Water.mat");
             var mat=AssetDatabase.LoadAssetAtPath<Material>(Folder+"/Terrain.mat");if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit"));AssetDatabase.CreateAsset(mat,Folder+"/Terrain.mat");}mat.DisableKeyword("_TERRAIN_BLEND_HEIGHT");mat.SetFloat("_EnableHeightBlend",0);catalog.terrainMaterial=mat;EditorUtility.SetDirty(catalog);EditorUtility.SetDirty(mat);AssetDatabase.SaveAssets();
             if(!catalog.items.Any(i=>i.castle))throw new Exception("Starting castle missing from runtime palette");
-            File.WriteAllText("Docs/MapEditor/RuntimeCatalog.txt",$"{catalog.items.Length} inert visual prefabs; {catalog.layers.Length} terrain layers. No gameplay scripts are instantiated in the editor.\n");
-            Validate();RepairWorkshop();AssetDatabase.SaveAssets();Debug.Log("RUNTIME MAP EDITOR PREPARED AND VERIFIED");
+            if(!catalog.enemyCastle)throw new Exception("Ashen hall missing: bots need it");
+            File.WriteAllText("Docs/MapEditor/RuntimeCatalog.txt",$"{catalog.items.Length} inert visual prefabs, each with its game prefab for matches; {catalog.layers.Length} terrain layers ({catalog.starterLayers} for new maps).\n");
         }
         static void Check(bool condition,string message,List<string> report){if(!condition)throw new Exception(message);report.Add("PASS "+message);}
         public static void Validate(){

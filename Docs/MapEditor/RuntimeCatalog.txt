@@ -1,1 +1,1 @@
-47 inert visual prefabs; 11 terrain layers. No gameplay scripts are instantiated in the editor.
+47 inert visual prefabs, each with its game prefab for matches; 20 terrain layers (9 for new maps).
