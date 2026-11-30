@@ -1620,72 +1620,18 @@ namespace KingOrDeath
         }
     }
 
-    // Scent lens, order paths, selection marks and health bars over the world, drawn in panel space.
+    // Scent lens, selection marks and health bars over the world, drawn in panel space. No lines to where units
+    // are headed (dropped as clutter): an order shows only as a ring flashing where it was given.
     [UxmlElement]
     public partial class HudOverlay : VisualElement
     {
-        public static readonly Color MoveLine = new Color(.55f, .9f, .7f),
-            AttackLine = new Color(.95f, .35f, .22f),
-            WorkLine = new Color(.86f, .72f, .42f),
+        public static readonly Color AttackLine = new Color(.95f, .35f, .22f),
             Scent = new Color(.68f, .76f, .3f);
 
         public HudOverlay() => generateVisualContent += Draw;
 
         Vector2 Panel(UnityEngine.Camera cam, Vector3 world) =>
             RuntimePanelUtils.CameraTransformWorldToPanel(panel, Level.Ground(world) + Vector3.up * .05f, cam);
-
-        // One leg of a unit's route: marching dashes and, at its end, a small ring.
-        void Leg(Painter2D p, UnityEngine.Camera cam, Vector3 from, Vector3 to, Color c, bool mark)
-        {
-            c.a = .6f;
-            HudDraw.Dashed(p, Panel(cam, from), Panel(cam, to), c, 1.5f);
-            if (!mark)
-                return;
-            c.a = .9f;
-            HudDraw.WorldRing(p, this, cam, Level.Ground(to) + Vector3.up * .05f, .4f, c, 1.3f);
-        }
-
-        // Where each selected unit is headed: the current walk or fight, then its Shift queue.
-        void DrawPaths(Painter2D p, UnityEngine.Camera cam)
-        {
-            var select = SelectionController.I;
-            if (!select)
-                return;
-            int drawn = 0;
-            foreach (var u in select.selected)
-            {
-                // shortcut: paths of the first 60 selected units only, enough until armies grow past that
-                if (!u || drawn++ >= 60)
-                    continue;
-                var fighter = u.GetComponent<CombatAgent>();
-                var from = u.transform.position;
-                if (fighter && fighter.target)
-                {
-                    Leg(p, cam, from, fighter.target.transform.position, AttackLine, false);
-                    from = fighter.target.transform.position;
-                    if (fighter.aggressive)
-                    {
-                        Leg(p, cam, from, fighter.goal, AttackLine, true);
-                        from = fighter.goal;
-                    }
-                }
-                else if (!u.Motor.Arrived || u.Motor.blocked)
-                {
-                    var worker = u.GetComponent<WorkerAgent>();
-                    var trade = u.GetComponent<TradeRoute>();
-                    var c = fighter && fighter.aggressive ? AttackLine
-                        : worker && (worker.node || worker.corpse) || trade && !trade.paused ? WorkLine
-                        : MoveLine;
-                    Leg(p, cam, from, u.Motor.destination, c, true);
-                    from = u.Motor.destination;
-                }
-                foreach (var w in u.waypoints)
-                {
-                    Leg(p, cam, from, w.at, w.attack ? AttackLine : MoveLine, true);
-                    from = w.at;
-                }
-            }
-        }
 
         // Clouds over smelling remains (fading with distance from the den), a filling ring on fresh ones, the
         // scent drifting to the den and, while the pack hunts, its heading.
@@ -1769,7 +1715,6 @@ namespace KingOrDeath
             var p = ctx.painter2D;
             if (Hud.ShowScent)
                 DrawScent(p, cam);
-            DrawPaths(p, cam);
             DrawBuildings(p, cam);
             Hud.Orders.RemoveAll(o => Time.unscaledTime - o.time > .6f);
             foreach (var (at, time, attack) in Hud.Orders)
@@ -1803,13 +1748,11 @@ namespace KingOrDeath
                 var fill = u.faction == Faction.Player
                     ? Color.Lerp(new Color(.86f, .3f, .2f), new Color(.37f, .78f, .56f), Mathf.InverseLerp(.2f, .7f, hp))
                     : new Color(.88f, .3f, .2f);
-                HudDraw.Fill(p, s.x - 21, s.y - 1, 42, 7, new Color(0, 0, 0, .85f));
-                HudDraw.Fill(p, s.x - 20, s.y, 40, 5, new Color(.18f, .08f, .07f));
-                HudDraw.Fill(p, s.x - 20, s.y, 40 * hp, 5, fill);
-                HudDraw.Fill(p, s.x - 20, s.y, 40 * hp, 1.5f, new Color(1, 1, 1, .25f));
-                // a tick every quarter so damage reads at a glance
-                for (int q = 1; q < 4; q++)
-                    HudDraw.Fill(p, s.x - 20 + q * 10, s.y, 1, 5, new Color(0, 0, 0, .55f));
+                // one solid bar, no quarter ticks
+                HudDraw.Fill(p, s.x - 29, s.y - 1, 58, 9, new Color(0, 0, 0, .85f));
+                HudDraw.Fill(p, s.x - 28, s.y, 56, 7, new Color(.18f, .08f, .07f));
+                HudDraw.Fill(p, s.x - 28, s.y, 56 * hp, 7, fill);
+                HudDraw.Fill(p, s.x - 28, s.y, 56 * hp, 2, new Color(1, 1, 1, .25f));
             }
         }
     }
