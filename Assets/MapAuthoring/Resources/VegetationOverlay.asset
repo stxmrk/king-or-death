@@ -1,0 +1,4415 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c329898ed65c40545b3ccf991b334c86, type: 3}
+  m_Name: VegetationOverlay
+  m_EditorClassIdentifier: KOD.MapAuthoring::KingOrDeath.Mapping.VegetationCatalog
+  placements:
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 29.643326, y: 7.2836804, z: 85.67781}
+    yaw: 38.46554
+    scale: 1.0229762
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -38.320305, y: 5.5590262, z: 83.86449}
+    yaw: 337.9478
+    scale: 1.0805421
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -21.597534, y: 4.223374, z: -32.96729}
+    yaw: 31.602726
+    scale: 1.0588689
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 71.242294, y: 2.7365441, z: 0.9936447}
+    yaw: 50.367775
+    scale: 1.2713284
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -4.2261505, y: 2.6989293, z: 73.37363}
+    yaw: 334.1247
+    scale: 1.1594181
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -77.23677, y: 13.665295, z: -43.852535}
+    yaw: 65.61973
+    scale: 1.081549
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 28.086952, y: 3.368033, z: 9.174644}
+    yaw: 254.9137
+    scale: 1.2847874
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -58.09428, y: 16.436539, z: -49.62337}
+    yaw: 14.201559
+    scale: 0.8769183
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -16.962646, y: 3.1774888, z: 76.878784}
+    yaw: 27.82728
+    scale: 1.2239738
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 82.64546, y: 5.4329495, z: -3.9996643}
+    yaw: 289.78043
+    scale: 1.2822566
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -42.016396, y: 11.421225, z: -90.42889}
+    yaw: 254.83447
+    scale: 1.1477426
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -4.6290665, y: 3.1788888, z: -52.03836}
+    yaw: 142.87111
+    scale: 1.0750765
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -12.208466, y: 3.1851888, z: 16.157944}
+    yaw: 350.91925
+    scale: 1.1970066
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 41.645264, y: 3.1654763, z: -58.88741}
+    yaw: 348.71738
+    scale: 1.2304937
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 41.87697, y: 5.976086, z: 85.72847}
+    yaw: 359.9793
+    scale: 1.2512172
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -26.442589, y: 4.1754518, z: 43.7218}
+    yaw: 93.988754
+    scale: 1.1177849
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -16.91301, y: 2.6758714, z: -22.688797}
+    yaw: 180.2258
+    scale: 0.95527613
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 57.12906, y: 4.520065, z: -80.63587}
+    yaw: 261.0381
+    scale: 1.2661971
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -43.09493, y: 2.7885165, z: -6.3454514}
+    yaw: 296.521
+    scale: 1.0059631
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -64.43651, y: 2.8971753, z: 10.6414795}
+    yaw: 115.55357
+    scale: 0.9758723
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 45.794754, y: 4.2284923, z: -79.449684}
+    yaw: 33.784534
+    scale: 1.2348926
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -0.9669037, y: 2.976458, z: -37.80672}
+    yaw: 269.7164
+    scale: 1.0273969
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 1.905693, y: 3.1629024, z: -52.91813}
+    yaw: 21.900887
+    scale: 1.2644176
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 74.33353, y: 2.9207492, z: -31.781693}
+    yaw: 281.88934
+    scale: 1.0069684
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 71.33917, y: 2.7746758, z: -1.9316483}
+    yaw: 335.97598
+    scale: 0.8050229
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 44.174652, y: 3.164764, z: -53.30658}
+    yaw: 275.61816
+    scale: 0.87588245
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -11.661644, y: 2.966391, z: -40.110123}
+    yaw: 244.02844
+    scale: 1.2285913
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -86.319275, y: 9.284498, z: -26.190765}
+    yaw: 95.98388
+    scale: 1.228199
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -84.35464, y: 8.961918, z: -91.07089}
+    yaw: 170.48886
+    scale: 1.1189047
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -19.856178, y: 4.0537076, z: 59.52858}
+    yaw: 220.7757
+    scale: 1.0584271
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -88.17926, y: 8.924128, z: -91.702576}
+    yaw: 311.07834
+    scale: 0.8923681
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 60.090546, y: 3.2106786, z: 50.76332}
+    yaw: 331.66327
+    scale: 1.2832693
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -11.212059, y: 3.4803548, z: -52.084484}
+    yaw: 179.0528
+    scale: 0.84073865
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 89.47551, y: 8.932484, z: -87.11319}
+    yaw: 44.238064
+    scale: 0.8665799
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 31.280212, y: 3.3600383, z: -9.00737}
+    yaw: 146.09904
+    scale: 0.84029305
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -1.894455, y: 2.5698915, z: -66.09984}
+    yaw: 124.0131
+    scale: 1.1827961
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -34.90753, y: 4.1754518, z: 53.437103}
+    yaw: 225.38963
+    scale: 1.2993745
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -63.860703, y: 14.218788, z: -62.672256}
+    yaw: 265.86783
+    scale: 1.0273899
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -79.41337, y: 10.044483, z: -88.1466}
+    yaw: 167.64871
+    scale: 1.2838745
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 41.472443, y: 3.1617255, z: -44.407417}
+    yaw: 117.92006
+    scale: 0.8338882
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -18.376068, y: 7.0382714, z: 90.99271}
+    yaw: 231.35565
+    scale: 0.9288807
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -76.19801, y: 10.33169, z: -90.7505}
+    yaw: 355.211
+    scale: 1.0503415
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 2.1234665, y: 3.052894, z: -47.24443}
+    yaw: 258.36328
+    scale: 1.3460956
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 64.001236, y: 3.0541072, z: -26.913048}
+    yaw: 296.84818
+    scale: 1.2828729
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 91.01953, y: 7.9295783, z: -67.12279}
+    yaw: 329.70554
+    scale: 0.8350865
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 61.955795, y: 2.7880979, z: -3.5723648}
+    yaw: 238.34828
+    scale: 1.0023478
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 3.5725403, y: 3.2697625, z: 12.325066}
+    yaw: 122.595375
+    scale: 0.86009425
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 82.04483, y: 5.186273, z: -68.2517}
+    yaw: 302.77087
+    scale: 1.071598
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -60.684677, y: 3.3756547, z: 60.742386}
+    yaw: 126.90942
+    scale: 0.9010467
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 50.4852, y: 3.1744142, z: -44.60266}
+    yaw: 148.57619
+    scale: 0.8268266
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 57.227814, y: 3.229135, z: 47.376373}
+    yaw: 273.7836
+    scale: 0.86704916
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -11.282631, y: 2.9707284, z: 10.687141}
+    yaw: 48.089787
+    scale: 0.9445908
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -7.423111, y: 2.9170766, z: 75.66414}
+    yaw: 234.7359
+    scale: 1.2856818
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -15.533676, y: 2.8423104, z: 66.38637}
+    yaw: 158.48384
+    scale: 1.3007796
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -7.1697845, y: 2.8707128, z: -57.823174}
+    yaw: 124.424706
+    scale: 1.1745836
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 32.64859, y: 3.352263, z: -0.99580383}
+    yaw: 13.653725
+    scale: 1.1030159
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 52.982086, y: 2.960072, z: -74.67973}
+    yaw: 39.83483
+    scale: 1.2961571
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -35.049908, y: 14.865181, z: -62.17423}
+    yaw: 358.07254
+    scale: 1.2024729
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 6.7053223, y: 2.9804187, z: 23.520958}
+    yaw: 14.651514
+    scale: 1.1973032
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -27.387291, y: 7.285464, z: -76.249374}
+    yaw: 70.972084
+    scale: 1.3070451
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 82.17508, y: 3.5748286, z: 51.03891}
+    yaw: 358.65054
+    scale: 0.9777615
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 5.3509216, y: 8.414785, z: -87.63281}
+    yaw: 68.701256
+    scale: 0.98173064
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 39.121964, y: 3.0684705, z: -17.05732}
+    yaw: 351.72845
+    scale: 1.3035904
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -18.463463, y: 8.769623, z: -90.64821}
+    yaw: 134.57036
+    scale: 1.2716099
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -17.59562, y: 4.762056, z: -43.260033}
+    yaw: 234.08386
+    scale: 1.2845775
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -58.396255, y: 3.258431, z: 67.32803}
+    yaw: 165.51326
+    scale: 0.85356337
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -64.557655, y: 3.3746219, z: 63.829483}
+    yaw: 119.53641
+    scale: 1.1353942
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 38.97119, y: 2.8497882, z: -28.468971}
+    yaw: 232.89015
+    scale: 0.9999474
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 68.72432, y: 3.2894244, z: 12.525299}
+    yaw: 44.853794
+    scale: 1.1435343
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -59.900467, y: 14.913633, z: -85.57572}
+    yaw: 278.82086
+    scale: 0.98154867
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 0.60193634, y: 2.6672416, z: 66.634094}
+    yaw: 200.69002
+    scale: 0.94175154
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 9.959473, y: 2.8599648, z: -33.45352}
+    yaw: 169.80847
+    scale: 1.1686565
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -70.1779, y: 11.594227, z: -89.66364}
+    yaw: 357.26816
+    scale: 1.1843848
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -79.89375, y: 7.2893815, z: 86.994095}
+    yaw: 356.30164
+    scale: 1.3308772
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -4.973564, y: 3.1005874, z: 14.980301}
+    yaw: 58.232292
+    scale: 0.9187045
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -14.878532, y: 2.9877677, z: -31.930695}
+    yaw: 43.791817
+    scale: 0.85612243
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 90.70302, y: 8.566687, z: -77.96791}
+    yaw: 34.57421
+    scale: 1.3434029
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -58.449894, y: 16.146505, z: -39.564404}
+    yaw: 272.31125
+    scale: 0.84106404
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 33.505432, y: 3.41707, z: -77.02352}
+    yaw: 73.93197
+    scale: 1.0929828
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 87.27399, y: 7.488466, z: -76.78879}
+    yaw: 295.0893
+    scale: 0.9777044
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -10.401215, y: 3.081205, z: -60.024513}
+    yaw: 346.20993
+    scale: 1.0058858
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 35.55269, y: 3.3220096, z: -4.712242}
+    yaw: 281.2208
+    scale: 0.96926636
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -5.666153, y: 3.0378938, z: -54.68096}
+    yaw: 273.75824
+    scale: 0.85943663
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -20.731087, y: 5.927816, z: -44.23692}
+    yaw: 198.80254
+    scale: 1.0287014
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -6.934021, y: 3.251453, z: 10.820663}
+    yaw: 211.99611
+    scale: 1.1125059
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -25.623558, y: 9.035837, z: -91.3858}
+    yaw: 244.9059
+    scale: 1.2653761
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 38.47757, y: 3.2185693, z: -56.626545}
+    yaw: 67.855385
+    scale: 0.9212738
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -8.576355, y: 3.1248078, z: -53.187695}
+    yaw: 39.77964
+    scale: 1.0187979
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 56.40744, y: 2.7553878, z: -70.12761}
+    yaw: 295.21194
+    scale: 0.8995413
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -20.468048, y: 2.7411628, z: 69.95871}
+    yaw: 313.09207
+    scale: 0.92757183
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 58.003784, y: 3.397904, z: 44.144318}
+    yaw: 288.23752
+    scale: 1.3369403
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -11.936119, y: 2.5801616, z: 72.28238}
+    yaw: 314.54352
+    scale: 1.1999967
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 5.1764755, y: 2.876161, z: -42.68562}
+    yaw: 44.80532
+    scale: 1.3481005
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 25.614601, y: 4.607325, z: 80.80255}
+    yaw: 139.58948
+    scale: 1.2628077
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -19.832588, y: 6.5956845, z: 87.48093}
+    yaw: 140.7168
+    scale: 1.199497
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 44.128082, y: 3.0521579, z: -33.469013}
+    yaw: 40.369545
+    scale: 1.1626651
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 77.50682, y: 3.4265351, z: -27.671516}
+    yaw: 105.50177
+    scale: 0.9993817
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -78.390594, y: 7.65468, z: -25.751404}
+    yaw: 284.70538
+    scale: 1.2771311
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 62.81511, y: 3.5748286, z: 40.089203}
+    yaw: 129.81201
+    scale: 1.1590949
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -1.4719391, y: 2.7270722, z: 63.050873}
+    yaw: 266.78262
+    scale: 0.91193944
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 70.340546, y: 2.7257638, z: -12.816879}
+    yaw: 20.307295
+    scale: 0.803186
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 52.70218, y: 2.865418, z: -13.322754}
+    yaw: 350.26273
+    scale: 1.0153763
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -10.217888, y: 3.2003236, z: -56.030754}
+    yaw: 260.24655
+    scale: 0.9136454
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 49.41234, y: 4.221991, z: -79.45645}
+    yaw: 1.5924051
+    scale: 1.0419545
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 91.333984, y: 7.1106315, z: 7.3168564}
+    yaw: 136.61147
+    scale: 0.91264945
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -44.667694, y: 7.8284745, z: 88.98485}
+    yaw: 123.69324
+    scale: 0.8876581
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -23.32563, y: 3.9938588, z: 13.51609}
+    yaw: 12.956777
+    scale: 0.812882
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -84.69694, y: 5.5506587, z: 79.19739}
+    yaw: 250.6969
+    scale: 1.1655945
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 80.576675, y: 3.5748286, z: 45.313705}
+    yaw: 90.502785
+    scale: 1.1896497
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -30.162537, y: 2.627915, z: -2.192955}
+    yaw: 66.24885
+    scale: 1.1765401
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 64.53798, y: 2.8931146, z: 4.3578644}
+    yaw: 40.861904
+    scale: 0.9944114
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 8.631317, y: 2.838448, z: -61.940487}
+    yaw: 147.6709
+    scale: 1.3039693
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -8.5114975, y: 3.8143172, z: 40.329132}
+    yaw: 127.50413
+    scale: 0.869677
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 89.29195, y: 7.0987744, z: -8.546577}
+    yaw: 265.61322
+    scale: 1.010485
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 57.538284, y: 3.449902, z: 37.27211}
+    yaw: 197.93527
+    scale: 1.3253118
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 31.887169, y: 3.1791997, z: 19.294693}
+    yaw: 244.11131
+    scale: 1.0027236
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 83.51895, y: 4.021563, z: 56.89073}
+    yaw: 147.55054
+    scale: 1.3261552
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 52.737152, y: 2.954986, z: -10.528511}
+    yaw: 31.768942
+    scale: 0.9254932
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 71.254135, y: 3.1744142, z: 74.286514}
+    yaw: 47.862732
+    scale: 1.1276786
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -0.99225616, y: 2.9139295, z: -27.61229}
+    yaw: 257.81055
+    scale: 0.96967375
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 78.799515, y: 3.5748286, z: 43.079666}
+    yaw: 156.35109
+    scale: 1.3446563
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -5.4635696, y: 2.6179423, z: -68.64034}
+    yaw: 227.36075
+    scale: 1.0499275
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -2.1824112, y: 4.363684, z: -79.73424}
+    yaw: 97.97279
+    scale: 1.0257012
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 36.052963, y: 3.2848744, z: -62.890198}
+    yaw: 114.805595
+    scale: 1.0728946
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 36.5504, y: 3.2071424, z: 19.411095}
+    yaw: 201.75764
+    scale: 1.126717
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 66.204834, y: 3.4720492, z: 52.602997}
+    yaw: 320.22894
+    scale: 1.3315899
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -15.965019, y: 6.484115, z: 88.31456}
+    yaw: 288.46927
+    scale: 1.274693
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -8.127983, y: 3.3719716, z: 25.229248}
+    yaw: 37.205997
+    scale: 0.8118421
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -82.97558, y: 8.557749, z: -83.69628}
+    yaw: 148.7059
+    scale: 1.3125534
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 4.2834473, y: 3.1394477, z: -49.957165}
+    yaw: 223.57819
+    scale: 1.0119098
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 55.180115, y: 2.8147168, z: -13.765579}
+    yaw: 324.17966
+    scale: 1.2105364
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 60.931046, y: 3.5748286, z: 34.404526}
+    yaw: 110.19258
+    scale: 1.038107
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -14.4272995, y: 3.5044646, z: -41.09307}
+    yaw: 328.98267
+    scale: 1.0896549
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 1.6948929, y: 3.151217, z: -49.753616}
+    yaw: 194.94452
+    scale: 1.287679
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 84.19789, y: 3.584498, z: 53.897324}
+    yaw: 325.0128
+    scale: 1.2590836
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 53.567932, y: 7.1627345, z: -86.78936}
+    yaw: 194.59618
+    scale: 1.2257704
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -3.6835098, y: 3.2960143, z: 11.210808}
+    yaw: 111.084854
+    scale: 0.8903704
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 69.49303, y: 2.7327228, z: 3.9972382}
+    yaw: 322.9475
+    scale: 1.0601847
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -78.88879, y: 4.3129334, z: -13.269424}
+    yaw: 21.803041
+    scale: 0.9172599
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 52.446564, y: 2.801702, z: -18.987816}
+    yaw: 93.05896
+    scale: 1.3165876
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -51.547497, y: 4.0976586, z: 13.83213}
+    yaw: 65.715996
+    scale: 1.3199928
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -79.57898, y: 4.6636853, z: -7.2818527}
+    yaw: 59.87809
+    scale: 0.9155105
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 43.135574, y: 3.013064, z: -18.578735}
+    yaw: 39.69863
+    scale: 1.0623885
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 77.66618, y: 3.7232223, z: -0.6265335}
+    yaw: 359.759
+    scale: 1.2073246
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 28.126877, y: 2.6924129, z: 67.144196}
+    yaw: 357.69986
+    scale: 0.878761
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -68.104195, y: 3.6272101, z: 28.165947}
+    yaw: 90.88319
+    scale: 1.3203609
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 7.4522247, y: 2.9385457, z: 21.018929}
+    yaw: 245.26439
+    scale: 0.8812511
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 1.308281, y: 9.420774, z: -91.73205}
+    yaw: 6.658828
+    scale: 1.2318223
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -48.066628, y: 3.4049764, z: 81.74573}
+    yaw: 340.13342
+    scale: 1.3218628
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 8.156548, y: 2.8781753, z: -36.051067}
+    yaw: 71.941505
+    scale: 1.0275437
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -21.459404, y: 3.6889024, z: 63.55339}
+    yaw: 92.50995
+    scale: 1.114575
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -11.054657, y: 3.3619685, z: 19.232773}
+    yaw: 253.00009
+    scale: 0.8125346
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -14.908356, y: 4.536407, z: -53.871098}
+    yaw: 17.318033
+    scale: 1.2730902
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 66.0419, y: 2.6091943, z: -20.666885}
+    yaw: 235.63629
+    scale: 1.1761855
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -35.49059, y: 9.595837, z: -82.25387}
+    yaw: 240.05298
+    scale: 1.0773925
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -30.525665, y: 8.300781, z: -86.53463}
+    yaw: 324.03815
+    scale: 0.81214625
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -20.829788, y: 2.667603, z: -24.328484}
+    yaw: 214.72714
+    scale: 0.9280313
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -24.841026, y: 3.2438846, z: -25.11206}
+    yaw: 285.1087
+    scale: 1.0212148
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -9.716537, y: 2.6048589, z: 73.58235}
+    yaw: 52.67638
+    scale: 1.199082
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 40.007782, y: 3.9146056, z: -78.55957}
+    yaw: 27.128195
+    scale: 1.158548
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 8.6117935, y: 2.7362409, z: -24.878502}
+    yaw: 65.82752
+    scale: 0.8719444
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 42.018173, y: 3.025189, z: -35.71255}
+    yaw: 30.303442
+    scale: 0.9541176
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -16.279663, y: 2.750709, z: 74.46413}
+    yaw: 103.394226
+    scale: 0.86816096
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 48.084, y: 7.714133, z: -90.31657}
+    yaw: 74.52421
+    scale: 0.9051754
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -79.35266, y: 4.5011106, z: -16.096489}
+    yaw: 69.432625
+    scale: 1.1221044
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -75.800354, y: 4.404247, z: -17.991165}
+    yaw: 114.85334
+    scale: 1.2322963
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 70.16965, y: 4.32315, z: 61.449005}
+    yaw: 162.08961
+    scale: 1.1589254
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 45.56273, y: 2.863233, z: -27.191887}
+    yaw: 96.30383
+    scale: 1.3251871
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -44.465527, y: 11.890831, z: -55.295822}
+    yaw: 152.25235
+    scale: 0.89287746
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 66.10649, y: 3.5748286, z: 39.637634}
+    yaw: 253.22989
+    scale: 1.2988753
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 42.465164, y: 3.3277755, z: -76.31044}
+    yaw: 66.36913
+    scale: 0.8504389
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -26.645515, y: 2.466476, z: -18.891884}
+    yaw: 92.86371
+    scale: 0.98978704
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -11.430733, y: 5.2010427, z: 82.81636}
+    yaw: 125.775055
+    scale: 0.9397517
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 30.781456, y: 3.0465074, z: 63.702164}
+    yaw: 218.36229
+    scale: 1.2108008
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -12.905014, y: 3.8076425, z: -49.009537}
+    yaw: 115.473595
+    scale: 0.9943709
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 76.28911, y: 3.5748286, z: 52.60338}
+    yaw: 205.32867
+    scale: 1.2056432
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 40.54602, y: 3.0880466, z: -39.38947}
+    yaw: 115.938225
+    scale: 1.2404264
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -87.371216, y: 12.041973, z: -69.95172}
+    yaw: 274.91302
+    scale: 0.9694544
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -56.973446, y: 14.9572735, z: -86.41209}
+    yaw: 343.58752
+    scale: 0.81950927
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -87.224304, y: 12.938505, z: -66.8252}
+    yaw: 166.73022
+    scale: 1.0799394
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -16.14418, y: 4.52568, z: -63.966084}
+    yaw: 259.70087
+    scale: 1.1947598
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 68.08081, y: 2.7358508, z: -2.7291641}
+    yaw: 234.0126
+    scale: 0.9090513
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 49.901917, y: 3.1744142, z: -48.340187}
+    yaw: 43.89174
+    scale: 1.3253155
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -7.82325, y: 2.8942246, z: -42.3944}
+    yaw: 294.82874
+    scale: 1.1393349
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -4.5535736, y: 3.1641355, z: -49.333717}
+    yaw: 72.578735
+    scale: 1.005344
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 68.22325, y: 2.6881967, z: 1.6808167}
+    yaw: 129.98227
+    scale: 1.2163267
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 49.015366, y: 3.0949454, z: -7.5097046}
+    yaw: 122.04067
+    scale: 0.94840515
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -11.660103, y: 6.4231114, z: 87.204926}
+    yaw: 353.29752
+    scale: 1.0631186
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -45.358772, y: 3.3444877, z: 65.79344}
+    yaw: 231.0857
+    scale: 1.154373
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 62.746933, y: 2.6611857, z: -20.555641}
+    yaw: 217.68474
+    scale: 0.8212174
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 2.7236328, y: 3.0633264, z: 19.510185}
+    yaw: 157.48067
+    scale: 1.123195
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -32.577976, y: 3.9863992, z: 23.283997}
+    yaw: 19.748947
+    scale: 1.0887083
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -4.236458, y: 2.6896358, z: 65.66939}
+    yaw: 122.75745
+    scale: 1.0428292
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 37.647736, y: 2.8591704, z: -33.912792}
+    yaw: 211.82047
+    scale: 1.0523998
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 52.803253, y: 5.95628, z: -83.4715}
+    yaw: 40.362267
+    scale: 1.3366185
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -15.653931, y: 3.5566545, z: 15.991089}
+    yaw: 147.63445
+    scale: 0.9945237
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -0.6049423, y: 8.613026, z: -89.74525}
+    yaw: 334.42126
+    scale: 1.0294831
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -69.69945, y: 3.2179027, z: 66.72072}
+    yaw: 190.2365
+    scale: 1.2407842
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 65.71982, y: 2.6166282, z: -17.615463}
+    yaw: 226.62758
+    scale: 0.8269675
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 83.9841, y: 3.5748286, z: 24.823029}
+    yaw: 346.22403
+    scale: 1.3232228
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 62.87941, y: 2.8220515, z: 2.1242447}
+    yaw: 170.5696
+    scale: 1.066105
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 60.216187, y: 3.1530442, z: 55.35341}
+    yaw: 197.18513
+    scale: 1.317447
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 58.66678, y: 3.0753713, z: -26.986595}
+    yaw: 256.1571
+    scale: 1.1753235
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 34.180313, y: 3.2192435, z: 17.964333}
+    yaw: 50.101315
+    scale: 0.88269097
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -27.76387, y: 7.566404, z: 90.093765}
+    yaw: 66.68746
+    scale: 1.089672
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 71.89316, y: 2.7687325, z: -9.0217285}
+    yaw: 222.9603
+    scale: 1.2339362
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -51.420013, y: 3.2722383, z: 7.874359}
+    yaw: 9.190433
+    scale: 1.2532918
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -52.611412, y: 12.630926, z: -90.35211}
+    yaw: 251.9237
+    scale: 1.3257296
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -6.787834, y: 3.2312741, z: 50.354706}
+    yaw: 98.082634
+    scale: 1.1029657
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 29.355316, y: 8.293642, z: 88.52365}
+    yaw: 268.4749
+    scale: 1.0672256
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 55.547043, y: 3.01866, z: -26.451584}
+    yaw: 54.04039
+    scale: 1.0380443
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 43.906555, y: 3.0973287, z: -5.833359}
+    yaw: 105.35436
+    scale: 1.0476197
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -77.17116, y: 6.263992, z: 83.826385}
+    yaw: 346.90222
+    scale: 1.091723
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 53.87497, y: 3.0641246, z: 34.62526}
+    yaw: 279.401
+    scale: 1.2005122
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -19.843735, y: 6.058388, z: -61.95115}
+    yaw: 223.84047
+    scale: 0.95310706
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 23.807388, y: 3.3746219, z: -5.415909}
+    yaw: 202.1399
+    scale: 1.1651661
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 34.43103, y: 2.4716268, z: 33.115433}
+    yaw: 259.8902
+    scale: 1.1641573
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -90.32794, y: 8.2289505, z: 30.923164}
+    yaw: 134.6394
+    scale: 1.1875322
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 35.561447, y: 3.3327222, z: -7.523491}
+    yaw: 67.699135
+    scale: 1.0291592
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 80.17067, y: 3.425424, z: 12.985977}
+    yaw: 359.90097
+    scale: 1.151303
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 38.351135, y: 3.21168, z: -52.2854}
+    yaw: 166.13223
+    scale: 1.0895996
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -89.03351, y: 6.6766324, z: -5.531204}
+    yaw: 244.91675
+    scale: 1.2805586
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -3.1014557, y: 2.932961, z: -41.040936}
+    yaw: 328.83566
+    scale: 1.1227696
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 46.675293, y: 3.1060348, z: -8.454567}
+    yaw: 233.49724
+    scale: 1.3279804
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 31.407288, y: 3.2958484, z: 15.97744}
+    yaw: 6.7121086
+    scale: 1.3183391
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -87.621346, y: 8.097998, z: 91.08945}
+    yaw: 283.70245
+    scale: 0.9715337
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 74.86571, y: 3.5434184, z: 56.87953}
+    yaw: 349.29617
+    scale: 0.9713394
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -60.415905, y: 16.498602, z: -46.61932}
+    yaw: 3.2129555
+    scale: 1.1242504
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -23.084923, y: 6.1497436, z: 85.129745}
+    yaw: 98.88881
+    scale: 0.8711912
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 63.809586, y: 3.3953748, z: 26.665916}
+    yaw: 100.44284
+    scale: 0.9853926
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -49.014957, y: 4.1182523, z: 12.876617}
+    yaw: 330.40497
+    scale: 1.0325693
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -85.15736, y: 6.7031407, z: 86.29767}
+    yaw: 28.21558
+    scale: 0.8460528
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -0.03513336, y: 3.0057015, z: 26.489395}
+    yaw: 208.50523
+    scale: 0.80398893
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 59.50618, y: 2.7043176, z: -17.00341}
+    yaw: 81.197395
+    scale: 0.9798385
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 78.89087, y: 3.5748286, z: 48.591522}
+    yaw: 179.32812
+    scale: 0.9291501
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 5.0830917, y: 2.9740033, z: -36.151596}
+    yaw: 13.32541
+    scale: 1.188622
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 42.559265, y: 3.1841817, z: 1.3919754}
+    yaw: 1.5357711
+    scale: 0.89768195
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 35.733047, y: 2.9389062, z: 70.19505}
+    yaw: 234.05565
+    scale: 0.8992536
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -25.787895, y: 4.1754518, z: 47.078613}
+    yaw: 169.08795
+    scale: 0.90225184
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 63.129303, y: 2.818231, z: -6.257118}
+    yaw: 133.95036
+    scale: 1.0528563
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 42.18271, y: 3.1680112, z: -51.516907}
+    yaw: 295.14673
+    scale: 1.1781039
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 43.934235, y: 3.3050933, z: 76.85162}
+    yaw: 5.09352
+    scale: 0.82954067
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 35.51808, y: 3.0727258, z: 64.60373}
+    yaw: 9.719817
+    scale: 1.0644065
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -2.1974945, y: 3.4398503, z: -76.2316}
+    yaw: 236.33917
+    scale: 0.8559941
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 74.763504, y: 3.0873532, z: -4.713669}
+    yaw: 176.0547
+    scale: 0.99348897
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 84.97069, y: 6.692657, z: -63.247604}
+    yaw: 331.87988
+    scale: 1.2086937
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 38.96634, y: 3.2172914, z: -11.60437}
+    yaw: 105.633484
+    scale: 1.1111093
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -2.3587875, y: 3.0148387, z: -55.633728}
+    yaw: 89.39312
+    scale: 1.0752847
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -33.805767, y: 3.9426684, z: 11.860519}
+    yaw: 203.56667
+    scale: 0.9947928
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 77.46803, y: 3.7004209, z: -5.099449}
+    yaw: 41.43029
+    scale: 0.83863175
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 12.451073, y: 2.8310943, z: -71.23804}
+    yaw: 98.58487
+    scale: 0.87564963
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -6.72348, y: 4.21219, z: 80.300385}
+    yaw: 262.42813
+    scale: 1.1000139
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 74.94995, y: 4.159512, z: -79.91733}
+    yaw: 28.91586
+    scale: 0.9252122
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -14.208305, y: 3.7175937, z: -67.07388}
+    yaw: 253.5287
+    scale: 0.96453214
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 90.25778, y: 7.7399955, z: -53.123966}
+    yaw: 357.4103
+    scale: 1.2280715
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -86.726295, y: 6.810636, z: 46.067093}
+    yaw: 227.08852
+    scale: 0.82500434
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 75.93628, y: 3.2211194, z: -8.063606}
+    yaw: 172.49005
+    scale: 1.1284755
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -9.828941, y: 2.905106, z: -64.86101}
+    yaw: 333.78976
+    scale: 1.2455847
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -11.105347, y: 3.2475305, z: -46.87822}
+    yaw: 217.88217
+    scale: 1.3232781
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -71.0324, y: 5.583055, z: -19.96135}
+    yaw: 94.37016
+    scale: 1.3289601
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -57.180843, y: 3.5278306, z: 57.71718}
+    yaw: 356.8923
+    scale: 0.9162501
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -20.907135, y: 2.778975, z: 74.10875}
+    yaw: 302.3849
+    scale: 1.2314413
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 75.16383, y: 3.3886218, z: 12.428101}
+    yaw: 74.973404
+    scale: 1.0441997
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 63.34282, y: 3.1744142, z: 76.11647}
+    yaw: 262.6311
+    scale: 1.1121769
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -80.67717, y: 8.151348, z: -26.77266}
+    yaw: 246.58075
+    scale: 1.0001961
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -82.42978, y: 5.6939178, z: -12.538918}
+    yaw: 83.23994
+    scale: 1.0826825
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -59.069843, y: 9.141802, z: 91.99074}
+    yaw: 307.3547
+    scale: 0.8258727
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -37.650974, y: 10.368425, z: -89.74675}
+    yaw: 186.37689
+    scale: 1.1960133
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 50.457397, y: 3.1128144, z: 49.300095}
+    yaw: 197.12483
+    scale: 0.81208175
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -15.391716, y: 2.6814895, z: 70.22505}
+    yaw: 19.916016
+    scale: 1.1051693
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 80.19583, y: 4.591602, z: 0.3168869}
+    yaw: 147.96384
+    scale: 1.2575495
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 73.0694, y: 2.7938123, z: 2.7451553}
+    yaw: 238.88783
+    scale: 0.9023386
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 2.2170181, y: 2.913382, z: -18.303314}
+    yaw: 20.60032
+    scale: 0.9656083
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -16.87587, y: 2.94902, z: -30.005005}
+    yaw: 14.376214
+    scale: 1.265828
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -15.1935425, y: 2.7705264, z: -25.508308}
+    yaw: 170.01778
+    scale: 1.2885026
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 83.45206, y: 3.5496802, z: 17.206062}
+    yaw: 216.00633
+    scale: 0.935408
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -51.309425, y: 3.0424, z: -2.7483902}
+    yaw: 50.153988
+    scale: 1.068678
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -40.522766, y: 14.746767, z: -70.355835}
+    yaw: 142.84003
+    scale: 0.8344922
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 58.445953, y: 3.1206355, z: -37.142155}
+    yaw: 0.6988224
+    scale: 1.0065087
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 49.628204, y: 3.106439, z: 63.66075}
+    yaw: 68.53137
+    scale: 1.1004522
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -29.066757, y: 4.1754518, z: 45.771103}
+    yaw: 155.69966
+    scale: 1.2819253
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 32.81552, y: 3.2152133, z: 60.473953}
+    yaw: 274.13733
+    scale: 1.3491442
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -11.866028, y: 2.8980489, z: -30.342903}
+    yaw: 108.91718
+    scale: 1.3381135
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 33.204147, y: 3.1799493, z: -13.087486}
+    yaw: 348.61133
+    scale: 1.2621001
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -89.215866, y: 7.2640376, z: 47.066956}
+    yaw: 284.1466
+    scale: 0.827236
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 43.442078, y: 7.2118726, z: -87.50896}
+    yaw: 0.6752399
+    scale: 1.0292469
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 44.429794, y: 7.61371, z: 90.94893}
+    yaw: 296.85245
+    scale: 0.8305672
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 39.73349, y: 2.982286, z: -68.4571}
+    yaw: 306.69705
+    scale: 1.2396852
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -31.257042, y: 2.549667, z: -7.780052}
+    yaw: 264.5908
+    scale: 1.136323
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -82.211586, y: 9.8463955, z: -87.37936}
+    yaw: 29.822903
+    scale: 0.9157234
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -87.9741, y: 7.217857, z: 88.291534}
+    yaw: 271.31445
+    scale: 1.0805203
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -8.023079, y: 2.843904, z: -27.95729}
+    yaw: 5.0534406
+    scale: 1.1454548
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 3.1674728, y: 3.2036843, z: -74.99691}
+    yaw: 282.9761
+    scale: 1.0871506
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 27.42044, y: 6.056786, z: 83.51756}
+    yaw: 295.04965
+    scale: 1.1088437
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -40.741634, y: 13.802189, z: -43.52739}
+    yaw: 233.86676
+    scale: 1.0338042
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 69.341034, y: 3.5704293, z: 16.611526}
+    yaw: 4.151035
+    scale: 1.2641732
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 41.252808, y: 2.7409263, z: 49.120605}
+    yaw: 264.53516
+    scale: 1.1986547
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 58.548126, y: 2.6259332, z: -72.82384}
+    yaw: 47.936
+    scale: 0.82889146
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 45.85196, y: 7.496202, z: 88.198}
+    yaw: 123.10918
+    scale: 1.2780676
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -0.5112686, y: 2.5916924, z: -63.779354}
+    yaw: 3.5629942
+    scale: 0.82751065
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -81.33823, y: 8.485937, z: -80.84497}
+    yaw: 247.12218
+    scale: 0.95179236
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 86.13211, y: 3.5748286, z: 50.720276}
+    yaw: 72.11981
+    scale: 1.01173
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 21.945694, y: 7.9345393, z: 90.97249}
+    yaw: 325.458
+    scale: 1.0669742
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 61.762924, y: 3.2757792, z: 58.072906}
+    yaw: 77.88798
+    scale: 1.2931854
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 89.19269, y: 3.5748286, z: 39.63217}
+    yaw: 88.50093
+    scale: 0.9894097
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 6.812126, y: 2.9821153, z: 18.36348}
+    yaw: 152.48752
+    scale: 1.3122281
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 58.455475, y: 2.9579663, z: -6.413719}
+    yaw: 11.181397
+    scale: 0.8132673
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -34.060894, y: 2.6071668, z: -11.853577}
+    yaw: 217.91257
+    scale: 1.2200851
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -39.575623, y: 16.199287, z: -63.501907}
+    yaw: 304.11093
+    scale: 1.000851
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -0.3395157, y: 2.9850297, z: -31.214355}
+    yaw: 27.274067
+    scale: 1.0028385
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -64.35169, y: 16.159851, z: -46.43028}
+    yaw: 28.427483
+    scale: 0.9637455
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -12.117531, y: 3.0000482, z: -37.120697}
+    yaw: 169.40457
+    scale: 0.92794454
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 40.93454, y: 3.2012248, z: -61.80091}
+    yaw: 187.69652
+    scale: 1.2933323
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -28.004257, y: 4.1754518, z: 48.96373}
+    yaw: 160.19102
+    scale: 1.2634281
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 34.059235, y: 2.842794, z: 43.566864}
+    yaw: 201.60641
+    scale: 1.1334773
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 74.027664, y: 2.6787086, z: -25.964958}
+    yaw: 64.88169
+    scale: 0.85807353
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 89.96071, y: 4.225719, z: 54.47493}
+    yaw: 122.17927
+    scale: 1.1326728
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -18.006233, y: 4.170959, z: 20.834702}
+    yaw: 199.61435
+    scale: 1.2089008
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -62.702995, y: 16.36266, z: -37.792988}
+    yaw: 171.45503
+    scale: 0.95383894
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -36.355736, y: 4.387346, z: -20.263023}
+    yaw: 313.08313
+    scale: 1.2098469
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 5.3807526, y: 2.7535539, z: -59.87974}
+    yaw: 294.94675
+    scale: 1.3339949
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -80.91553, y: 12.470816, z: -71.583664}
+    yaw: 295.52606
+    scale: 1.3170251
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 49.957214, y: 2.6591382, z: 38.28511}
+    yaw: 232.33849
+    scale: 1.024168
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 40.42282, y: 2.6641517, z: 35.14772}
+    yaw: 184.2081
+    scale: 0.88279
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -65.53845, y: 13.653294, z: -85.696945}
+    yaw: 56.869892
+    scale: 1.3227605
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 69.50816, y: 3.5166392, z: 53.829056}
+    yaw: 354.27948
+    scale: 1.3415279
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -0.5767822, y: 2.6394248, z: 72.380585}
+    yaw: 171.87605
+    scale: 0.84363574
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -82.96161, y: 5.0467706, z: 49.651764}
+    yaw: 197.10805
+    scale: 1.2277821
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 91.98511, y: 9.0790615, z: -75.22069}
+    yaw: 132.68015
+    scale: 1.1621714
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 44.63861, y: 2.9635186, z: -21.340279}
+    yaw: 131.55215
+    scale: 1.2441646
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -4.9159546, y: 3.1515412, z: 45.05896}
+    yaw: 234.65334
+    scale: 0.9557355
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 37.32254, y: 2.5267816, z: 30.698013}
+    yaw: 250.31429
+    scale: 1.1816633
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 89.67114, y: 8.163807, z: -81.02496}
+    yaw: 134.60663
+    scale: 1.0638092
+  - scene: Frontier
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 69.662994, y: 3.5748286, z: 39.30385}
+    yaw: 285.58102
+    scale: 1.0193139
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -66.34581, y: 10.06687, z: -26.814468}
+    yaw: 124.03399
+    scale: 0.9444731
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -74.09214, y: 11.016466, z: -87.809}
+    yaw: 100.046715
+    scale: 1.2419263
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 2.9977798, y: 2.703979, z: -70.857956}
+    yaw: 91.84168
+    scale: 1.249466
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 48.586197, y: 3.0376058, z: -3.9277725}
+    yaw: 275.72345
+    scale: 1.2330717
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 34.569824, y: 3.1495824, z: 58.0365}
+    yaw: 294.57422
+    scale: 1.1898682
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -77.16783, y: 9.193892, z: -28.805496}
+    yaw: 144.0399
+    scale: 0.96179336
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 73.83885, y: 2.974526, z: -66.62019}
+    yaw: 201.41176
+    scale: 1.0734401
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -82.13273, y: 7.672581, z: 88.13664}
+    yaw: 335.35675
+    scale: 1.0194057
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 28.856697, y: 2.7875934, z: 73.27664}
+    yaw: 208.56013
+    scale: 1.2535874
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -5.4056244, y: 3.0533605, z: -34.376537}
+    yaw: 135.52339
+    scale: 1.2428209
+  - scene: Frontier
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -12.690903, y: 3.816092, z: 39.307068}
+    yaw: 167.72594
+    scale: 0.9962217
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 64.77893, y: 3.573997, z: 33.773544}
+    yaw: 121.25317
+    scale: 1.1453831
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -26.81337, y: 8.174913, z: -88.57522}
+    yaw: 152.90916
+    scale: 0.93313324
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -89.91413, y: 8.755842, z: -17.975105}
+    yaw: 342.08405
+    scale: 1.2965825
+  - scene: Frontier
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 39.28203, y: 2.9465184, z: -71.46004}
+    yaw: 219.25919
+    scale: 1.2900281
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -20.524826, y: 3.4220195, z: -30.31054}
+    yaw: 218.65788
+    scale: 0.93223566
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 29.870972, y: 3.1712527, z: -12.879387}
+    yaw: 62.930218
+    scale: 0.8436119
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 56.84233, y: 3.379475, z: 40.48761}
+    yaw: 14.898763
+    scale: 1.0896158
+  - scene: Frontier
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -42.315403, y: 2.9295487, z: -11.329056}
+    yaw: 337.88412
+    scale: 1.1061283
+  - scene: Frontier
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 35.578568, y: 2.945929, z: -71.336136}
+    yaw: 291.8583
+    scale: 1.0841682
+  - scene: Frontier
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -61.144264, y: 16.586514, z: -51.2897}
+    yaw: 27.633858
+    scale: 1.1776092
+  - scene: Frontier
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -15.774208, y: 4.866616, z: -56.315334}
+    yaw: 160.29253
+    scale: 1.0927789
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 38.448822, y: 3.0944781, z: 23.778015}
+    yaw: 57.929165
+    scale: 0.8959906
+  - scene: Frontier
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -12.093681, y: 2.7512984, z: -24.550606}
+    yaw: 240.61818
+    scale: 0.85067904
+  - scene: Frontier
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -22.733917, y: 4.17399, z: 59.18303}
+    yaw: 36.172634
+    scale: 1.2878102
+  - scene: Frontier
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -39.795013, y: 8.886248, z: 90.18332}
+    yaw: 300.8857
+    scale: 1.3454152
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -78.48447, y: 2.6336026, z: -59.753403}
+    yaw: 302.86487
+    scale: 1.107084
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 71.64871, y: 3.367951, z: -10.549278}
+    yaw: 75.61737
+    scale: 1.1478138
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -121.6387, y: 8.689903, z: -120.84984}
+    yaw: 254.89253
+    scale: 0.9402243
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 78.69768, y: 5.0607047, z: 87.328674}
+    yaw: 295.207
+    scale: 0.8273027
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -21.556786, y: 2.5926404, z: -52.25103}
+    yaw: 54.285095
+    scale: 0.9007867
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -107.55371, y: 2.6651597, z: 13.123535}
+    yaw: 166.37607
+    scale: 0.8023473
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 69.29358, y: 3.5788074, z: 6.8973083}
+    yaw: 270.4252
+    scale: 1.0839064
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -9.4290695, y: 13.559462, z: 78.19362}
+    yaw: 32.847374
+    scale: 1.1359661
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -54.699287, y: 3.1744142, z: -0.10025787}
+    yaw: 110.95462
+    scale: 0.8147399
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 110.87552, y: 2.5818887, z: -72.42384}
+    yaw: 123.61565
+    scale: 0.8853146
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -82.10303, y: 2.9021478, z: -97.54877}
+    yaw: 324.84415
+    scale: 1.0634702
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -39.284065, y: 17.032038, z: 92.63776}
+    yaw: 117.47543
+    scale: 0.9105981
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -11.791588, y: 3.1744142, z: 17.831863}
+    yaw: 351.6839
+    scale: 0.96521103
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 60.450043, y: 3.2953162, z: -14.41787}
+    yaw: 37.370922
+    scale: 0.99103135
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -84.71827, y: 1.9324347, z: 51.46884}
+    yaw: 342.0331
+    scale: 0.80430305
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 59.28209, y: 2.604446, z: -20.460823}
+    yaw: 349.71735
+    scale: 0.9794163
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -79.97617, y: 2.9236894, z: -74.59273}
+    yaw: 85.66437
+    scale: 1.0071131
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -105.62203, y: 2.5548244, z: -2.2296906}
+    yaw: 200.38805
+    scale: 0.867101
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 37.38054, y: 2.6384788, z: 31.68425}
+    yaw: 177.61516
+    scale: 1.0319368
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -95.31831, y: 2.108151, z: 58.059372}
+    yaw: 218.35918
+    scale: 0.992766
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -40.23133, y: 2.288795, z: -63.973763}
+    yaw: 321.17905
+    scale: 1.1483871
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 48.604324, y: 2.4241452, z: -35.25965}
+    yaw: 122.73576
+    scale: 0.8638141
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 56.14003, y: 3.5748286, z: 33.05768}
+    yaw: 38.305275
+    scale: 0.8495267
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -102.44529, y: 2.9719548, z: 28.80017}
+    yaw: 2.2859437
+    scale: 0.92408186
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 73.94905, y: 3.657349, z: 4.0931854}
+    yaw: 80.155624
+    scale: 1.3380159
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 57.4395, y: 2.4963212, z: -46.127014}
+    yaw: 219.2656
+    scale: 1.2079319
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 41.383698, y: 2.535133, z: -41.02346}
+    yaw: 239.05644
+    scale: 1.3355588
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 68.53699, y: 3.5748286, z: 51.973206}
+    yaw: 156.10628
+    scale: 0.9070345
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -9.21492, y: 3.1744142, z: 10.15477}
+    yaw: 175.22868
+    scale: 0.8361786
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 71.365234, y: 3.5748286, z: 12.699997}
+    yaw: 210.93529
+    scale: 1.0678102
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 37.152405, y: 7.2382874, z: 73.7874}
+    yaw: 110.39675
+    scale: 0.81542546
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -101.25093, y: 2.5322814, z: 101.81224}
+    yaw: 13.805524
+    scale: 1.0926164
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -91.11355, y: 2.647861, z: -63.021378}
+    yaw: 60.448753
+    scale: 0.99019027
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 92.79834, y: 4.379482, z: 87.837845}
+    yaw: 260.3028
+    scale: 1.1401576
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -61.916824, y: 13.37191, z: 85.62776}
+    yaw: 106.80914
+    scale: 0.9672042
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -19.996384, y: 2.723991, z: 47.659897}
+    yaw: 162.04875
+    scale: 1.2050716
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 76.447556, y: 3.7144628, z: 3.5063019}
+    yaw: 49.670628
+    scale: 1.1657627
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -10.767731, y: 4.093077, z: 54.715225}
+    yaw: 351.74918
+    scale: 1.1135986
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 63.745804, y: 3.607349, z: 7.4740906}
+    yaw: 104.73728
+    scale: 1.0747778
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 56.785217, y: 4.824735, z: 105.769424}
+    yaw: 310.93097
+    scale: 1.186646
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 39.522278, y: 2.9903321, z: -54.581825}
+    yaw: 243.94937
+    scale: 1.001422
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 29.087463, y: 8.184065, z: 67.3759}
+    yaw: 100.22339
+    scale: 1.2376115
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 75.62204, y: 2.1454215, z: -26.7314}
+    yaw: 151.25787
+    scale: 1.0289276
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -92.88918, y: 3.0371919, z: -5.8419266}
+    yaw: 124.34831
+    scale: 1.1390574
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -33.86853, y: 2.3736272, z: 38.683594}
+    yaw: 70.464005
+    scale: 1.0361652
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 106.96628, y: 4.689791, z: 95.09827}
+    yaw: 34.05872
+    scale: 1.073231
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -41.104668, y: 16.510563, z: 100.22458}
+    yaw: 212.99222
+    scale: 0.93926424
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 21.316406, y: 2.3356404, z: -82.489876}
+    yaw: 14.841778
+    scale: 1.1696482
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 78.27399, y: 2.2011218, z: -61.953316}
+    yaw: 29.61309
+    scale: 1.311428
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 32.70198, y: 2.7376065, z: -45.091827}
+    yaw: 25.190945
+    scale: 0.91658926
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -27.065262, y: 15.21077, z: 85.669205}
+    yaw: 357.95856
+    scale: 1.0659783
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -54.046722, y: 16.28983, z: 99.698654}
+    yaw: 220.3409
+    scale: 1.0808885
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 74.078445, y: 2.945664, z: -111.92908}
+    yaw: 77.41556
+    scale: 0.8564513
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 47.08629, y: 3.486837, z: 50.353012}
+    yaw: 276.3977
+    scale: 1.2130542
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -10.077415, y: 3.1744142, z: 13.327209}
+    yaw: 271.94437
+    scale: 1.2874489
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -113.02693, y: 2.5943484, z: -79.21901}
+    yaw: 327.2478
+    scale: 1.0173286
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 64.66562, y: 3.5141149, z: -12.215767}
+    yaw: 269.93613
+    scale: 1.0329283
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 51.175888, y: 4.489533, z: 78.795}
+    yaw: 344.92667
+    scale: 1.2591475
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -26.803383, y: 2.5652099, z: -63.258163}
+    yaw: 126.55898
+    scale: 1.1386172
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 71.51865, y: 4.434956, z: 104.494934}
+    yaw: 142.79433
+    scale: 1.3004862
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 103.5522, y: 4.294516, z: 56.818893}
+    yaw: 99.855194
+    scale: 1.1822965
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 102.53937, y: 2.2846112, z: -73.11591}
+    yaw: 19.254269
+    scale: 0.9847136
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 90.03458, y: 2.4086795, z: -78.18089}
+    yaw: 343.48822
+    scale: 1.1493185
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -112.05761, y: 2.804358, z: 103.4816}
+    yaw: 208.45837
+    scale: 1.1294123
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 50.581436, y: 2.4050517, z: -38.42167}
+    yaw: 307.4163
+    scale: 1.1184499
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -79.897964, y: 2.5711942, z: -88.6395}
+    yaw: 56.528275
+    scale: 1.2302766
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -48.31402, y: 11.692263, z: 75.47444}
+    yaw: 346.7603
+    scale: 1.1746676
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -7.888649, y: 2.8953671, z: -1.4165039}
+    yaw: 239.77942
+    scale: 0.9414589
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 50.36406, y: 2.5318265, z: -62.386208}
+    yaw: 0.018402804
+    scale: 0.83860433
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -29.904663, y: 3.0611367, z: 32.41977}
+    yaw: 141.71606
+    scale: 1.2621825
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -114.10764, y: 3.4541163, z: 90.39337}
+    yaw: 305.11014
+    scale: 1.313597
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -60.614197, y: 2.296534, z: -84.69183}
+    yaw: 161.02364
+    scale: 0.8746871
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 101.92291, y: 4.8225484, z: 20.783997}
+    yaw: 221.44397
+    scale: 1.1453226
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -28.699974, y: 2.30483, z: -68.77995}
+    yaw: 57.80944
+    scale: 0.81673586
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 111.69121, y: 4.8879094, z: 107.38133}
+    yaw: 325.03967
+    scale: 1.3145872
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 110.68562, y: 4.312982, z: -6.0171814}
+    yaw: 286.9698
+    scale: 1.1259304
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 56.716293, y: 2.2188401, z: -89.5793}
+    yaw: 244.36505
+    scale: 1.2875366
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -65.96891, y: 2.5198894, z: 17.14293}
+    yaw: 284.66992
+    scale: 0.8824587
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -58.856262, y: 3.1179376, z: -0.7638092}
+    yaw: 200.02235
+    scale: 1.1745051
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -95.5108, y: 2.9373517, z: -4.101059}
+    yaw: 359.76114
+    scale: 1.2647069
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 15.968613, y: 2.7617488, z: -68.64025}
+    yaw: 133.13382
+    scale: 0.83882546
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 82.849976, y: 2.3809075, z: -65.083275}
+    yaw: 120.15478
+    scale: 1.0241007
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -84.731384, y: 1.9433066, z: 54.599197}
+    yaw: 166.46642
+    scale: 0.8110894
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 93.28792, y: 4.1015506, z: 48.50096}
+    yaw: 322.04462
+    scale: 1.1645663
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -112.718, y: 3.6249738, z: 34.354233}
+    yaw: 140.55676
+    scale: 1.2283444
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 50.84604, y: 4.493586, z: 83.16786}
+    yaw: 46.572945
+    scale: 0.922171
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 61.714386, y: 4.9016614, z: 93.85887}
+    yaw: 155.81982
+    scale: 1.1083583
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -43.89923, y: 5.6512876, z: 60.821213}
+    yaw: 86.49995
+    scale: 0.8104008
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -77.01769, y: 2.781981, z: -99.16304}
+    yaw: 116.51688
+    scale: 0.951394
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 81.91576, y: 4.547237, z: 59.54991}
+    yaw: 33.35122
+    scale: 0.81647784
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 57.110535, y: 2.2204204, z: -92.37349}
+    yaw: 286.76843
+    scale: 0.89188963
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -66.61421, y: 2.6310868, z: 7.1421204}
+    yaw: 75.38204
+    scale: 1.2767231
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -61.43521, y: 2.2394233, z: 25.282806}
+    yaw: 142.67726
+    scale: 0.9537203
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 54.06006, y: 3.5748286, z: 43.803436}
+    yaw: 287.4964
+    scale: 0.9717288
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -110.77899, y: 2.627195, z: -2.2183685}
+    yaw: 288.39716
+    scale: 1.2954924
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 68.08441, y: 4.9836698, z: 109.53377}
+    yaw: 75.306404
+    scale: 1.009131
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 55.567505, y: 2.486875, z: -55.83171}
+    yaw: 36.10482
+    scale: 1.1962216
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 106.592804, y: 4.6048436, z: 103.94469}
+    yaw: 40.21563
+    scale: 0.9626478
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 54.818832, y: 2.2156606, z: -96.11125}
+    yaw: 278.92084
+    scale: 1.2226204
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -49.525665, y: 2.3369489, z: -57.531532}
+    yaw: 189.83249
+    scale: 0.9066894
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -20.810448, y: 2.5383868, z: -45.02185}
+    yaw: 205.89233
+    scale: 1.2182112
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 46.969498, y: 3.5839267, z: 26.082687}
+    yaw: 193.2035
+    scale: 1.0389224
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 19.669815, y: 2.8035407, z: -56.488235}
+    yaw: 303.72916
+    scale: 1.0298115
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 93.69037, y: 2.5032735, z: -68.65123}
+    yaw: 110.638664
+    scale: 0.8095347
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 87.116425, y: 4.237656, z: 5.082367}
+    yaw: 304.4524
+    scale: 0.9030332
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 89.22023, y: 4.5038686, z: 101.863464}
+    yaw: 236.59395
+    scale: 1.1021997
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 26.05011, y: 2.7023787, z: 49.979446}
+    yaw: 52.273888
+    scale: 1.254496
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -40.6969, y: 2.1351151, z: -41.973938}
+    yaw: 358.73163
+    scale: 0.94086355
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 112.17752, y: 5.2504563, z: -0.36650085}
+    yaw: 212.88745
+    scale: 1.0958966
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -27.376358, y: 2.414908, z: -66.494896}
+    yaw: 260.97424
+    scale: 0.8894541
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 22.774643, y: 2.385037, z: -100.720566}
+    yaw: 203.59634
+    scale: 1.0072345
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 100.54668, y: 5.2987943, z: 10.329376}
+    yaw: 173.90492
+    scale: 0.8490348
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -15.209114, y: 5.4862723, z: 60.06865}
+    yaw: 136.36856
+    scale: 0.99014384
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -98.12848, y: 2.7491307, z: -92.542435}
+    yaw: 311.94144
+    scale: 0.93678427
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -44.85176, y: 2.3656173, z: -86.77591}
+    yaw: 157.86781
+    scale: 1.1146051
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -113.19944, y: 3.2241569, z: 98.28607}
+    yaw: 245.2255
+    scale: 1.2258831
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -55.27112, y: 14.399826, z: 84.92633}
+    yaw: 82.48468
+    scale: 0.81240124
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -44.571815, y: 3.1744142, z: -4.4166946}
+    yaw: 63.53338
+    scale: 1.3004934
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -104.94803, y: 2.366551, z: -96.549805}
+    yaw: 120.69033
+    scale: 1.0471708
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 74.05368, y: 3.1557517, z: -13.475548}
+    yaw: 201.05061
+    scale: 1.109592
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 34.0067, y: 7.306069, z: 66.50957}
+    yaw: 252.01941
+    scale: 1.1559317
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 27.47873, y: 2.55238, z: -78.75102}
+    yaw: 251.5175
+    scale: 1.25024
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 63.988342, y: 4.011461, z: -6.6539993}
+    yaw: 331.68607
+    scale: 1.2370908
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -71.88435, y: 2.9319224, z: -11.408348}
+    yaw: 290.24896
+    scale: 1.0189466
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -52.643982, y: 4.7080197, z: 55.575607}
+    yaw: 323.38864
+    scale: 1.2095796
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 66.71983, y: 3.5748286, z: 48.096146}
+    yaw: 28.044558
+    scale: 1.209115
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 41.970963, y: 3.019608, z: -67.54982}
+    yaw: 232.22282
+    scale: 1.1888642
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 123.767975, y: 13.898981, z: 18.18869}
+    yaw: 166.07567
+    scale: 1.1551758
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -72.24065, y: 2.5562491, z: 7.310135}
+    yaw: 137.70622
+    scale: 1.0911926
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 38.604095, y: 2.7913156, z: -18.2071}
+    yaw: 66.267334
+    scale: 1.0582236
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 42.773117, y: 3.2910314, z: 36.256012}
+    yaw: 82.46304
+    scale: 1.0843877
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 59.676437, y: 4.90575, z: 92.39874}
+    yaw: 12.57431
+    scale: 1.2978824
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -37.131737, y: 2.5057425, z: -69.42815}
+    yaw: 197.43307
+    scale: 0.9999218
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 16.054916, y: 2.6000524, z: -108.47156}
+    yaw: 123.624954
+    scale: 0.8807165
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -80.28337, y: 3.850986, z: 81.2496}
+    yaw: 132.4208
+    scale: 1.2750062
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -91.30722, y: 2.532988, z: -57.333878}
+    yaw: 315.20486
+    scale: 0.92298156
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 71.6337, y: 3.7515187, z: 1.9284058}
+    yaw: 178.02446
+    scale: 0.8788841
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 59.420044, y: 4.3135095, z: 0.7144623}
+    yaw: 275.80838
+    scale: 1.2585903
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 109.7012, y: 4.372046, z: 79.08417}
+    yaw: 310.51852
+    scale: 1.15405
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -23.730171, y: 17.834194, z: 104.70012}
+    yaw: 27.943684
+    scale: 1.0370386
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -46.102135, y: 2.3365655, z: -50.863525}
+    yaw: 112.65767
+    scale: 1.2106954
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 107.09253, y: 4.832029, z: 3.950058}
+    yaw: 211.25246
+    scale: 1.275618
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -66.78146, y: 3.1753983, z: -8.35041}
+    yaw: 351.3296
+    scale: 0.8427311
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 36.191757, y: 2.6631093, z: -101.306755}
+    yaw: 54.775536
+    scale: 1.0207016
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 2.610138, y: 19.338375, z: 105.00302}
+    yaw: 285.24026
+    scale: 1.0650668
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 67.8481, y: 3.7260194, z: -8.690895}
+    yaw: 17.06818
+    scale: 1.209902
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -21.711548, y: 2.7345166, z: -36.956825}
+    yaw: 290.02728
+    scale: 1.2524613
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -47.784477, y: 3.8494372, z: 53.285187}
+    yaw: 358.8379
+    scale: 0.911284
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 54.441772, y: 2.4080558, z: -84.67974}
+    yaw: 41.031185
+    scale: 1.3145136
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 108.778915, y: 4.4878383, z: 98.3029}
+    yaw: 13.713766
+    scale: 0.80077857
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -51.894295, y: 2.3891253, z: -106.71323}
+    yaw: 277.87427
+    scale: 0.9490309
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 84.61932, y: 4.2310376, z: -0.3072052}
+    yaw: 168.00027
+    scale: 1.3285573
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -111.70961, y: 3.2791696, z: -43.3826}
+    yaw: 256.47214
+    scale: 1.1810422
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 104.8434, y: 4.9400344, z: 93.7814}
+    yaw: 61.360962
+    scale: 0.9112219
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 35.244858, y: 2.803063, z: -46.59269}
+    yaw: 95.79058
+    scale: 0.8263854
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -36.522316, y: 2.0288825, z: -46.04393}
+    yaw: 294.76074
+    scale: 1.0375838
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -34.61235, y: 3.1744142, z: 20.570953}
+    yaw: 56.826477
+    scale: 1.2542557
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -28.514343, y: 3.1256185, z: 27.792343}
+    yaw: 354.7866
+    scale: 0.9595702
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 66.46297, y: 3.5666537, z: 11.480911}
+    yaw: 232.19012
+    scale: 1.0259889
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 44.67845, y: 2.570664, z: -75.66945}
+    yaw: 238.46397
+    scale: 0.89162445
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -55.68927, y: 2.3743558, z: -94.195114}
+    yaw: 352.7521
+    scale: 0.8253594
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 34.61168, y: 2.9296002, z: -50.90249}
+    yaw: 91.23989
+    scale: 1.1163028
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 20.116821, y: 2.8801074, z: -67.775894}
+    yaw: 100.7718
+    scale: 0.8797181
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 80.104706, y: 1.8776871, z: -35.224464}
+    yaw: 38.94695
+    scale: 0.9627985
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 111.589554, y: 5.443215, z: 42.267273}
+    yaw: 86.903725
+    scale: 1.1428213
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 78.50697, y: 4.371883, z: 108.321976}
+    yaw: 5.6881156
+    scale: 1.0568006
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -53.29048, y: 2.5659394, z: 25.377045}
+    yaw: 279.63025
+    scale: 1.2695948
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -106.217514, y: 3.2197185, z: -32.064316}
+    yaw: 195.3329
+    scale: 1.2156242
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 66.33864, y: 3.5992484, z: 55.207443}
+    yaw: 345.69028
+    scale: 1.0799471
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -25.98877, y: 17.43639, z: 102.773834}
+    yaw: 201.02536
+    scale: 0.92878765
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -99.66421, y: 2.6004987, z: -87.346054}
+    yaw: 18.539951
+    scale: 1.0833656
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -55.79441, y: 2.4892545, z: 40.242477}
+    yaw: 57.38801
+    scale: 1.130567
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 109.14563, y: 4.1834025, z: 73.400314}
+    yaw: 246.8201
+    scale: 1.2509927
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 92.54349, y: 4.477672, z: 67.54347}
+    yaw: 0.95634365
+    scale: 0.9370087
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 3.0215454, y: 19.144262, z: 111.67946}
+    yaw: 346.68402
+    scale: 0.91064346
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 12.372101, y: 19.405382, z: 107.17224}
+    yaw: 138.99934
+    scale: 1.0187883
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -110.72943, y: 2.6586432, z: -110.93726}
+    yaw: 103.831894
+    scale: 0.8942553
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 49.406372, y: 3.772636, z: -8.6692505}
+    yaw: 45.38677
+    scale: 1.1038879
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -18.8964, y: 2.4583335, z: -94.21462}
+    yaw: 31.878706
+    scale: 1.2960068
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -11.153816, y: 3.1881871, z: 50.482437}
+    yaw: 197.5854
+    scale: 0.95305645
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 95.31233, y: 4.9543853, z: -0.31531525}
+    yaw: 143.8881
+    scale: 0.9966949
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 107.92267, y: 4.409514, z: 107.98674}
+    yaw: 172.01733
+    scale: 1.0939033
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -56.145752, y: 3.086598, z: 10.699814}
+    yaw: 138.23499
+    scale: 1.0901886
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 62.84198, y: 3.5748286, z: 51.612793}
+    yaw: 279.45416
+    scale: 1.2201613
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -44.741196, y: 2.3535848, z: -34.368958}
+    yaw: 76.33294
+    scale: 0.95092696
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -53.678757, y: 2.2924914, z: -59.732025}
+    yaw: 357.84317
+    scale: 0.92288995
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 55.158157, y: 4.1196475, z: -5.0539246}
+    yaw: 135.17455
+    scale: 0.8451407
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 86.479416, y: 3.7653003, z: 9.118301}
+    yaw: 320.70706
+    scale: 1.0862412
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -26.330803, y: 17.087126, z: 98.20235}
+    yaw: 214.03323
+    scale: 1.2555461
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 102.50798, y: 1.9443766, z: -34.249405}
+    yaw: 139.4294
+    scale: 0.9542221
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 37.110794, y: 7.022305, z: 70.33687}
+    yaw: 124.35084
+    scale: 0.82455957
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -108.69414, y: 3.11931, z: -41.795433}
+    yaw: 358.7279
+    scale: 0.8270581
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -50.619537, y: 2.1519637, z: -97.16278}
+    yaw: 258.15674
+    scale: 0.9772036
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -46.09886, y: 2.2920547, z: -62.385994}
+    yaw: 79.72029
+    scale: 0.93266696
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 44.482895, y: 5.403176, z: 79.40915}
+    yaw: 260.71637
+    scale: 0.81250167
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 70.23715, y: 3.5748286, z: 44.79915}
+    yaw: 108.064926
+    scale: 1.2105156
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 108.04256, y: 2.0688424, z: -27.072296}
+    yaw: 127.35048
+    scale: 1.171471
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -111.02648, y: 2.9796195, z: 28.897568}
+    yaw: 174.4982
+    scale: 1.3460895
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 16.795898, y: 2.4772239, z: -46.42855}
+    yaw: 356.48566
+    scale: 1.2881037
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 22.95929, y: 2.4072633, z: -96.85073}
+    yaw: 87.7522
+    scale: 1.0421515
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -19.0942, y: 2.6878238, z: -50.547707}
+    yaw: 190.45813
+    scale: 1.27086
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 82.41945, y: 4.8828683, z: 85.07379}
+    yaw: 151.63307
+    scale: 1.2100798
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -103.52849, y: 2.4305005, z: 91.336105}
+    yaw: 72.037315
+    scale: 0.84580165
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 49.954758, y: 3.5826983, z: 45.51332}
+    yaw: 171.7628
+    scale: 1.1202354
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 56.654816, y: 4.34771, z: 100.62355}
+    yaw: 58.35527
+    scale: 1.3182406
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 18.756134, y: 2.560452, z: -40.996536}
+    yaw: 267.77698
+    scale: 1.2649751
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -40.040314, y: 1.9778944, z: -105.45527}
+    yaw: 60.069687
+    scale: 0.92133325
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 58.55243, y: 2.4821286, z: -74.82378}
+    yaw: 199.80882
+    scale: 0.9468028
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 77.733795, y: 3.5748286, z: 10.50618}
+    yaw: 262.81345
+    scale: 1.3328872
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 35.862244, y: 0.7780968, z: 1.0308838}
+    yaw: 125.57883
+    scale: 0.937722
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 111.1496, y: 4.8207526, z: 83.92853}
+    yaw: 63.548687
+    scale: 1.127794
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 84.86455, y: 4.7118134, z: 106.33118}
+    yaw: 202.17119
+    scale: 1.1768239
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 18.904007, y: 2.067288, z: -85.30835}
+    yaw: 320.96576
+    scale: 1.3050408
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 72.62622, y: 2.270804, z: -30.794983}
+    yaw: 37.870502
+    scale: 0.9545791
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -61.237206, y: 2.5799127, z: 36.887222}
+    yaw: 7.3833857
+    scale: 1.2489839
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 102.73959, y: 5.0017724, z: 45.748947}
+    yaw: 179.49005
+    scale: 1.3373095
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 19.049805, y: 2.4557576, z: -110.52254}
+    yaw: 212.66023
+    scale: 1.0169865
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -107.21353, y: 2.0796943, z: 83.057144}
+    yaw: 266.27106
+    scale: 1.2411835
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 46.504883, y: 2.4625335, z: -77.606766}
+    yaw: 314.03497
+    scale: 1.0156306
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 109.61589, y: 5.407063, z: 13.264755}
+    yaw: 331.28006
+    scale: 0.97199863
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 111.53194, y: 4.477712, z: 98.13872}
+    yaw: 319.2699
+    scale: 1.1215651
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -68.78635, y: 2.6724715, z: 28.942307}
+    yaw: 176.36423
+    scale: 0.86745226
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -15.74382, y: 3.1744142, z: -18.87886}
+    yaw: 154.2486
+    scale: 1.1748577
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 85.292435, y: 1.6555382, z: -35.237556}
+    yaw: 216.86606
+    scale: 0.8507728
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 50.688553, y: 2.6449485, z: -66.48236}
+    yaw: 188.3797
+    scale: 1.0184898
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -34.599327, y: 2.2032523, z: -65.14967}
+    yaw: 329.16016
+    scale: 1.0166374
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -81.72897, y: 3.1834779, z: 84.122635}
+    yaw: 43.140316
+    scale: 1.1206164
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -37.138634, y: 3.1744142, z: -4.2357025}
+    yaw: 221.33766
+    scale: 1.287147
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -73.739, y: 3.3852296, z: 57.62982}
+    yaw: 142.81525
+    scale: 1.0050232
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -51.85515, y: 2.5701165, z: -84.7994}
+    yaw: 44.20111
+    scale: 0.8120389
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -29.862328, y: 2.4900775, z: -37.200775}
+    yaw: 144.42448
+    scale: 0.8752779
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 40.84149, y: 2.2038598, z: 2.2182922}
+    yaw: 28.630878
+    scale: 1.0996292
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -65.87376, y: 14.080914, z: 102.53284}
+    yaw: 266.42255
+    scale: 0.94519925
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -35.413055, y: 3.1292539, z: 9.565933}
+    yaw: 102.0365
+    scale: 1.1837691
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -44.283875, y: 2.272657, z: -90.20026}
+    yaw: 236.6527
+    scale: 1.3448644
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -97.015366, y: 9.522036, z: 122.35965}
+    yaw: 41.863987
+    scale: 0.90289235
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 29.963394, y: 2.4140172, z: -36.445877}
+    yaw: 299.1363
+    scale: 1.0314158
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -38.17807, y: 2.7624593, z: -33.41217}
+    yaw: 202.70135
+    scale: 0.97351265
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -105.42395, y: 2.0914407, z: -71.7045}
+    yaw: 35.09947
+    scale: 1.0556668
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 41.0231, y: 2.4375577, z: -28.445328}
+    yaw: 272.32367
+    scale: 1.3043656
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -19.141441, y: 2.6408849, z: -106.45663}
+    yaw: 238.48639
+    scale: 0.8174829
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -40.11979, y: 2.3913236, z: -84.847015}
+    yaw: 330.9198
+    scale: 0.91391265
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 77.55272, y: 4.940971, z: 90.209885}
+    yaw: 110.54625
+    scale: 1.0194391
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 54.113693, y: 4.1100755, z: 88.91217}
+    yaw: 187.08386
+    scale: 0.9960029
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 58.670303, y: 2.4342828, z: -65.59575}
+    yaw: 28.270191
+    scale: 1.3013219
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -108.10503, y: 3.143371, z: 31.034851}
+    yaw: 222.1928
+    scale: 1.0762848
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 20.12407, y: 18.086231, z: 109.65585}
+    yaw: 232.67404
+    scale: 1.1537856
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -4.790779, y: 2.9660878, z: 7.8750153}
+    yaw: 293.89908
+    scale: 1.1218781
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 51.503372, y: 2.534923, z: -48.3748}
+    yaw: 171.4377
+    scale: 1.2268981
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 13.851822, y: 19.080667, z: 102.99298}
+    yaw: 224.816
+    scale: 1.3001784
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -100.84016, y: 2.5091062, z: 92.26466}
+    yaw: 330.157
+    scale: 0.99335593
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 48.53102, y: 2.4285407, z: -28.509888}
+    yaw: 76.310356
+    scale: 1.154295
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 39.091446, y: 1.6584755, z: -0.6098938}
+    yaw: 35.070263
+    scale: 0.9157943
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 85.89958, y: 4.905215, z: 58.055206}
+    yaw: 11.030749
+    scale: 0.8398391
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -35.105927, y: 3.1744142, z: -9.09684}
+    yaw: 127.44676
+    scale: 0.8415942
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 110.367645, y: 2.481645, z: -105.056046}
+    yaw: 100.14301
+    scale: 0.98070014
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 82.399185, y: 1.9630762, z: -83.99246}
+    yaw: 210.5705
+    scale: 0.8982645
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 2.7335815, y: 19.716562, z: 114.47583}
+    yaw: 2.5946038
+    scale: 1.2210971
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 26.555496, y: 6.921163, z: 61.373413}
+    yaw: 231.7438
+    scale: 0.9903998
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 54.545, y: 3.6077628, z: 49.067154}
+    yaw: 115.40861
+    scale: 0.9865298
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -87.94394, y: 10.165304, z: 123.111084}
+    yaw: 192.0948
+    scale: 1.2915452
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 56.004486, y: 3.7054381, z: 51.566376}
+    yaw: 77.22923
+    scale: 1.282735
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 44.697754, y: 3.2310672, z: -2.7563858}
+    yaw: 166.20845
+    scale: 1.0314562
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 29.1521, y: 6.383699, z: 60.5392}
+    yaw: 285.59848
+    scale: 0.93015844
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -27.289925, y: 2.4056296, z: -38.603317}
+    yaw: 285.1911
+    scale: 1.2519667
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 59.003998, y: 5.079367, z: 111.648926}
+    yaw: 325.6168
+    scale: 0.9941381
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -106.54634, y: 2.4337983, z: 92.55206}
+    yaw: 31.287973
+    scale: 1.2973417
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -105.52075, y: 2.4409766, z: -87.15682}
+    yaw: 339.2329
+    scale: 1.0962785
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 68.82216, y: 3.466351, z: 14.185379}
+    yaw: 191.92291
+    scale: 0.9751186
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -96.34654, y: 2.4974256, z: -77.31725}
+    yaw: 296.395
+    scale: 0.9679438
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 101.32431, y: 4.4689775, z: 82.86012}
+    yaw: 317.264
+    scale: 0.8682437
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 53.327377, y: 3.4257398, z: -12.646317}
+    yaw: 235.98587
+    scale: 0.88714784
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 22.515396, y: 2.2600036, z: -105.148315}
+    yaw: 197.12292
+    scale: 0.99938375
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -2.4489594, y: 17.810305, z: 95.79651}
+    yaw: 42.837894
+    scale: 0.92833483
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -73.242294, y: 2.8732648, z: -22.55812}
+    yaw: 29.348927
+    scale: 1.0090858
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -108.13042, y: 3.0659099, z: -39.21871}
+    yaw: 156.60661
+    scale: 1.1683328
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 90.04451, y: 2.225716, z: -58.51651}
+    yaw: 239.3461
+    scale: 0.96370876
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 112.46208, y: 5.1971097, z: 90.86093}
+    yaw: 92.55623
+    scale: 1.3398211
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -32.499664, y: 17.83764, z: 95.09064}
+    yaw: 109.063255
+    scale: 0.8605406
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 31.305847, y: 9.573683, z: 75.16325}
+    yaw: 203.25499
+    scale: 1.1558067
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -25.607681, y: 2.3993163, z: -75.67788}
+    yaw: 236.58356
+    scale: 0.9630386
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 23.968063, y: 2.334413, z: -87.62094}
+    yaw: 203.67833
+    scale: 0.8557551
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 103.47804, y: 5.0675387, z: 103.07614}
+    yaw: 83.05986
+    scale: 1.2791574
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 42.137817, y: 3.2074513, z: -11.624931}
+    yaw: 192.60364
+    scale: 0.8292869
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 63.86055, y: 5.527244, z: 106.49693}
+    yaw: 184.56413
+    scale: 1.3495662
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -75.56528, y: 2.8952289, z: -10.019325}
+    yaw: 251.27455
+    scale: 1.2851366
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 56.460114, y: 3.5748286, z: 29.259521}
+    yaw: 44.16715
+    scale: 1.013625
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 87.99243, y: 3.5748286, z: 13.797455}
+    yaw: 37.84139
+    scale: 1.1651694
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -105.99154, y: 2.6253943, z: -106.34481}
+    yaw: 33.89772
+    scale: 0.80088145
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -29.164635, y: 2.2686715, z: 47.465607}
+    yaw: 252.37766
+    scale: 1.2904682
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -80.251656, y: 4.386748, z: 108.869354}
+    yaw: 179.03264
+    scale: 1.0342801
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 88.6543, y: 5.1808295, z: 107.693634}
+    yaw: 115.15772
+    scale: 1.3008571
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -61.54055, y: 15.670042, z: 100.336624}
+    yaw: 248.83623
+    scale: 1.335393
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -110.34929, y: 3.0419908, z: -38.01213}
+    yaw: 55.861553
+    scale: 1.0195314
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 105.12201, y: 3.3063407, z: -113.67391}
+    yaw: 106.21976
+    scale: 1.3182564
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 34.29837, y: 0.86566985, z: -6.5225525}
+    yaw: 69.37102
+    scale: 0.88483775
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 123.94972, y: 14.40682, z: 24.447418}
+    yaw: 323.30136
+    scale: 1.1111829
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -40.192505, y: 3.1744142, z: -8.093147}
+    yaw: 150.03821
+    scale: 1.2634168
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -77.320045, y: 2.992663, z: -71.489716}
+    yaw: 17.73636
+    scale: 0.85656846
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -33.673027, y: 2.5184112, z: -36.910187}
+    yaw: 291.65582
+    scale: 0.9116106
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -77.55885, y: 2.8643956, z: -75.95123}
+    yaw: 127.45871
+    scale: 1.1197207
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 75.96687, y: 3.5748286, z: 14.409515}
+    yaw: 304.73767
+    scale: 0.89982927
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -112.53137, y: 2.557941, z: -75.90331}
+    yaw: 348.36713
+    scale: 0.89831966
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 82.06717, y: 2.2451968, z: -78.10103}
+    yaw: 190.43483
+    scale: 0.96052724
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -99.85221, y: 10.4192505, z: 123.96912}
+    yaw: 173.92336
+    scale: 1.0248284
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -73.00194, y: 2.523047, z: -93.6373}
+    yaw: 192.16318
+    scale: 0.9097593
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 9.606049, y: 19.743109, z: 107.967834}
+    yaw: 246.41948
+    scale: 0.93524504
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -28.186356, y: 17.471859, z: 94.18486}
+    yaw: 174.3994
+    scale: 1.1548371
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 17.58052, y: 2.3655944, z: -38.357216}
+    yaw: 186.02577
+    scale: 1.0328918
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 62.53157, y: 3.9515672, z: 0.35690308}
+    yaw: 239.59813
+    scale: 1.0408624
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 107.03821, y: 3.031569, z: -87.43457}
+    yaw: 31.77947
+    scale: 1.2643286
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 55.830124, y: 4.058883, z: 54.520447}
+    yaw: 170.1318
+    scale: 1.0619361
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -41.562943, y: 2.0896049, z: -50.42093}
+    yaw: 289.79385
+    scale: 1.044073
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 70.632904, y: 5.3260074, z: 63.303192}
+    yaw: 214.80934
+    scale: 1.176175
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 85.7504, y: 3.5748286, z: 31.12233}
+    yaw: 15.893962
+    scale: 1.3209556
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -20.119186, y: 2.941545, z: -34.209908}
+    yaw: 119.51463
+    scale: 1.2319374
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 4.916931, y: 18.927568, z: 107.88754}
+    yaw: 240.01968
+    scale: 1.2837552
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 103.03546, y: 2.8391013, z: -17.900688}
+    yaw: 136.7774
+    scale: 1.3333286
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -34.75007, y: 2.2023797, z: -40.577637}
+    yaw: 317.4017
+    scale: 0.9935832
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -111.14748, y: 2.7235942, z: 112.33769}
+    yaw: 244.62881
+    scale: 0.8135603
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -50.47209, y: 17.554512, z: 105.64412}
+    yaw: 239.68361
+    scale: 1.1659132
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 103.24046, y: 5.1188855, z: 49.206635}
+    yaw: 266.80402
+    scale: 1.0530235
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -50.743393, y: 3.1744142, z: 0.943573}
+    yaw: 236.84486
+    scale: 1.3068215
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 84.930984, y: 4.48253, z: 95.02017}
+    yaw: 119.13913
+    scale: 0.9066569
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -42.45932, y: 2.0359244, z: -98.412224}
+    yaw: 140.97914
+    scale: 0.8754248
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -110.972435, y: 2.347158, z: 86.63513}
+    yaw: 22.336666
+    scale: 0.82353044
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 75.25041, y: 2.3075833, z: -22.68863}
+    yaw: 216.64116
+    scale: 0.9041141
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 92.50505, y: 4.4182763, z: -3.572792}
+    yaw: 106.912125
+    scale: 0.9101374
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 4.632248, y: 18.083857, z: 101.581894}
+    yaw: 290.7756
+    scale: 1.2473072
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -99.7955, y: 2.156979, z: 57.759064}
+    yaw: 253.31897
+    scale: 1.1121504
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 34.205536, y: 2.5344787, z: -31.055222}
+    yaw: 99.18472
+    scale: 0.9206656
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 41.797836, y: 2.5938487, z: -3.5679932}
+    yaw: 16.054737
+    scale: 1.2380486
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -36.08992, y: 17.515259, z: 92.43506}
+    yaw: 42.00692
+    scale: 1.0216767
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 43.552322, y: 2.2390962, z: -85.72838}
+    yaw: 198.4942
+    scale: 1.0740248
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 100.627655, y: 2.9108758, z: -83.16169}
+    yaw: 2.9131176
+    scale: 0.98396975
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -34.88903, y: 2.4309897, z: -71.83645}
+    yaw: 212.25006
+    scale: 1.2290448
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 33.922928, y: 8.601889, z: 74.94418}
+    yaw: 259.7307
+    scale: 0.9946747
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 15.700409, y: 2.4667182, z: -73.811005}
+    yaw: 353.81796
+    scale: 1.162141
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 49.81343, y: 3.404838, z: -12.352867}
+    yaw: 103.12972
+    scale: 0.9110438
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 94.71994, y: 4.47193, z: 13.289307}
+    yaw: 151.2715
+    scale: 0.8399695
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 62.051422, y: 5.421017, z: 103.32321}
+    yaw: 40.7225
+    scale: 0.8526866
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 109.848816, y: 4.482651, z: 101.72038}
+    yaw: 294.81314
+    scale: 1.2931323
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 37.086395, y: 2.414415, z: -110.51875}
+    yaw: 127.06228
+    scale: 1.1363674
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -59.227463, y: 2.929833, z: 9.321716}
+    yaw: 109.8247
+    scale: 1.1025712
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -38.92449, y: 3.1264358, z: 3.4127045}
+    yaw: 293.07587
+    scale: 1.0759498
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 37.62256, y: 1.1879078, z: 4.113159}
+    yaw: 232.20154
+    scale: 0.91666275
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 103.841644, y: 2.141971, z: -66.717354}
+    yaw: 291.41907
+    scale: 1.1912224
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 17.396164, y: 2.6550822, z: -51.60907}
+    yaw: 39.546097
+    scale: 1.2994262
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 54.449997, y: 2.2450986, z: -91.92427}
+    yaw: 110.53963
+    scale: 1.040198
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -20.546867, y: 2.8482194, z: -57.703583}
+    yaw: 205.00989
+    scale: 1.0967114
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -76.55495, y: 2.4453635, z: -88.43466}
+    yaw: 31.290216
+    scale: 0.9146781
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 55.718964, y: 2.5138345, z: -72.83148}
+    yaw: 262.55145
+    scale: 0.9754438
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 111.18724, y: 4.876471, z: 94.50394}
+    yaw: 133.90959
+    scale: 0.9406177
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 21.309998, y: 2.543592, z: -33.930397}
+    yaw: 320.16223
+    scale: 1.2680422
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 68.26805, y: 3.8139567, z: 0.20532227}
+    yaw: 243.6924
+    scale: 0.9954216
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 86.54274, y: 3.5748286, z: 36.08307}
+    yaw: 139.06448
+    scale: 1.1570091
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -94.94856, y: 1.8059374, z: 62.81482}
+    yaw: 84.3568
+    scale: 1.224559
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -73.563065, y: 2.8016067, z: -17.126923}
+    yaw: 224.27893
+    scale: 0.8613887
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -67.81519, y: 2.5088096, z: 25.18103}
+    yaw: 208.68858
+    scale: 1.2107769
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -19.855255, y: 2.4628634, z: 43.790573}
+    yaw: 301.94858
+    scale: 1.340329
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 36.155457, y: 2.517097, z: -27.475487}
+    yaw: 231.92195
+    scale: 0.9455836
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 32.01471, y: 2.1577153, z: 33.2771}
+    yaw: 47.562626
+    scale: 0.96452767
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -21.481102, y: 16.68748, z: 102.32091}
+    yaw: 329.92792
+    scale: 1.0465748
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -56.66999, y: 8.261833, z: 67.34889}
+    yaw: 132.75136
+    scale: 0.8534042
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -70.08263, y: 5.7850127, z: 65.05502}
+    yaw: 163.07594
+    scale: 1.2821934
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 92.806564, y: 2.4100556, z: -63.095253}
+    yaw: 196.96648
+    scale: 1.1111861
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 106.12117, y: 4.4004292, z: -2.4681854}
+    yaw: 122.95616
+    scale: 1.2411195
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -72.175446, y: 2.8306584, z: -104.74225}
+    yaw: 162.11559
+    scale: 1.1874262
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -22.396317, y: 2.7559638, z: -65.359924}
+    yaw: 254.02324
+    scale: 1.143091
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -101.403465, y: 2.2663531, z: 106.72653}
+    yaw: 228.3193
+    scale: 1.1271915
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 68.752945, y: 2.7503886, z: -110.41154}
+    yaw: 315.46613
+    scale: 1.0154523
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 112.77556, y: 2.9042382, z: -58.87767}
+    yaw: 31.140495
+    scale: 1.1886967
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -106.59265, y: 2.0097528, z: 77.129776}
+    yaw: 116.9839
+    scale: 1.2696462
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 115.10506, y: 6.39523, z: 95.89365}
+    yaw: 161.03778
+    scale: 1.0796261
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -87.75665, y: 2.463344, z: 33.859528}
+    yaw: 59.979782
+    scale: 1.122478
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -23.772896, y: 14.500427, z: 86.024704}
+    yaw: 163.83472
+    scale: 1.0236162
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -100.05788, y: 2.0186086, z: 72.312454}
+    yaw: 112.76217
+    scale: 1.2981943
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 42.769638, y: 5.5639415, z: 88.36688}
+    yaw: 83.65995
+    scale: 1.2530468
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 23.78621, y: 2.7541404, z: -56.729805}
+    yaw: 259.47934
+    scale: 1.2977979
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -41.744293, y: 3.140532, z: 13.892563}
+    yaw: 35.557777
+    scale: 1.1723771
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 77.34245, y: 4.015455, z: -1.1133347}
+    yaw: 331.24786
+    scale: 1.2327069
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 105.76601, y: 3.0084548, z: -83.152435}
+    yaw: 230.7772
+    scale: 1.0780715
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 85.76094, y: 3.5748286, z: 47.77173}
+    yaw: 3.9156678
+    scale: 0.92888707
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 93.33475, y: 4.516689, z: 100.18045}
+    yaw: 324.00082
+    scale: 1.1667641
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -65.90916, y: 2.3123717, z: 21.263962}
+    yaw: 341.3464
+    scale: 1.1001655
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -35.2184, y: 16.085882, z: 109.7493}
+    yaw: 139.19705
+    scale: 0.96460235
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -12.032608, y: 3.1744142, z: -10.312775}
+    yaw: 256.5892
+    scale: 0.85898364
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 49.762344, y: 2.4075446, z: -82.692665}
+    yaw: 220.36324
+    scale: 0.96139413
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 54.393127, y: 2.4596639, z: -62.38394}
+    yaw: 161.3189
+    scale: 1.1773787
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 111.8633, y: 3.6326346, z: -13.479996}
+    yaw: 323.9357
+    scale: 0.97180897
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -43.618416, y: 3.7646117, z: 54.228043}
+    yaw: 20.241747
+    scale: 0.9570793
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -13.254166, y: 2.9198508, z: 34.692642}
+    yaw: 349.74435
+    scale: 1.1830275
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -25.75901, y: 2.2504792, z: -40.998634}
+    yaw: 219.39218
+    scale: 0.9969235
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -38.67182, y: 17.76743, z: 98.55963}
+    yaw: 197.74644
+    scale: 1.0896417
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -18.856476, y: 2.6455455, z: -70.137634}
+    yaw: 70.549
+    scale: 1.2492332
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 21.506546, y: 22.256094, z: 119.612076}
+    yaw: 140.9282
+    scale: 0.9779965
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 78.58247, y: 3.5748286, z: 42.998367}
+    yaw: 238.6318
+    scale: 1.1823539
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 70.993515, y: 4.5521398, z: 97.88211}
+    yaw: 139.03622
+    scale: 1.2381749
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -58.595848, y: 17.164545, z: 98.591995}
+    yaw: 23.803122
+    scale: 0.8054277
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -58.96646, y: 8.626694, z: 68.26036}
+    yaw: 265.2489
+    scale: 0.80390894
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 38.0121, y: 2.7110476, z: -22.424416}
+    yaw: 99.63184
+    scale: 0.9667062
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 32.71515, y: 2.5849833, z: -27.35424}
+    yaw: 194.06487
+    scale: 1.235897
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -38.116814, y: 2.178307, z: -39.418106}
+    yaw: 117.145874
+    scale: 0.9433599
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 57.219193, y: 2.483436, z: -53.83648}
+    yaw: 30.33604
+    scale: 0.869023
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -52.07959, y: 2.2793174, z: -62.3116}
+    yaw: 170.45226
+    scale: 0.8435964
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -68.153595, y: 2.4321303, z: -87.534485}
+    yaw: 107.16485
+    scale: 0.8045899
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -11.20903, y: 2.3380847, z: 41.42679}
+    yaw: 51.857227
+    scale: 1.0732856
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 111.15672, y: 5.0621924, z: 2.7302246}
+    yaw: 72.43614
+    scale: 0.9558312
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -3.1290283, y: 18.46846, z: 108.98418}
+    yaw: 184.7465
+    scale: 1.059078
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -111.60749, y: 2.3009381, z: 64.4604}
+    yaw: 212.61475
+    scale: 1.2057343
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -86.08275, y: 2.686895, z: -76.67435}
+    yaw: 80.18031
+    scale: 1.318431
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 82.53267, y: 6.0804114, z: 113.26488}
+    yaw: 354.15048
+    scale: 1.2516416
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 12.936829, y: 18.68816, z: 112.775406}
+    yaw: 190.1634
+    scale: 1.268568
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 85.661545, y: 4.372809, z: 87.32814}
+    yaw: 341.45694
+    scale: 0.82376045
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 75.9523, y: 3.5748286, z: 42.298492}
+    yaw: 172.26079
+    scale: 1.0356648
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 75.98381, y: 4.282869, z: 104.3624}
+    yaw: 32.65839
+    scale: 0.80592
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -78.969635, y: 2.8808017, z: -65.74866}
+    yaw: 6.542054
+    scale: 1.1594944
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -43.685493, y: 2.1339688, z: -40.380943}
+    yaw: 154.7909
+    scale: 0.94837725
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -56.165154, y: 16.886616, z: 95.451004}
+    yaw: 194.64812
+    scale: 1.0360571
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -42.215225, y: 2.5760798, z: -67.20002}
+    yaw: 111.12227
+    scale: 1.3491561
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 78.04942, y: 3.5748286, z: 47.54242}
+    yaw: 293.37296
+    scale: 1.3231632
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 113.20253, y: 6.0933776, z: 10.2690735}
+    yaw: 120.12816
+    scale: 1.128122
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -102.25013, y: 2.172152, z: 109.55589}
+    yaw: 77.24055
+    scale: 1.1378484
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -48.97445, y: 2.4010892, z: -32.788956}
+    yaw: 247.54485
+    scale: 1.2048776
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -71.407684, y: 2.967525, z: -1.4289398}
+    yaw: 323.6144
+    scale: 0.89962447
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 19.538147, y: 2.416553, z: -77.83644}
+    yaw: 175.96152
+    scale: 1.2509978
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -86.252075, y: 2.8049922, z: -10.889542}
+    yaw: 19.616978
+    scale: 0.8819882
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 62.31195, y: 2.827766, z: -108.76343}
+    yaw: 114.29468
+    scale: 1.1660432
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -81.53281, y: 2.79604, z: -62.976257}
+    yaw: 154.12552
+    scale: 1.010541
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 93.9931, y: 2.5574088, z: -75.28618}
+    yaw: 128.80876
+    scale: 1.1211624
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 1.9260864, y: 19.047089, z: 109.42067}
+    yaw: 12.2230425
+    scale: 0.9425658
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -23.1363, y: 3.1744142, z: -26.316856}
+    yaw: 320.56274
+    scale: 1.3228366
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -31.369507, y: 4.06226, z: 55.265686}
+    yaw: 107.679016
+    scale: 0.82123053
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -41.105377, y: 2.329083, z: -87.57753}
+    yaw: 302.16782
+    scale: 0.93303984
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 106.24132, y: 2.8954644, z: -92.33319}
+    yaw: 282.2411
+    scale: 1.2120641
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -56.489586, y: 9.1247425, z: 70.6604}
+    yaw: 213.53207
+    scale: 1.2041645
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -109.41911, y: 2.1147447, z: -84.57358}
+    yaw: 78.11459
+    scale: 1.0625476
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 65.15895, y: 2.8709416, z: -18.424377}
+    yaw: 165.94048
+    scale: 1.25832
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 74.1933, y: 4.42853, z: 93.250046}
+    yaw: 168.30927
+    scale: 0.93818
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 68.76915, y: 4.5251164, z: 101.931274}
+    yaw: 116.93822
+    scale: 1.2249407
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -44.845665, y: 2.6301284, z: -67.98961}
+    yaw: 322.0497
+    scale: 0.9314983
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -79.24553, y: 2.8068805, z: -101.576935}
+    yaw: 276.04373
+    scale: 1.2566687
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -108.42641, y: 2.1388297, z: -79.24394}
+    yaw: 144.15051
+    scale: 1.2800918
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 83.20239, y: 4.831926, z: 108.24428}
+    yaw: 172.80249
+    scale: 0.8083185
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -64.31102, y: 2.2992234, z: 23.588943}
+    yaw: 296.6995
+    scale: 1.034986
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -86.152954, y: 2.0593657, z: 61.486435}
+    yaw: 293.7129
+    scale: 1.3275611
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -23.052711, y: 2.7336192, z: -58.89424}
+    yaw: 236.70523
+    scale: 1.0375335
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 65.42804, y: 4.817987, z: 109.58803}
+    yaw: 202.08081
+    scale: 1.1634897
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 90.91177, y: 4.340326, z: 99.36813}
+    yaw: 338.51465
+    scale: 0.8091789
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 71.88948, y: 3.5748286, z: 53.119324}
+    yaw: 227.84714
+    scale: 1.1568707
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 46.30916, y: 2.4112515, z: -32.88108}
+    yaw: 335.9136
+    scale: 0.96434903
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 59.751114, y: 3.5748286, z: 32.92798}
+    yaw: 55.251568
+    scale: 1.0687144
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -19.120064, y: 2.6181874, z: -42.29261}
+    yaw: 185.47537
+    scale: 0.84472996
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 86.761505, y: 4.4131274, z: 90.42734}
+    yaw: 59.502403
+    scale: 0.9444092
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 82.29768, y: 4.476275, z: 94.148254}
+    yaw: 272.14398
+    scale: 1.1063386
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -16.04406, y: 3.1883187, z: 50.316666}
+    yaw: 100.734825
+    scale: 1.1062366
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -38.666046, y: 2.0884767, z: -52.876564}
+    yaw: 179.1431
+    scale: 0.81814957
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -59.024338, y: 2.332292, z: -90.40422}
+    yaw: 255.77951
+    scale: 0.93775123
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -88.67186, y: 2.5254102, z: 109.89961}
+    yaw: 240.75427
+    scale: 1.3351644
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 5.1908264, y: 2.1406922, z: 26.405106}
+    yaw: 220.60387
+    scale: 1.2859185
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 23.126343, y: 2.676765, z: -48.435547}
+    yaw: 51.96091
+    scale: 0.9523249
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -24.071648, y: 2.436996, z: -69.96354}
+    yaw: 261.28937
+    scale: 0.8927972
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -13.11972, y: 2.5285077, z: 38.785248}
+    yaw: 83.558586
+    scale: 1.0134846
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: 36.617996, y: 1.1103045, z: -2.917862}
+    yaw: 201.59648
+    scale: 1.3390368
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -20.204048, y: 2.540362, z: -97.1584}
+    yaw: 245.53072
+    scale: 1.331957
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 99.26201, y: 2.3192534, z: -72.88666}
+    yaw: 183.71597
+    scale: 1.1584817
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -95.197556, y: 2.4628758, z: 106.27269}
+    yaw: 141.94734
+    scale: 0.91865563
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 51.500565, y: 4.256823, z: 10.084061}
+    yaw: 163.93463
+    scale: 0.83717155
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 97.28853, y: 4.745478, z: 100.67555}
+    yaw: 262.88824
+    scale: 1.0017532
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 45.642593, y: 4.8189874, z: 85.37065}
+    yaw: 2.906805
+    scale: 0.9262948
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 47.056473, y: 2.622435, z: -45.79432}
+    yaw: 265.15466
+    scale: 0.803486
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: -84.30058, y: 2.0457778, z: 57.960495}
+    yaw: 32.717922
+    scale: 1.0803964
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -82.38237, y: 3.1068645, z: -29.292633}
+    yaw: 160.7722
+    scale: 0.98006284
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: -5.048813, y: 3.0187821, z: 11.119476}
+    yaw: 155.43625
+    scale: 0.8438637
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 57.670837, y: 4.6739078, z: 103.397125}
+    yaw: 76.82115
+    scale: 0.8403639
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 111.51239, y: 4.7085357, z: 46.872345}
+    yaw: 216.53694
+    scale: 1.1031432
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 106.61824, y: 4.2461047, z: 75.53204}
+    yaw: 209.41653
+    scale: 1.3327414
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -39.26024, y: 2.6352143, z: 45.011826}
+    yaw: 71.42136
+    scale: 1.0308865
+  - scene: StoneFord
+    prefab: {fileID: 1170002991962456814, guid: f34f391dce61d3443a7d182078448f38, type: 3}
+    position: {x: -24.701141, y: 2.299646, z: -43.9776}
+    yaw: 136.21764
+    scale: 0.81172186
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 111.31598, y: 3.1561599, z: -16.040993}
+    yaw: 3.4834666
+    scale: 1.1179535
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 28.759079, y: 2.7055383, z: -46.43799}
+    yaw: 152.30959
+    scale: 0.87909645
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 48.167572, y: 2.948442, z: -17.493454}
+    yaw: 28.272234
+    scale: 1.0527339
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -37.85257, y: 1.9844872, z: -49.86827}
+    yaw: 99.66597
+    scale: 1.0764011
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: -74.38868, y: 2.9763904, z: -7.7997284}
+    yaw: 359.96136
+    scale: 0.9976248
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 84.61987, y: 4.117228, z: 3.5052948}
+    yaw: 341.38162
+    scale: 0.8899942
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 73.3801, y: 3.8233075, z: -5.058914}
+    yaw: 136.76334
+    scale: 0.8801098
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 31.799591, y: 8.12252, z: 69.1922}
+    yaw: 352.02643
+    scale: 0.82278013
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -84.688354, y: 2.4768615, z: -88.41404}
+    yaw: 220.78687
+    scale: 1.2906371
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 93.92874, y: 5.084501, z: 9.467651}
+    yaw: 143.37413
+    scale: 0.9733686
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 35.502914, y: 1.7016159, z: -12.242973}
+    yaw: 229.38866
+    scale: 1.0346528
+  - scene: StoneFord
+    prefab: {fileID: 882615508033645885, guid: e94e62eeee1202b4586eb6d6a054d7eb, type: 3}
+    position: {x: 37.478836, y: 2.474255, z: 36.770462}
+    yaw: 51.973087
+    scale: 1.0231963
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: 52.8152, y: 4.090936, z: -6.358986}
+    yaw: 277.86676
+    scale: 1.0216233
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 30.573914, y: 2.5190854, z: -97.468994}
+    yaw: 258.76514
+    scale: 0.94151735
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -26.49575, y: 16.615551, z: 90.96033}
+    yaw: 239.354
+    scale: 0.97878253
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 54.421066, y: 2.7474456, z: -20.885162}
+    yaw: 9.557064
+    scale: 1.0356307
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 86.95572, y: 4.7578626, z: 103.542404}
+    yaw: 285.679
+    scale: 1.3394662
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 100.46953, y: 2.1003928, z: -56.369316}
+    yaw: 126.6806
+    scale: 1.1608578
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: 91.941895, y: 5.0563874, z: 105.77037}
+    yaw: 258.07123
+    scale: 0.87493896
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 37.947372, y: 2.7603374, z: -45.476997}
+    yaw: 200.84679
+    scale: 1.0455576
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 96.28171, y: 3.0943913, z: -14.48761}
+    yaw: 35.74485
+    scale: 1.2659146
+  - scene: StoneFord
+    prefab: {fileID: 6622152772668396507, guid: b6483c8de6e57b34aae9342dcc05f541, type: 3}
+    position: {x: -85.969025, y: 3.0215783, z: -100.40806}
+    yaw: 235.23138
+    scale: 0.8234631
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 60.78572, y: 2.8828158, z: -17.586945}
+    yaw: 280.15646
+    scale: 1.1569605
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -103.46085, y: 2.7892375, z: 3.2957458}
+    yaw: 165.04741
+    scale: 0.89375764
+  - scene: StoneFord
+    prefab: {fileID: 6800244022071961538, guid: 53af1a1c5bbdbfb4c9bba97b28447f50, type: 3}
+    position: {x: -82.63364, y: 2.8321176, z: -17.570503}
+    yaw: 129.39151
+    scale: 0.9221832
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 9.3424225, y: 19.446339, z: 113.371216}
+    yaw: 351.867
+    scale: 0.9581262
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -111.2408, y: 2.2288632, z: 55.60147}
+    yaw: 17.22228
+    scale: 1.0371981
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: 64.88582, y: 4.7875695, z: 96.773834}
+    yaw: 111.832466
+    scale: 1.1135957
+  - scene: StoneFord
+    prefab: {fileID: 4586639040236473592, guid: 28d86c1e27d0d8a4c904206aa4f2af6f, type: 3}
+    position: {x: 58.64476, y: 2.4976773, z: -103.27063}
+    yaw: 5.7151303
+    scale: 0.9195182
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -2.52182, y: 2.5990424, z: 6.416443}
+    yaw: 13.752279
+    scale: 1.0892261
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 61.251404, y: 4.229751, z: -2.4816895}
+    yaw: 55.28277
+    scale: 1.2230064
+  - scene: StoneFord
+    prefab: {fileID: 3733974092109192299, guid: 71e024e788b8bdc4990e6765427f51f9, type: 3}
+    position: {x: -102.834366, y: 2.1537633, z: 63.534103}
+    yaw: 53.22861
+    scale: 1.2262403
+  - scene: StoneFord
+    prefab: {fileID: 7401673657520350783, guid: ce434845fc19df04281aefcff05313f0, type: 3}
+    position: {x: 69.250015, y: 2.3151135, z: -36.23256}
+    yaw: 359.9115
+    scale: 0.91532135
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 77.90602, y: 2.140039, z: -78.961136}
+    yaw: 283.871
+    scale: 1.0888257
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: -18.095459, y: 3.1744142, z: 17.93692}
+    yaw: 218.02658
+    scale: 0.9432088
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: 100.22943, y: 2.1085954, z: -53.82904}
+    yaw: 20.95244
+    scale: 1.3220012
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 36.919525, y: 2.9296699, z: -63.163857}
+    yaw: 40.874466
+    scale: 1.2776372
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: -47.558167, y: 5.6131244, z: 60.88553}
+    yaw: 50.986004
+    scale: 1.2114699
+  - scene: StoneFord
+    prefab: {fileID: 5276352452628852926, guid: cc83ab9f0eb2f9b4abcfecf92bfe3e93, type: 3}
+    position: {x: 100.20111, y: 2.8986602, z: -87.695244}
+    yaw: 140.27667
+    scale: 1.3276906
+  - scene: StoneFord
+    prefab: {fileID: 8917779435266029044, guid: 81cbe30910549504890344da0a2a8d2b, type: 3}
+    position: {x: 40.8118, y: 2.5432448, z: -79.68059}
+    yaw: 340.66663
+    scale: 0.8856479
+  - scene: StoneFord
+    prefab: {fileID: 8557035366336541756, guid: f925eed5bcb4834419db875dcb8b6193, type: 3}
+    position: {x: -50.245743, y: 3.1744142, z: 3.688614}
+    yaw: 50.87507
+    scale: 0.94864565

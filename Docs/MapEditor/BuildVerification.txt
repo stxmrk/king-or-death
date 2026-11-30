@@ -1,0 +1,9 @@
+Unity 6000.6.10f1, Windows x64.
+Map editor kernel checks: PASS (five simultaneous layers, smoothing, no-op/outside-brush preservation, sculpt/Undo, rotated square bounds).
+Terrain copy persistence: PASS after save/reload, alpha weights match source with max error 0.
+Rock Forge: six prefabs, three LODs each, finite geometry/UV, baked PBR and simplified colliders verified.
+Vegetation: ten prefabs/two LODs each, URP shader compiles, 360 Frontier + 520 StoneFord placements, current workshop terrain alignment verified.
+Windows build: Result Success, KING OR DEATH WINDOWS BUILD SUCCEEDED (unity-vegetation-final.log).
+Editor UI: terrain stroke and animated preview observed; Undo/Redo toolbar exercised. Immediate Undo caused an IMGUI layout error; moved to delayed callback and repeated without new layout errors.
+Source preservation: all 835 GitHub-base files unchanged; no duplicate asset GUIDs.
+No gameplay or performance simulations executed. Runtime movement, harvesting and foliage interaction were not playtested.

@@ -1,0 +1,425 @@
+{
+  "files": [
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/README.md",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/README.md",
+      "sha256": "f7b0d5b764568972e1e65665406a453cc3d57a9546179af2ad252c1068ef165b",
+      "bytes": 6051
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Editor/EnvBuilder.cs",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Editor/EnvBuilder.cs",
+      "sha256": "7b0359e66faa3a162376032508a0db73ac8c4727bd76c821da64540a56c1ab7a",
+      "bytes": 10521
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Editor/EnvScatter.cs",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Editor/EnvScatter.cs",
+      "sha256": "4964e4d64a6a7004dfb1220da44b2b4f1f34706d43dd3d7d72bfe0a18394d95f",
+      "bytes": 5293
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Scripts/VegetationPush.cs",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Scripts/VegetationPush.cs",
+      "sha256": "5a7eb3f021ac8cbe9e17ea353eb5028c6a58811be3aa6303c8829b3dead88e86",
+      "bytes": 1916
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Shaders/StrategyMapVegetation.shader",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Shaders/StrategyMapVegetation.shader",
+      "sha256": "ccf6566257cf7768de7038daebcaa6574127c0a49d30e598c0441385468155a6",
+      "bytes": 2835
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Shaders/StrategyMapVegetationURP.shader",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Shaders/StrategyMapVegetationURP.shader",
+      "sha256": "0d516bc669d186bdd118412df8cc211f4e9f920f9879eec122f7a01eb0c2adf8",
+      "bytes": 6956
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD0.json",
+      "sha256": "b73abd850239c5d567741149f2526892776222ec263a1a86e06aff22c5f0eb3a",
+      "bytes": 178793
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD0.obj",
+      "sha256": "6c405162892c6411a4746e6a7fb64a3fb46f565d88e78c844a194edb29d77a82",
+      "bytes": 105295
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD1.json",
+      "sha256": "2943342532942b34597ea4a4804eaa4d0abba0cda12a864f31381c8117b5c33c",
+      "bytes": 38591
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_autumn_LOD1.obj",
+      "sha256": "e390dc70d36fad77f65f4c09a2829c5f19496de4dc4748ef89fb59065229a900",
+      "bytes": 17443
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD0.json",
+      "sha256": "544b599adb9e0bf248127e1cfb89a5bb9b59ef46c8ade795f44767bb6209f19a",
+      "bytes": 179214
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD0.obj",
+      "sha256": "baeb77d4f95eeb88665e2553741f52994f7739d4529f3acd9db56e739c708851",
+      "bytes": 105460
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD1.json",
+      "sha256": "7ece92df5b584ad5b198cb40a8ffe8003b1fcdc8b4973779522fa1ee7a4cd204",
+      "bytes": 38432
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_berry_LOD1.obj",
+      "sha256": "88648e91953e32e8c419523dcae96f5dd78c361aacd1db8206e640fa850154db",
+      "bytes": 17453
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD0.json",
+      "sha256": "76e19a047443fbbf1314fcf084bced93c4c9d20a428df812a0a26c910c1954bc",
+      "bytes": 42328
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD0.obj",
+      "sha256": "1dac51dd61bb2fdec2cd291f093ddc0948a8b91f2ce3c8922e9ca69360546cb7",
+      "bytes": 24789
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD1.json",
+      "sha256": "fdc4c1127250389fe72f9f4307aae9addb35b3e38c9089f452527b3b50d6fdf2",
+      "bytes": 15138
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_fern_LOD1.obj",
+      "sha256": "9fafb71f5cb41732ebb79f8a55ff05aa80a0b48c099ad15ffcdba9802c1192fd",
+      "bytes": 8356
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD0.json",
+      "sha256": "9a034b17434298a311806799e016751ae2d6505ce66f97503b512af26a82176e",
+      "bytes": 191365
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD0.obj",
+      "sha256": "d123f090e5feaabbf382d86c6eae41a07749668cd140fbba8fec80382c5b98d2",
+      "bytes": 113252
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD1.json",
+      "sha256": "ec349cd257513cb1da24e2253ca1ae1666f6e0cbba76abf7856c958fb342396e",
+      "bytes": 38474
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_pink_LOD1.obj",
+      "sha256": "bae73c112f8c36e57a8a5df9adc6537b99b73308e66b51f617b95a4a4e803295",
+      "bytes": 17530
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD0.json",
+      "sha256": "13ec5e1bb4e0eb63044ae66e3cc243dc2f8ef0443b55360e78e9e45e51006fde",
+      "bytes": 224917
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD0.obj",
+      "sha256": "075b9fa5dcda6cc6465317973b21e08d2314ccd6ed7ea98d36fe933caaae68bd",
+      "bytes": 132233
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD1.json",
+      "sha256": "b1ea1a50911a952ac26a7e43b0a5b4db71894d046787cc16656e37dee27273ff",
+      "bytes": 51957
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_flower_white_LOD1.obj",
+      "sha256": "935711a2341948d7ecda395c0d7184ca92838a3bf732d0ba9d1223e97278badf",
+      "bytes": 23747
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD0.json",
+      "sha256": "299e4a9f62cfcd93f6394647d95c0c47ec9932b4e7bede4bf8b5ab0591d8154e",
+      "bytes": 161406
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD0.obj",
+      "sha256": "ce66e026497482c6dec5dc44589a6cbbc03d3060e8647329a232574b48fa391d",
+      "bytes": 95362
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD1.json",
+      "sha256": "0caeb17d0b7095fed0d07781106cd499b8f194376d29c9bdaed6b283dd6d97fd",
+      "bytes": 35378
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_golden_twig_LOD1.obj",
+      "sha256": "0cc9ce5bbfbb952f9ecf7069012ed93bc934154e421e92b117c75b986d868205",
+      "bytes": 16134
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD0.json",
+      "sha256": "e69947281f4cd78f2530527b2e7063138d9c509c2d8546c7d127d7261459cfa1",
+      "bytes": 235327
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD0.obj",
+      "sha256": "30d1f4cb57c47b632a6d641a514844b41478347e4477deee3f6cde134b724ffd",
+      "bytes": 139764
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD1.json",
+      "sha256": "c7b2e9d34e7fd68c1cf6e4e8ad6af1a00a017f15c632bfa2f546b223c499f40a",
+      "bytes": 46496
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_low_olive_LOD1.obj",
+      "sha256": "df2ef239524780ed47e1f5523d07cc652e2351545210693258b03069360ece81",
+      "bytes": 21513
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD0.json",
+      "sha256": "145a85fbe4ada6da23e78c7cd50b6d69f729c4015c18e365ddbad2b91b9e55d2",
+      "bytes": 241646
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD0.obj",
+      "sha256": "f594a4c40f8f0bd88a1ed6551c5b6fdd08bec2318163bc2041f4e1c231a12dcb",
+      "bytes": 142669
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD1.json",
+      "sha256": "f4b17e21f94cb2b4e3b6b8b81bd1780293a13f3e7da5b62e31cd12e4ae3ddc2a",
+      "bytes": 52852
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_round_lush_LOD1.obj",
+      "sha256": "3b6a18a04233bcb2e0108b4337efdb29540d561edc14f3dba313281612688521",
+      "bytes": 24231
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD0.json",
+      "sha256": "19077f71cbb49549972ca90a972b0d78a997ee7cbec58b8119104309eb3ff403",
+      "bytes": 207612
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD0.obj",
+      "sha256": "04c2da9088533822c73986466b65974835e99960cac3b77ed4fdb84f51440217",
+      "bytes": 120703
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD1.json",
+      "sha256": "3ca9d37faa8cd7a81b1e7a400bb9ff6834f480ff5ee571b84fa742d286184e0c",
+      "bytes": 40797
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_tall_juniper_LOD1.obj",
+      "sha256": "10435796b83591c27349931b264615bb43c98b3e11705bb9e76b5eb6a71856a9",
+      "bytes": 18346
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD0.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD0.json",
+      "sha256": "a874e57caca56dfc07e788fab0fef50c6582132e1803f3cd358f1008b652954c",
+      "bytes": 232484
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD0.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD0.obj",
+      "sha256": "f24e389fd657d95b05a33b74641a2aabb6c44b75999496166f6d74f098ea485b",
+      "bytes": 137464
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD1.json",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD1.json",
+      "sha256": "af2f04af96ba50145c948ad811a262b97504dad5fd81c7c941590d35a9a76702",
+      "bytes": 53071
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD1.obj",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Meshes/v2_thorn_dark_LOD1.obj",
+      "sha256": "d256ed5a0c2d942e0597d44da422d4effc8cba574cb23c28356e049c33d1e91a",
+      "bytes": 24188
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_autumn.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_autumn.png",
+      "sha256": "a8f24b96a5366d16502281a3813fc703d8f068d0adc0021d0868f98ccd7609fe",
+      "bytes": 154604
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_autumn.png",
+      "destination": "Assets/VegetationV2/Textures/v2_autumn.png",
+      "sha256": "a8f24b96a5366d16502281a3813fc703d8f068d0adc0021d0868f98ccd7609fe",
+      "bytes": 154604
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_berry.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_berry.png",
+      "sha256": "f915881ab37a68c4a83a4d477d493957a5824077c5f90f4194456c846e89a47e",
+      "bytes": 239724
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_berry.png",
+      "destination": "Assets/VegetationV2/Textures/v2_berry.png",
+      "sha256": "f915881ab37a68c4a83a4d477d493957a5824077c5f90f4194456c846e89a47e",
+      "bytes": 239724
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_fern.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_fern.png",
+      "sha256": "ede0c6c2d6133e0d0fe89080847a567c2ff68e2fd5ec5c6f839132b40120865b",
+      "bytes": 28463
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_fern.png",
+      "destination": "Assets/VegetationV2/Textures/v2_fern.png",
+      "sha256": "ede0c6c2d6133e0d0fe89080847a567c2ff68e2fd5ec5c6f839132b40120865b",
+      "bytes": 28463
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_pink.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_pink.png",
+      "sha256": "979dd81d3b0c0b047e4d2560752931ae0103be6006034a037833352690ee4687",
+      "bytes": 153217
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_pink.png",
+      "destination": "Assets/VegetationV2/Textures/v2_flower_pink.png",
+      "sha256": "979dd81d3b0c0b047e4d2560752931ae0103be6006034a037833352690ee4687",
+      "bytes": 153217
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_white.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_white.png",
+      "sha256": "1bc18cc775e34b72f07454cd29b922c0d4d05cabfda27794d14844b14f7f4edf",
+      "bytes": 158510
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_flower_white.png",
+      "destination": "Assets/VegetationV2/Textures/v2_flower_white.png",
+      "sha256": "1bc18cc775e34b72f07454cd29b922c0d4d05cabfda27794d14844b14f7f4edf",
+      "bytes": 158510
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_golden_twig.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_golden_twig.png",
+      "sha256": "f31dba69cc0a2ff618d9c5c2e74539ee330a55cf69ea14c34926edee41653cca",
+      "bytes": 124293
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_golden_twig.png",
+      "destination": "Assets/VegetationV2/Textures/v2_golden_twig.png",
+      "sha256": "f31dba69cc0a2ff618d9c5c2e74539ee330a55cf69ea14c34926edee41653cca",
+      "bytes": 124293
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_low_olive.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_low_olive.png",
+      "sha256": "b81ca91e6b937fdea428792eafcfc4e7e3fef08630e58f1bd75ff4938722e25d",
+      "bytes": 139865
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_low_olive.png",
+      "destination": "Assets/VegetationV2/Textures/v2_low_olive.png",
+      "sha256": "b81ca91e6b937fdea428792eafcfc4e7e3fef08630e58f1bd75ff4938722e25d",
+      "bytes": 139865
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_round_lush.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_round_lush.png",
+      "sha256": "520fbfb384d1a78647977f2d437d2c447b6eb7dad79e0b81b9ec4be7a7224b87",
+      "bytes": 130404
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_round_lush.png",
+      "destination": "Assets/VegetationV2/Textures/v2_round_lush.png",
+      "sha256": "520fbfb384d1a78647977f2d437d2c447b6eb7dad79e0b81b9ec4be7a7224b87",
+      "bytes": 130404
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_tall_juniper.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_tall_juniper.png",
+      "sha256": "160050b023051132bbc780790545129a2675c6c7b45251e358fbc929789d0c9d",
+      "bytes": 170323
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_tall_juniper.png",
+      "destination": "Assets/VegetationV2/Textures/v2_tall_juniper.png",
+      "sha256": "160050b023051132bbc780790545129a2675c6c7b45251e358fbc929789d0c9d",
+      "bytes": 170323
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_thorn_dark.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Assets/StrategyMapEnv/Vegetation/Textures/v2_thorn_dark.png",
+      "sha256": "ccb59a93597b9991a33d5957c4bb292941dce760ae3b4365485b32d7c32aa38a",
+      "bytes": 181033
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Assets/StrategyMapEnv/Vegetation/Textures/v2_thorn_dark.png",
+      "destination": "Assets/VegetationV2/Textures/v2_thorn_dark.png",
+      "sha256": "ccb59a93597b9991a33d5957c4bb292941dce760ae3b4365485b32d7c32aa38a",
+      "bytes": 181033
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Preview/bushes_v2_gallery.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Preview/bushes_v2_gallery.png",
+      "sha256": "bd3dc433d0ef379cb6a293888811dc0482c43b32170e5594945b69ae930dfed9",
+      "bytes": 1991291
+    },
+    {
+      "source": "StrategyMapEnv_update3/UnityEnv/Preview/bushes_wind_preview.gif",
+      "destination": "ArtSource/StrategyEnv/Update3/Original/Preview/bushes_wind_preview.gif",
+      "sha256": "a6ee505eeeb0ce00e787b97be23b91fe41216c9bf92ce1b38905d96571ddadb3",
+      "bytes": 3066486
+    },
+    {
+      "source": "bushes_v2_gallery.png",
+      "destination": "ArtSource/StrategyEnv/Update3/Preview/bushes_v2_gallery.png",
+      "sha256": "dfd55185b163740125532d2eac52efb8e38f58952d64e5546399fb4feb406eca",
+      "bytes": 1997061
+    },
+    {
+      "source": "bushes_wind_preview.gif",
+      "destination": "ArtSource/StrategyEnv/Update3/Preview/bushes_wind_preview.gif",
+      "sha256": "eca9d2b4f833d9b8fa5e93ab28b4da9ab905824e17acdb38142210e633f8b363",
+      "bytes": 3072282
+    }
+  ],
+  "note": "Original sources preserved. URP shader adapted under a distinct name; preview clock added. Mesh import and terrain placement use the protected map editor."
+}

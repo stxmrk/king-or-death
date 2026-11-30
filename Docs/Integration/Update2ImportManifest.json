@@ -1,0 +1,143 @@
+{
+  "files": [
+    {
+      "source": "StrategyMapEnv_update2.zip",
+      "destination": "ArtSource/StrategyEnv/Update2/StrategyMapEnv_update2.zip",
+      "sha256": "8ef270c7bcb54d30774c612cb1f19ea01d844c13b89db254c5045e7f4bf5832b",
+      "bytes": 68259634
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/README.md",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/README.md",
+      "sha256": "3e28c74936abeba79ef4e6111c2ede9f7529e2f59b8ad2cf779a2673585c6d1e",
+      "bytes": 4318
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/grass_golden_lit.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/grass_golden_lit.png",
+      "sha256": "d4eb1590fe58787791f84bc77a7980c2be2b34e66ce20a305228049bd96bf271",
+      "bytes": 1981502
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/grass_green_rts_view.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/grass_green_rts_view.png",
+      "sha256": "840909074589dfb4a3801760f0eb8cd2b13c957f1afd0c4ae0dd911a9cd4cac1",
+      "bytes": 1665519
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/bush_gallery.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/bush_gallery.png",
+      "sha256": "066d9b57cdee7ed213bb890d833c9f3123c74c5af43b505f96db88e0b332a837",
+      "bytes": 1666477
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/leaf_and_grass_sprites.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/leaf_and_grass_sprites.png",
+      "sha256": "503572aad7603411ca4763685cdd9f0618d2fc179531a8e27581641d07d459c8",
+      "bytes": 914580
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/cobblestone_lit_1to1.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/cobblestone_lit_1to1.png",
+      "sha256": "5ecb9ce9cf0adfce8ba0f2153f43473b74a8fb657d5ae4003efb5089845e9f50",
+      "bytes": 2617953
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/grass_golden_rts_view.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/grass_golden_rts_view.png",
+      "sha256": "59e9212991e0e764f0c75fb07a4cb1ccce94665994ad5c10ce62ef4aef620db2",
+      "bytes": 1636905
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/vegetation_rts_view.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/vegetation_rts_view.png",
+      "sha256": "d568902318e7e95b64540ab111353067aa770dfcb6cefbbe3ac18a26e7d8b7dc",
+      "bytes": 2114843
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Preview/ground_lit.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Preview/ground_lit.png",
+      "sha256": "9b1fd2a0a60d5beca57958272f9be7c50ac070342202f381a5f14e677447175a",
+      "bytes": 4672564
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Editor/EnvBuilder.cs",
+      "destination": "ArtSource/StrategyEnv/Update2/Contents/UnityEnv/Assets/StrategyMapEnv/Editor/EnvBuilder.cs",
+      "sha256": "e2277d5491f5fd96db7931b4b5e130e277ca89959de9a2e1689996b5b2b629a1",
+      "bytes": 9023
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Cobblestone/cobblestone/cobblestone_mask.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Cobblestone/cobblestone/cobblestone_mask.png",
+      "sha256": "39ef6a594581dc935791014d266aed118d023bb6f002fc38fcdb27112328b9b8",
+      "bytes": 9171721
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Cobblestone/cobblestone/cobblestone_normal.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Cobblestone/cobblestone/cobblestone_normal.png",
+      "sha256": "bfc7905e040fa39514b39203c42627e557317012e0501814a95d5afe4c67d970",
+      "bytes": 10550542
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Cobblestone/cobblestone/cobblestone_albedo.jpg",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Cobblestone/cobblestone/cobblestone_albedo.jpg",
+      "sha256": "55e3b3d32b0ce92d592e537e52240d1843683e4b1d8276f2c84b4518b0157764",
+      "bytes": 3856097
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_golden/grass_golden_mask.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_golden/grass_golden_mask.png",
+      "sha256": "745cafae080757d515d6e415361cef4189abd1262ceba7a6066c6ef84bbab617",
+      "bytes": 6433150
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_golden/grass_golden_normal.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_golden/grass_golden_normal.png",
+      "sha256": "3cbdad25dd4bdc219eba225065d113a9cae2e164828209a7d4fa8224e82420ea",
+      "bytes": 5222856
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_golden/grass_golden_albedo.jpg",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_golden/grass_golden_albedo.jpg",
+      "sha256": "cd799675da0bfc563c0a976b25a09b4b21d17571c1aff7c72aeeaac4f259d6f9",
+      "bytes": 2003903
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_green_painted/grass_green_painted_mask.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_green_painted/grass_green_painted_mask.png",
+      "sha256": "f959ed4ec3427475eecad6764b1ace77f1e895aa0cac931f169bb1a3c3fa83bb",
+      "bytes": 6510973
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_green_painted/grass_green_painted_albedo.jpg",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_green_painted/grass_green_painted_albedo.jpg",
+      "sha256": "b2c759fd7592c7f8d7657ff93f2eca1ab1352b0d12c656b5f6f936ed4c53bf3d",
+      "bytes": 1940962
+    },
+    {
+      "source": "StrategyMapEnv_update2.zip!UnityEnv/Assets/StrategyMapEnv/Textures/Ground/grass_green_painted/grass_green_painted_normal.png",
+      "destination": "Assets/StrategyEnvUpdate2/Textures/Ground/grass_green_painted/grass_green_painted_normal.png",
+      "sha256": "141b79a99c1d5cc00dbcf35c0d13f376347efdff8e3d5bfbcde16c00b88522b5",
+      "bytes": 5299942
+    },
+    {
+      "source": "cobblestone_lit_1to1.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Preview/cobblestone_lit_1to1.png",
+      "sha256": "cd6065482134126c4691f04ca415b29cef38d88c7701d9b681d22733034ce3ea",
+      "bytes": 2623723
+    },
+    {
+      "source": "grass_golden_rts_view.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Preview/grass_golden_rts_view.png",
+      "sha256": "00700634ec5ee87567d65de9cc595ac77cff3a23d5478ca845ef87f80690d04d",
+      "bytes": 1642675
+    },
+    {
+      "source": "grass_green_rts_view.png",
+      "destination": "ArtSource/StrategyEnv/Update2/Preview/grass_green_rts_view.png",
+      "sha256": "fa10b64412720c40256329fd2c6f5d061d1c1c104f08f404f091d48fec90c375",
+      "bytes": 1671289
+    }
+  ],
+  "note": "Nine PBR maps imported as textures. PNG views are previews, not tiling textures. Archive contains no vegetation meshes despite generic README."
+}

@@ -1,0 +1,2 @@
+# Preserve supplied source bytes, including text files, for manifest verification.
+* -text

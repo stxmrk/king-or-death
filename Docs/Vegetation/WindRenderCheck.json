@@ -1,0 +1,10 @@
+{
+  "sourceFilesVerified": 70,
+  "staticWindTimesSeconds": [
+    0,
+    1.5
+  ],
+  "differentFilteredScanlineBytes": 410758,
+  "renderBytes": 4801000,
+  "gameplaySimulation": false
+}

@@ -1,0 +1,17 @@
+{
+  "file": "greenshift_rock_forge-0.2.1.zip",
+  "sha256": "f7fb4150d4e20420d61767a85279beeebb4f4e10d12acb41e11d2a4bf5f4a420",
+  "version": "0.2.1",
+  "license": "GPL-3.0-or-later",
+  "source": "User supplied archive; original remains on Desktop",
+  "vendorFiles": {
+    "baker.py": "d46d72550cf5b5d82eac34cc2d5b2795989bc38199581e7b903ccd0d75af3470",
+    "blender_manifest.toml": "3faf8f8303254d2bec039d8751f16d3fdc5c61c35e964145b567b90257de2e0c",
+    "checks.py": "1f067442c18cbfc5e7ab0c9f3a3740493a3e031a4510e9ca83fbe851a231abb2",
+    "exporter.py": "24a62d0136ab27a37101966966a237bb2ee6b86b7af8c3453e16ded64f74bd35",
+    "rockgen.py": "4fd26b3bcb0bc75d50373c398478c28e75c072b8d78bcd4c36789d94837446e2",
+    "shapes.py": "92a4143cd6bb5736f3a8001ca7833d7bde32ec070ae7e85c460b74ab8b3d8f5b",
+    "__init__.py": "888cf7a9cf610a7d30470e92e9f80e640230a9155a7ce94799abdb81cf07363c",
+    "unreal/import_rocks.py": "608b974a951a58eca82667e8594488b90759e792b27e46ca60a2a0581b903c18"
+  }
+}

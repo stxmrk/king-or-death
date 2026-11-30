@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "generator": "GREENSHIFT Rock Forge 0.2.1",
+  "config": {
+    "strata": 0.55,
+    "seed": 329,
+    "shape": "MIXED",
+    "resolution": 1024,
+    "output": "C:/Users/stima/Documents/Codex/KingOrDeath-Integration/Assets/RockForge/Generated/Starter",
+    "moss": 0.4,
+    "count": 6,
+    "sourceBlend": "C:/Users/stima/Documents/Codex/KingOrDeath-Integration/ArtSource/RockForge/Generated/Starter.blend",
+    "triangles": 2400,
+    "size": 3.5,
+    "palette": "GREY_BLUE"
+  },
+  "rocks": [
+    {
+      "name": "SM_RF_329_00",
+      "shape": "BOULDER",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        4.3277907371521,
+        2.684544801712036,
+        2.5640201568603516
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.61627197265625,
+          "std_rg": 0.0647059753537178,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.22807970643043518,
+          "mean": 0.32340866327285767,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.37669476866722107,
+          "mean": 0.5767494440078735,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    },
+    {
+      "name": "SM_RF_329_01",
+      "shape": "SLAB",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        0.7650582790374756,
+        0.6741304397583008,
+        2.362328052520752
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.5898780822753906,
+          "std_rg": 0.05187110975384712,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.23536963760852814,
+          "mean": 0.344550222158432,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.3694629967212677,
+          "mean": 0.592518150806427,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    },
+    {
+      "name": "SM_RF_329_02",
+      "shape": "FORMATION",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        5.176644325256348,
+        3.273709535598755,
+        2.679213285446167
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.6694622039794922,
+          "std_rg": 0.0938674807548523,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.21215106546878815,
+          "mean": 0.2818325459957123,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.3864024579524994,
+          "mean": 0.5558555126190186,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    },
+    {
+      "name": "SM_RF_329_03",
+      "shape": "BOULDER",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        3.5375263690948486,
+        2.9984359741210938,
+        1.7630537748336792
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.5247917175292969,
+          "std_rg": 0.06788571178913116,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.2336321473121643,
+          "mean": 0.2724513113498688,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.4013558626174927,
+          "mean": 0.5013656616210938,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    },
+    {
+      "name": "SM_RF_329_04",
+      "shape": "SLAB",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        1.1769129037857056,
+        0.9802759289741516,
+        2.4810631275177
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.6093330383300781,
+          "std_rg": 0.06554422527551651,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.2189129889011383,
+          "mean": 0.3677075207233429,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.3359683156013489,
+          "mean": 0.6503435969352722,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    },
+    {
+      "name": "SM_RF_329_05",
+      "shape": "FORMATION",
+      "triangles": [
+        2400,
+        1006,
+        288
+      ],
+      "size": [
+        3.9597220420837402,
+        4.458432197570801,
+        2.828733205795288
+      ],
+      "bake": {
+        "normal": {
+          "ok": true,
+          "non_flat_fraction": 0.6836490631103516,
+          "std_rg": 0.09554848819971085,
+          "finite": true
+        },
+        "base_color": {
+          "ok": true,
+          "std": 0.2050037533044815,
+          "mean": 0.2827545702457428,
+          "finite": true
+        },
+        "roughness": {
+          "ok": true,
+          "std": 0.38146498799324036,
+          "mean": 0.5670954585075378,
+          "finite": true
+        }
+      },
+      "normalConvention": "OpenGL",
+      "pivot": "base center",
+      "seed": 329,
+      "uv": 1,
+      "finite": true
+    }
+  ]
+}

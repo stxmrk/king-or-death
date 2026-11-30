@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "greenshift_rock_forge"
+version = "0.2.1"
+name = "GREENSHIFT Rock Forge"
+tagline = "Procedural rocks, baked PBR textures, FBX export and Unreal import"
+maintainer = "GREENSHIFT"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Write FBX, PNG textures and manifest into the Unreal project folder"

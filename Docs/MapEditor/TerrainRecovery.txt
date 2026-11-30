@@ -1,0 +1,2 @@
+Frontier: source 3369597 bytes, header 3369628. Reconstructed from original Height/Paint/PlantTrees into Assets/MapAuthoring/RecoveredTerrain/Frontier.asset; source unchanged. This is a procedural reconstruction, not a byte-exact recovery of potential hand edits.
+StoneFord: source 3373050 bytes, header 3373196. Reconstructed from original Height/Paint/PlantTrees into Assets/MapAuthoring/RecoveredTerrain/StoneFord.asset; source unchanged. This is a procedural reconstruction, not a byte-exact recovery of potential hand edits.

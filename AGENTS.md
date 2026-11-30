@@ -9,3 +9,7 @@ At the start of work, check `C:/Users/stima/Desktop/KingOrDeath/as_new`. Import 
 The original Desktop project remains unchanged; its full prior state is preserved in branch `backup/local-map01-2026-11-29`. Its in-progress merge is not the integration workspace. Do not run old workspace installation scripts.
 
 Use `Docs/Integration/GitHubBaseHashes.json` to verify that the original GitHub files remain unchanged. Old code under `ArtSource/LocalMap01/LegacyCode` is archival, not an implementation to copy over the current game systems.
+
+The user subsequently resumed environment work: the additive map editor lives in `Assets/MapAuthoring`, editable scenes in `Assets/UserMaps`, rocks in `Assets/RockForge`. No gameplay simulations are authorized. See `Docs/MapEditor/README.md`.
+
+The upstream Frontier/StoneFord binary TerrainData files are corrupt (declared size mismatch, forced text normalization in upstream .gitattributes). Keep those originals untouched. `TerrainRecovery` reconstructs separate assets using only the original Height/Paint/PlantTrees routines and binds them to editor copies and temporary build scenes. Never invoke the destructive upstream Build/Forge methods to fix this. Keep binary .asset overrides in new TerrainData directories.

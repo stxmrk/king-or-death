@@ -1,0 +1,23 @@
+v2_autumn_LOD0: 756 vertices, 1344 triangles, vertex AO/phase/flutter/sway retained.
+v2_autumn_LOD1: 164 vertices, 164 triangles, vertex AO/phase/flutter/sway retained.
+v2_berry_LOD0: 756 vertices, 1344 triangles, vertex AO/phase/flutter/sway retained.
+v2_berry_LOD1: 164 vertices, 164 triangles, vertex AO/phase/flutter/sway retained.
+v2_fern_LOD0: 192 vertices, 320 triangles, vertex AO/phase/flutter/sway retained.
+v2_fern_LOD1: 72 vertices, 108 triangles, vertex AO/phase/flutter/sway retained.
+v2_flower_pink_LOD0: 810 vertices, 1440 triangles, vertex AO/phase/flutter/sway retained.
+v2_flower_pink_LOD1: 164 vertices, 164 triangles, vertex AO/phase/flutter/sway retained.
+v2_flower_white_LOD0: 945 vertices, 1680 triangles, vertex AO/phase/flutter/sway retained.
+v2_flower_white_LOD1: 220 vertices, 220 triangles, vertex AO/phase/flutter/sway retained.
+v2_golden_twig_LOD0: 684 vertices, 1216 triangles, vertex AO/phase/flutter/sway retained.
+v2_golden_twig_LOD1: 152 vertices, 152 triangles, vertex AO/phase/flutter/sway retained.
+v2_low_olive_LOD0: 999 vertices, 1776 triangles, vertex AO/phase/flutter/sway retained.
+v2_low_olive_LOD1: 200 vertices, 200 triangles, vertex AO/phase/flutter/sway retained.
+v2_round_lush_LOD0: 1017 vertices, 1808 triangles, vertex AO/phase/flutter/sway retained.
+v2_round_lush_LOD1: 224 vertices, 224 triangles, vertex AO/phase/flutter/sway retained.
+v2_tall_juniper_LOD0: 864 vertices, 1536 triangles, vertex AO/phase/flutter/sway retained.
+v2_tall_juniper_LOD1: 172 vertices, 172 triangles, vertex AO/phase/flutter/sway retained.
+v2_thorn_dark_LOD0: 981 vertices, 1744 triangles, vertex AO/phase/flutter/sway retained.
+v2_thorn_dark_LOD1: 224 vertices, 224 triangles, vertex AO/phase/flutter/sway retained.
+Frontier: 360 bushes; water, roads, fields, slope, buildings, rocks and spacing filtered.
+StoneFord: 520 bushes; water, roads, fields, slope, buildings, rocks and spacing filtered.
+No Play Mode or gameplay simulations executed.

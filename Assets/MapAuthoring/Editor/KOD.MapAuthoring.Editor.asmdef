@@ -1,0 +1,1 @@
+{"name":"KOD.MapAuthoring.Editor","rootNamespace":"KingOrDeath.Mapping.Editor","references":["KOD.MapAuthoring","KingOrDeath","KingOrDeath.Editor","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.Universal.Runtime"],"includePlatforms":["Editor"],"autoReferenced":true}

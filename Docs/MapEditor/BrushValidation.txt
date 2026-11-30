@@ -1,0 +1,16 @@
+PASS Five layers simultaneously contribute at one point, including layer five
+PASS Stored splat weights normalized within RGBA8 quantization; max error 0,007843
+PASS Brush kernel normalizes before storage
+PASS Painting leaves pixels outside brush unchanged
+PASS Zero mixture is a no-op
+PASS Smoothing blends an existing hard boundary across terrain passes
+PASS Raise brush changes height
+PASS Sculpt leaves outside heights unchanged
+PASS Undo restores terrain stroke
+PASS Edge stroke clamps safely and independent TerrainData leaves source intact
+PASS Bounded Soft brush
+PASS Bounded Hard brush
+PASS Bounded Noise brush
+PASS Bounded Ridge brush
+PASS Bounded Square brush
+PASS Rotated square reaches corners beyond unrotated radius
