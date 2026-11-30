@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -313,6 +314,70 @@ namespace KingOrDeath.Mapping {
             p.Stroke();
         }
 
+        Vector2 Panel(Vector2 screen) => RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, UnityEngine.Screen.height - screen.y));
+
+        // Around the pointer: a 4 m grid (16 m lines brighter) and contour lines every 2 m of height (10 m brighter).
+        void DrawGrid(Painter2D p, Camera cam) {
+            var t = editor.terrain;
+            var size = editor.document.size;
+            var c = editor.CursorOnMap ? editor.Cursor : editor.FocusPoint;
+            const float reach = 64, step = 4, cell = 2;
+            Vector2 At(float x, float z) => RuntimePanelUtils.CameraTransformWorldToPanel(panel, new Vector3(x, t.SampleHeight(new Vector3(x, 0, z)) + .25f, z), cam);
+            float x0 = Mathf.Max(0, Mathf.Floor((c.x - reach) / step) * step), x1 = Mathf.Min(size.x, c.x + reach);
+            float z0 = Mathf.Max(0, Mathf.Floor((c.z - reach) / step) * step), z1 = Mathf.Min(size.z, c.z + reach);
+            foreach (bool major in new[] { false, true }) {
+                p.strokeColor = major ? new Color(1, 1, 1, .32f) : new Color(1, 1, 1, .12f);
+                p.lineWidth = major ? 1.4f : 1;
+                p.BeginPath();
+                for (float x = x0; x <= x1; x += step) {
+                    if ((Mathf.RoundToInt(x) % 16 == 0) != major) continue;
+                    p.MoveTo(At(x, z0));
+                    for (float z = z0 + step; z <= z1; z += step) p.LineTo(At(x, z));
+                }
+                for (float z = z0; z <= z1; z += step) {
+                    if ((Mathf.RoundToInt(z) % 16 == 0) != major) continue;
+                    p.MoveTo(At(x0, z));
+                    for (float x = x0 + step; x <= x1; x += step) p.LineTo(At(x, z));
+                }
+                p.Stroke();
+            }
+            // marching squares over a 2 m lattice
+            int n = Mathf.CeilToInt(reach * 2 / cell);
+            var h = new float[n + 1, n + 1];
+            float ox = c.x - reach, oz = c.z - reach;
+            for (int i = 0; i <= n; i++)
+                for (int j = 0; j <= n; j++) h[i, j] = t.SampleHeight(new Vector3(ox + i * cell, 0, oz + j * cell));
+            foreach (bool major in new[] { false, true }) {
+                p.strokeColor = major ? new Color(.95f, .82f, .5f, .75f) : new Color(.95f, .82f, .5f, .35f);
+                p.lineWidth = major ? 1.6f : 1;
+                p.BeginPath();
+                for (int i = 0; i < n; i++)
+                    for (int j = 0; j < n; j++) {
+                        float a = h[i, j], b = h[i + 1, j], cc = h[i + 1, j + 1], d = h[i, j + 1];
+                        float lo = Mathf.Min(Mathf.Min(a, b), Mathf.Min(cc, d)), hi = Mathf.Max(Mathf.Max(a, b), Mathf.Max(cc, d));
+                        for (float level = Mathf.Ceil(lo / 2) * 2; level <= hi; level += 2) {
+                            if ((Mathf.RoundToInt(level) % 10 == 0) != major) continue;
+                            var cross = new List<Vector2>(4);
+                            void Edge(float va, float vb, Vector2 pa, Vector2 pb) {
+                                if (va < level != vb < level) cross.Add(Vector2.Lerp(pa, pb, (level - va) / (vb - va)));
+                            }
+                            Vector2 A = new Vector2(i, j), B = new Vector2(i + 1, j), C = new Vector2(i + 1, j + 1), D = new Vector2(i, j + 1);
+                            Edge(a, b, A, B);
+                            Edge(b, cc, B, C);
+                            Edge(cc, d, C, D);
+                            Edge(d, a, D, A);
+                            for (int k = 0; k + 1 < cross.Count; k += 2) {
+                                var w0 = new Vector3(ox + cross[k].x * cell, level + .3f, oz + cross[k].y * cell);
+                                var w1 = new Vector3(ox + cross[k + 1].x * cell, level + .3f, oz + cross[k + 1].y * cell);
+                                p.MoveTo(RuntimePanelUtils.CameraTransformWorldToPanel(panel, w0, cam));
+                                p.LineTo(RuntimePanelUtils.CameraTransformWorldToPanel(panel, w1, cam));
+                            }
+                        }
+                    }
+                p.Stroke();
+            }
+        }
+
         // The path being laid: its smooth course, the clicked points and a dashed leg to the cursor.
         void DrawPath(Painter2D p, Camera cam) {
             var points = editor.PathPoints;
@@ -368,6 +433,7 @@ namespace KingOrDeath.Mapping {
                 var c = item.faction == Faction.Player ? new Color(.25f, .78f, .8f, .9f) : item.faction == Faction.Enemy ? new Color(.92f, .28f, .2f, .9f) : new Color(.75f, .75f, .7f, .8f);
                 Ring(p, cam, o.transform.position, item.unitKind == UnitKind.Wagon ? 1.8f : .9f, c, 2, 16);
             }
+            if (editor.ShowGrid) DrawGrid(p, cam);
             DrawPath(p, cam);
             for (int s = 0; s < 8; s++) {
                 var castle = editor.Castle(s);
@@ -376,11 +442,28 @@ namespace KingOrDeath.Mapping {
                 Ring(p, cam, castle.transform.position, 11, new Color(c.r, c.g, c.b, .9f), 3);
                 Ring(p, cam, castle.transform.position, 12.5f, new Color(0, 0, 0, .45f), 1.5f);
             }
-            foreach (var (o, color) in new[] { (editor.Selection, new Color(.95f, .8f, .45f, 1)), (editor.Hover, new Color(1, 1, 1, .55f)) }) {
-                if (!o || o == editor.Selection && color.a < 1) continue;
+            void Mark(RuntimeMapObject o, Color color) {
+                if (!o || cam.WorldToScreenPoint(o.transform.position).z <= 0) return;
                 var item = editor.catalog.Find(o.data.assetId);
                 float radius = Mathf.Max(1.2f, Mathf.Max(item.footprint.x, item.footprint.y) * o.transform.localScale.x * .6f);
-                Ring(p, cam, o.transform.position, radius, color, 2.4f);
+                Ring(p, cam, o.transform.position, radius, color, 2.4f, editor.Selected.Count > 60 ? 16 : 48);
+            }
+            foreach (var o in editor.Selected) Mark(o, new Color(.95f, .8f, .45f, 1));
+            if (editor.Hover && !editor.Selected.Contains(editor.Hover)) Mark(editor.Hover, new Color(1, 1, 1, .55f));
+            if (editor.Boxing) {
+                // the selection box, from where the drag began to the pointer
+                Vector2 a = Panel(editor.BoxFrom), b = Panel(Input.mousePosition);
+                p.fillColor = new Color(.95f, .8f, .45f, .08f);
+                p.strokeColor = new Color(.95f, .8f, .45f, .9f);
+                p.lineWidth = 1.5f;
+                p.BeginPath();
+                p.MoveTo(a);
+                p.LineTo(new Vector2(b.x, a.y));
+                p.LineTo(b);
+                p.LineTo(new Vector2(a.x, b.y));
+                p.ClosePath();
+                p.Fill();
+                p.Stroke();
             }
         }
     }
@@ -473,6 +556,30 @@ namespace KingOrDeath.Mapping {
         public RuntimeMapObject Hover => hover;
 
         public void FocusOnKeepZoom(Vector3 p) => focus = p;
+        public Vector3 FocusPoint => focus;
+
+        // The map's picture for "My maps": the minimap, rendered now, next to the .kodmap.
+        void SavePreview() {
+            try {
+                minimapDirty = true;
+                minimapAt = 0;
+                bool was = stroke;
+                stroke = false;
+                TickMinimap();
+                stroke = was;
+                var active = RenderTexture.active;
+                RenderTexture.active = minimapTexture;
+                var tex = new Texture2D(minimapTexture.width, minimapTexture.height, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, tex.width, tex.height), 0, 0);
+                tex.Apply();
+                RenderTexture.active = active;
+                var scaled = tex.EncodeToPNG();
+                Destroy(tex);
+                System.IO.File.WriteAllBytes(System.IO.Path.ChangeExtension(MapStorage.PathFor(MapStorage.Folder, document.id), ".png"), scaled);
+            } catch (System.Exception e) {
+                Debug.LogWarning("Map preview not saved: " + e.Message); // a map without a picture is still saved
+            }
+        }
 
         void MarkMinimap() => minimapDirty = true;
 

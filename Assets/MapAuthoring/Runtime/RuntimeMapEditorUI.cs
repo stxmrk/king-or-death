@@ -29,6 +29,22 @@ namespace KingOrDeath.Mapping {
         readonly Label[] castleLabels = new Label[8];
         string category = "all", search = "", panelKey;
         float toastUntil;
+        Button gridButton;
+        bool uiHidden;
+
+        public void ToggleGrid() {
+            showGrid = !showGrid;
+            gridButton?.EnableInClassList("ed-on", showGrid);
+            Toast(T(showGrid ? "ed.n.grid.on" : "ed.n.grid.off"));
+        }
+
+        // H: only the map (and the toast that says how to come back).
+        public void ToggleUI() {
+            uiHidden = !uiHidden;
+            foreach (var cls in new[] { "ed-top", "ed-rail", "ed-side", "ed-mini", "ed-status" })
+                root.Q(className: cls).style.display = uiHidden ? DisplayStyle.None : DisplayStyle.Flex;
+            if (uiHidden) Toast(T("ed.n.uihidden"));
+        }
 
         void BuildUI(PanelSettings panel) {
             ui = gameObject.AddComponent<UIDocument>();
@@ -110,6 +126,14 @@ namespace KingOrDeath.Mapping {
             var status = Div(root, "ed-status");
             statusHint = Text(status, "ed-status-hint", "");
             Div(status, "ed-grow");
+            gridButton = Btn(status, "ed-status-btn", ToggleGrid);
+            gridButton.Add(new EdIcon(Glyph.GridLines));
+            Text(gridButton, "ed-status-btn-text", T("ed.grid"));
+            Tip(gridButton, T("ed.grid.tip") + "  [Ctrl+G]");
+            var hide = Btn(status, "ed-status-btn", ToggleUI);
+            hide.Add(new EdIcon(Glyph.Eye));
+            Text(hide, "ed-status-btn-text", T("ed.hideui"));
+            Tip(hide, T("ed.hideui.tip") + "  [H]");
             statusInfo = Text(status, "ed-status-info", "");
             statusCoords = Text(status, "ed-status-coords", "");
             toast = Div(root, "ed-toast");
@@ -225,6 +249,7 @@ namespace KingOrDeath.Mapping {
         // ---------- refresh ----------
 
         public void Refresh() {
+            selected.RemoveAll(o => !o); // never keep a destroyed object picked
             RefreshChrome();
             string key = PanelKey();
             if (key == panelKey) return;
@@ -252,7 +277,7 @@ namespace KingOrDeath.Mapping {
             string castles = string.Join(",", Enumerable.Range(0, 8).Select(s => Castle(s) ? (int)Castle(s).data.occupant : -1));
             return string.Join("|", tool, brush.sculpt, lowerMode, brush.shape, Mathf.Round(brush.radius * 10), paintLayer, mixPaint, smoothPaint,
                 selectedItem, selectedUnit, squad, category, pathKind, pathPoints.Count, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
-                selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
+                selected.Count, selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
                 Mathf.Round(brush.targetHeight * 10), document.layerIds.Length, GameSettings.Language);
         }
 
@@ -560,31 +585,44 @@ namespace KingOrDeath.Mapping {
         }
 
         void SelectPanel() {
-            if (!selection) {
+            if (selected.Count == 0) {
                 Note(T("ed.note.select"));
-                KeyHints(body, "ЛКМ / LMB", "ed.k.select", "Drag", "ed.k.drag", "G", "ed.k.move", "Q / E", "ed.k.turn",
-                    "Ctrl+D", "ed.k.copy", "Del", "ed.k.delete", "F", "ed.k.focus", "Esc", "ed.k.deselect");
+                KeyHints(body, "ЛКМ / LMB", "ed.k.select", "Shift+LMB", "ed.k.add", "Drag", "ed.k.box", "Ctrl+A", "ed.k.all",
+                    "G", "ed.k.move", "Q / E", "ed.k.turn", "Ctrl+D", "ed.k.copy", "Ctrl+C / V", "ed.k.paste", "Del", "ed.k.delete", "Esc", "ed.k.deselect");
                 return;
             }
-            var item = catalog.Find(selection.data.assetId);
             var card = Div(body, "ed-card");
+            var item = catalog.Find(selection.data.assetId);
             var pic = new Image { image = Thumbnail(item), scaleMode = ScaleMode.ScaleToFit };
             pic.AddToClassList("ed-card-img");
             card.Add(pic);
             var info = Div(card, "ed-card-info");
-            Text(info, "ed-card-name", selection.data.castleSlot >= 0 ? T("ed.slot", selection.data.castleSlot + 1) : ItemName(item));
-            Text(info, "ed-card-meta", T("ed.cat." + item.category) + " · " + T("ed.status.at", selection.transform.position.x.ToString("0"), selection.transform.position.z.ToString("0"), selection.transform.position.y.ToString("0.0")));
+            if (selected.Count == 1) {
+                Text(info, "ed-card-name", selection.data.castleSlot >= 0 ? T("ed.slot", selection.data.castleSlot + 1) : ItemName(item));
+                var at = selection.transform.position;
+                Text(info, "ed-card-meta", T("ed.cat." + item.category) + " · " + T("ed.status.at", at.x.ToString("0"), at.z.ToString("0"), at.y.ToString("0.0")));
+            } else {
+                Text(info, "ed-card-name", T("ed.selected", selected.Count));
+                // what is in the group, most first
+                var kinds = selected.GroupBy(o => o.data.assetId).OrderByDescending(g => g.Count()).Take(4)
+                    .Select(g => ItemName(catalog.Find(g.Key)) + " ×" + g.Count());
+                Text(info, "ed-card-meta", string.Join(" · ", kinds));
+            }
             var actions = Div(body, "ed-actions");
             ActionButton(actions, Glyph.Move, "ed.a.move", "G", StartMove);
             ActionButton(actions, Glyph.RotateLeft, "ed.a.left", "Q", () => RotateSelection(-15));
             ActionButton(actions, Glyph.RotateRight, "ed.a.right", "E", () => RotateSelection(15));
-            if (selection.data.castleSlot < 0) ActionButton(actions, Glyph.Copy, "ed.a.copy", "Ctrl+D", DuplicateSelection);
-            ActionButton(actions, Glyph.Focus, "ed.a.focus", "F", () => FocusOn(selection.transform.position));
+            if (selected.Any(o => o.data.castleSlot < 0)) {
+                ActionButton(actions, Glyph.Copy, "ed.a.copy", "Ctrl+D", DuplicateSelection);
+                ActionButton(actions, Glyph.Grid, "ed.a.same", "", SelectSame);
+            }
+            ActionButton(actions, Glyph.Focus, "ed.a.focus", "F", () => FocusOn(SelectionCentre()));
             ActionButton(actions, Glyph.Delete, "ed.a.delete", "Del", DeleteSelection).AddToClassList("ed-action--danger");
-            if (selection.data.castleSlot < 0) {
+            if (selected.Any(o => o.data.castleSlot < 0)) {
                 var s = SliderRow("ed.s.scale", .2f, 3, selection.transform.localScale.x, ScaleSelection);
                 s.RegisterCallback<PointerDownEvent>(_ => Remember(), TrickleDown.TrickleDown);
             }
+            KeyHints(body, "Shift+LMB", "ed.k.add", "Drag", "ed.k.dragmove", "Ctrl+C / V", "ed.k.paste", "Esc", "ed.k.deselect");
         }
 
         Button ActionButton(VisualElement parent, Glyph glyph, string key, string hotkey, Action click) {
@@ -737,10 +775,17 @@ namespace KingOrDeath.Mapping {
                 try {
                     var map = MapStorage.Load(file, catalog);
                     var card = Div(list, "ed-mapcard");
+                    var preview = Div(card, "ed-mapcard-img");
+                    var png = Path.ChangeExtension(file, ".png");
+                    if (File.Exists(png)) {
+                        var tex = new Texture2D(2, 2);
+                        if (tex.LoadImage(File.ReadAllBytes(png))) preview.style.backgroundImage = tex;
+                    }
                     var info = Div(card, "ed-mapcard-info");
                     Text(info, "ed-mapcard-name", map.title);
                     int castles = map.objects.Count(o => o.castleSlot >= 0), bots = map.objects.Count(o => o.castleSlot >= 0 && o.occupant == CastleOccupant.Bot);
                     Text(info, "ed-mapcard-meta", T("ed.d.mapmeta", map.size.x, castles, bots, File.GetLastWriteTime(file).ToString("g")));
+                    if (!string.IsNullOrWhiteSpace(map.settings.description)) Text(info, "ed-mapcard-desc", map.settings.description);
                     Btn(card, "ed-btn ed-btn--small ed-btn--gold", () => {
                         try {
                             CloseDialog();
@@ -833,7 +878,8 @@ namespace KingOrDeath.Mapping {
             var row = Div(box, "ed-dialog-buttons");
             Btn(row, "ed-btn ed-btn--danger", () => {
                 File.Delete(path);
-                if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
+                foreach (var extra in new[] { path + ".bak", Path.ChangeExtension(path, ".png") })
+                    if (File.Exists(extra)) File.Delete(extra);
                 Toast(T("ed.n.mapdeleted", title));
                 ShowLibrary();
             }, T("ed.d.delete"));

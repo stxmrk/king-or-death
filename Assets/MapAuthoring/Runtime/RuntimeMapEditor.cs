@@ -26,9 +26,9 @@ namespace KingOrDeath.Mapping {
         int selectedItem = -1, selectedUnit = -1, paintLayer, slot, squad = 1;
         float yaw, scale = 1, spacing = 4, eraseRadius = 6;
         CastleOccupant occupant;
-        RuntimeMapObject selection, hover;
-        bool moving, dragging;
-        Vector3 dragFrom, moveOrigin;
+        RuntimeMapObject hover;
+        bool moving, dragging, showGrid;
+        Vector3 dragFrom;
 
         // camera
         Camera view;
@@ -54,6 +54,7 @@ namespace KingOrDeath.Mapping {
         public bool CanRedo => redo.Count > 0;
         public Camera View => view;
         public RuntimeMapObject Selection => selection;
+        public bool ShowGrid => showGrid;
         // the Objects and Units tools each keep their own pick
         public RuntimeMapCatalog.Item SelectedItem {
             get {
@@ -190,8 +191,10 @@ namespace KingOrDeath.Mapping {
 
         public void Apply(MapDocument map) {
             map.Validate(catalog); // before anything of the current map is replaced
-            selection = hover = null;
-            moving = dragging = false;
+            selected.Clear();
+            origins.Clear();
+            hover = null;
+            moving = dragging = boxing = false;
             if (terrain) {
                 var old = terrain.terrainData;
                 terrain.gameObject.SetActive(false);
@@ -273,7 +276,7 @@ namespace KingOrDeath.Mapping {
 
         void Remove(RuntimeMapObject o) {
             placed.Remove(o);
-            if (selection == o) selection = null;
+            selected.Remove(o);
             if (hover == o) hover = null;
             o.gameObject.SetActive(false);
             Destroy(o.gameObject);
@@ -372,12 +375,12 @@ namespace KingOrDeath.Mapping {
                 reason = T("ed.r.level");
                 return false;
             }
-            if (item.castle && castleOwner == CastleOccupant.Player && placed.Any(o => o != ignore && o.data.castleSlot >= 0 && o.data.castleSlot != castleSlot && o.data.occupant == CastleOccupant.Player)) {
+            if (item.castle && castleOwner == CastleOccupant.Player && placed.Any(o => o != ignore && !moveSet.Contains(o) && o.data.castleSlot >= 0 && o.data.castleSlot != castleSlot && o.data.occupant == CastleOccupant.Player)) {
                 reason = T("ed.r.oneplayer");
                 return false;
             }
             foreach (var other in placed) {
-                if (other == ignore || item.castle && other.data.castleSlot == castleSlot) continue;
+                if (other == ignore || moveSet.Contains(other) || item.castle && other.data.castleSlot == castleSlot) continue;
                 var old = catalog.Find(other.data.assetId);
                 float gap = item.building || old.building
                     ? (Mathf.Max(size.x, size.y) + Mathf.Max(old.footprint.x, old.footprint.y) * other.data.scale) * .5f
@@ -479,53 +482,6 @@ namespace KingOrDeath.Mapping {
             Refresh();
         }
 
-        public void DeleteSelection() {
-            if (!selection) return;
-            Remember();
-            Remove(selection);
-            Toast(T("ed.n.deleted"));
-            Refresh();
-        }
-
-        public void DuplicateSelection() {
-            if (!selection) return;
-            if (selection.data.castleSlot >= 0) {
-                Toast(T("ed.r.castlecopy"), true);
-                return;
-            }
-            Remember();
-            var data = JsonUtility.FromJson<MapObjectData>(JsonUtility.ToJson(selection.data));
-            data.instanceId = Guid.NewGuid().ToString("N");
-            data.position = selection.transform.position;
-            data.yaw = selection.transform.eulerAngles.y;
-            selection = Spawn(data);
-            StartMove();
-            Refresh();
-        }
-
-        public void StartMove() {
-            if (!selection) return;
-            moving = true;
-            moveOrigin = selection.transform.position;
-            Toast(T("ed.n.move"));
-        }
-
-        public void RotateSelection(float degrees) {
-            if (!selection) return;
-            Remember();
-            selection.transform.rotation = Quaternion.Euler(0, selection.transform.eulerAngles.y + degrees, 0);
-            selection.attachment.Snap();
-            MarkMinimap();
-            Refresh();
-        }
-
-        public void ScaleSelection(float value) {
-            if (!selection || selection.data.castleSlot >= 0) return;
-            selection.transform.localScale = Vector3.one * Mathf.Clamp(value, .2f, 3);
-            selection.attachment.Snap();
-            dirty = true;
-        }
-
         public void SetWater(float level, bool record) {
             if (record) Remember();
             document.waterLevel = Mathf.Clamp(level, 0, 120);
@@ -551,6 +507,7 @@ namespace KingOrDeath.Mapping {
             try {
                 EndChange();
                 MapStorage.Save(Capture(), catalog);
+                SavePreview();
                 dirty = false;
                 Toast(T("ed.n.saved", document.title));
                 Refresh();
@@ -623,15 +580,11 @@ namespace KingOrDeath.Mapping {
                 }
             }
             if (Input.GetKeyDown(KeyCode.Escape)) {
-                if (moving && selection) {
-                    selection.transform.position = moveOrigin;
-                    selection.attachment.Snap();
-                    moving = false;
+                if (moving) {
+                    CancelMove();
                     Toast(T("ed.n.movecancel"));
-                } else if (selection) {
-                    selection = null;
-                    Refresh();
-                } else SetTool(EditorTool.Select);
+                } else if (selected.Count > 0) ClearSelection();
+                else SetTool(EditorTool.Select);
             }
             if (ctrl) {
                 if (Input.GetKeyDown(KeyCode.Z)) History(false);
@@ -640,6 +593,10 @@ namespace KingOrDeath.Mapping {
                 if (Input.GetKeyDown(KeyCode.N)) ShowNew();
                 if (Input.GetKeyDown(KeyCode.O)) ShowLibrary();
                 if (Input.GetKeyDown(KeyCode.D)) DuplicateSelection();
+                if (Input.GetKeyDown(KeyCode.C)) CopySelection();
+                if (Input.GetKeyDown(KeyCode.V)) Paste();
+                if (Input.GetKeyDown(KeyCode.A)) SelectAll();
+                if (Input.GetKeyDown(KeyCode.G)) ToggleGrid();
                 return;
             }
             if (Input.GetKeyDown(KeyCode.F5)) TestMap();
@@ -666,7 +623,8 @@ namespace KingOrDeath.Mapping {
             }
             if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace) && tool != EditorTool.Paths) DeleteSelection();
             if (Input.GetKeyDown(KeyCode.G)) StartMove();
-            if (Input.GetKeyDown(KeyCode.F)) FocusOn(selection ? selection.transform.position : Castle(slot) ? Castle(slot).transform.position : focus);
+            if (Input.GetKeyDown(KeyCode.F)) FocusOn(selected.Count > 0 ? SelectionCentre() : Castle(slot) ? Castle(slot).transform.position : focus);
+            if (Input.GetKeyDown(KeyCode.H)) ToggleUI();
             if (Input.GetKeyDown(KeyCode.Home)) Frame();
         }
 
@@ -715,10 +673,9 @@ namespace KingOrDeath.Mapping {
 
         void Pointer(bool ctrl, bool shift) {
             bool down = Input.GetMouseButtonDown(0), held = Input.GetMouseButton(0);
-            hover = tool == EditorTool.Select && !moving ? Pick() : null;
-            if (moving && selection) {
-                selection.transform.position = hit;
-                selection.attachment.Snap();
+            hover = tool == EditorTool.Select && !moving && !boxing ? Pick() : null;
+            if (moving) {
+                FollowMove(hit);
                 if (down) CommitMove();
                 return;
             }
@@ -772,16 +729,19 @@ namespace KingOrDeath.Mapping {
                     break;
                 case EditorTool.Select:
                     if (down) {
-                        selection = hover;
-                        dragging = selection;
-                        dragFrom = hit;
-                        if (selection) moveOrigin = selection.transform.position;
+                        if (hover) {
+                            // click picks (Shift adds or drops); pressing on a picked one drags the whole group
+                            if (shift || !selected.Contains(hover)) Choose(hover, shift);
+                            dragging = selected.Contains(hover);
+                            dragFrom = hit;
+                            BeginMove(hit);
+                        } else {
+                            boxing = true;
+                            boxFrom = Input.mousePosition;
+                            if (!shift) selected.Clear();
+                        }
                         Refresh();
-                    } else if (dragging && held && selection && Vector3.Distance(dragFrom, hit) > .6f) {
-                        // drag to move; validated on release
-                        selection.transform.position = moveOrigin + (hit - dragFrom);
-                        selection.attachment.Snap();
-                    }
+                    } else if (dragging && held && Vector3.Distance(dragFrom, hit) > .6f) FollowMove(hit);
                     break;
                 case EditorTool.Erase:
                     if (down) BeginChange();
@@ -791,29 +751,11 @@ namespace KingOrDeath.Mapping {
         }
 
         void Release() {
-            if (dragging && selection && (selection.transform.position - moveOrigin).sqrMagnitude > .01f) CommitMove();
+            if (dragging && Moved) CommitMove();
+            else if (dragging) origins.Clear();
             dragging = false;
+            if (boxing) FinishBox(Input.mousePosition, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
             EndChange();
-        }
-
-        void CommitMove() {
-            var o = selection;
-            var target = o.transform.position;
-            o.transform.position = moveOrigin;
-            var item = catalog.Find(o.data.assetId);
-            if (!Placement(target, item, o.transform.eulerAngles.y, o.transform.localScale.x, o, o.data.castleSlot, o.data.occupant, out var reason)) {
-                o.attachment.Snap();
-                moving = dragging = false;
-                Toast(reason, true);
-                return;
-            }
-            Remember();
-            o.transform.position = target;
-            o.attachment.Snap();
-            moving = dragging = false;
-            MarkMinimap();
-            Toast(T("ed.n.moved"));
-            Refresh();
         }
 
         // One layer (World Editor style) or the five-layer mix.
@@ -888,14 +830,11 @@ namespace KingOrDeath.Mapping {
 
         public void SetTool(EditorTool next) {
             EndChange();
-            if (moving && selection) {
-                selection.transform.position = moveOrigin;
-                selection.attachment.Snap();
-            }
-            moving = dragging = false;
+            if (moving || dragging) CancelMove();
+            boxing = false;
             if (next != tool) pathPoints.Clear();
             tool = next;
-            if (tool != EditorTool.Select) selection = null;
+            if (tool != EditorTool.Select) selected.Clear();
             Refresh();
         }
 
