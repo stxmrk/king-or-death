@@ -1,0 +1,404 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46820429a84a5c14f837a52f2512d5dd, type: 3}
+  m_Name: RuntimeMapCatalog
+  m_EditorClassIdentifier: KOD.MapAuthoring::KingOrDeath.Mapping.RuntimeMapCatalog
+  items:
+  - id: 1d0ea6ccdf61f584ba988ad51f3cb107
+    title: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u044B\u0439 \u0437\u0430\u043C\u043E\u043A"
+    category: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u044B\u0435 \u0437\u0430\u043C\u043A\u0438"
+    prefab: {fileID: 6463876040584843704, guid: 90815e94cddea1d45a2fcff9bc5df1f5, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 14, y: 14}
+    building: 1
+    castle: 1
+  - id: 335402e6454eff84f90bdf86e9dd13ec
+    title: ashen_hall
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 8864646073831360272, guid: ebbc72e3807e04f4d9e80478afd45021, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 14, y: 14}
+    building: 1
+    castle: 0
+  - id: b49294eda4b36b94487a9d2a11964e6e
+    title: ashen_tower
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 6960276578416361168, guid: 2a6308789902a224d977e50d31124c9a, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 5, y: 5}
+    building: 1
+    castle: 0
+  - id: 27aaff6cd224fa846a367c4fa52c4f67
+    title: AshenTent
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 1646910657450765407, guid: c2393d76ae18a904491bb3b3ca22fc08, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 4.5, y: 4.5}
+    building: 1
+    castle: 0
+  - id: 2d4742cc7d407364a9b9ef3f49944b51
+    title: barracks
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 1529300836079466540, guid: a9cd2ebef451a3b418914060ffb5eb05, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 12, y: 9}
+    building: 1
+    castle: 0
+  - id: 556bd5e5db0cc0241a022c678a0fe8c6
+    title: Boulder
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 55357567207257635, guid: 10c3d70c72354584b8754c7f45013233, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 3, y: 3}
+    building: 1
+    castle: 0
+  - id: 727e5769eff19d5469b845bf6e41191a
+    title: Campfire
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 5840714186515869865, guid: dd22a3c35e7259f41bed59d59ca1d705, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 2, y: 2}
+    building: 1
+    castle: 0
+  - id: bc390d1d8f0159d40933e4603c3221fa
+    title: Crates
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 3791367142568757407, guid: 5230447648ab7544e9ba0fb46f1bb45d, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 2.6, y: 2.6}
+    building: 1
+    castle: 0
+  - id: c02afb469452d7043a8ccfaa67ab5a56
+    title: farm
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 30954144627174091, guid: 12b75f7c9c4b522499e1b2ca02300f8c, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 7, y: 7}
+    building: 1
+    castle: 0
+  - id: 64d7160958d92a048a88b6c0792ac895
+    title: Fence
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 7662240354368364288, guid: e4e6ac019ac638e46bad329a919b176c, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 5, y: 0.8}
+    building: 1
+    castle: 0
+  - id: ef2b7e9d6ba798943a5628de8eb444f9
+    title: Haystack
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 3595791475404577188, guid: 3b376778faad359448ea8f55622512e3, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 2.6, y: 2.6}
+    building: 1
+    castle: 0
+  - id: 240feacafdd6e2141aea6a1c6c85b3e8
+    title: house
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 1120485585715810212, guid: 0dea599cff9d19f41b2017c6cc8304cc, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 6, y: 6}
+    building: 1
+    castle: 0
+  - id: 07d4c9d123a52f742aaccde36e05a40a
+    title: KingStatue
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 4507942407009862472, guid: 0cf2d451ea79ddd4ebe55925491957e7, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 4, y: 4}
+    building: 1
+    castle: 0
+  - id: ac612f200a7484c4e97241ab173aa74a
+    title: LogPile
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 2060423043572625435, guid: b8f9b4cfd6e4a99479f11ef935342146, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 3, y: 2}
+    building: 1
+    castle: 0
+  - id: 0cf9c4912597539418f933d8679019ec
+    title: lumbermill
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 2566514210552591861, guid: a76c024b9bb7f2d44b36b2e253899d2e, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 7, y: 7}
+    building: 1
+    castle: 0
+  - id: 3b8adb03aa05da847a20abe0b860d8e6
+    title: Palisade
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 7974021353600897791, guid: d08620f425144de428bb6270f44d1a73, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 6, y: 1.4}
+    building: 1
+    castle: 0
+  - id: bf75e15bbb79c9b4f9d8e485c63f26fb
+    title: quarry
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 3897545769826649124, guid: 7d680314dbfb74f4393aaa2fefd00ca8, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 8, y: 8}
+    building: 1
+    castle: 0
+  - id: 1178ff8b82fed294982467bb53e4de30
+    title: RuinWall
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 292350563124168955, guid: edafcd595520e9f46a4128a10087e3b2, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 8, y: 3}
+    building: 1
+    castle: 0
+  - id: a1cd98b54d4d03643b1585b20261a2ad
+    title: StoneDeposit
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 3470010847613714992, guid: 1be9b10fb51479e46b830edcedae78f3, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 5, y: 5}
+    building: 1
+    castle: 0
+  - id: 411c0021e25bb4642b6c185adbc7991f
+    title: storehouse
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 4674834491339166385, guid: 05b503930d307b94b973f57874b79d0d, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 8, y: 8}
+    building: 1
+    castle: 0
+  - id: 71754976c0d87874c9de207e82ceb453
+    title: Tent
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 7410260783149334268, guid: fa2cba963fb80674ebd4dc1ad9168319, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 4.5, y: 4.5}
+    building: 1
+    castle: 0
+  - id: d0574acc0cbe5ab4392ae61a19dff2f2
+    title: tower
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 8126475975024543562, guid: 5855043a985645d4d8e4fa76ac2ac410, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 4, y: 4}
+    building: 1
+    castle: 0
+  - id: 41f3e810fed07f741a3d0bab9b67126a
+    title: Well
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 8755119683475475650, guid: 9c88e485a41a248439c33455c6d0c0fb, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 3, y: 3}
+    building: 1
+    castle: 0
+  - id: 8b8fbb9447f9eb148973dcfe6b48a3a8
+    title: WolfDen
+    category: "\u0417\u0434\u0430\u043D\u0438\u044F"
+    prefab: {fileID: 7494146700941659910, guid: 15e95fdc6201a694385d679f700262b5, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 8, y: 7}
+    building: 1
+    castle: 0
+  - id: f34f391dce61d3443a7d182078448f38
+    title: v2_autumn
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 537080454003877330, guid: 04c4358cfed08e341ad5e5f33aede8d2, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 81cbe30910549504890344da0a2a8d2b
+    title: v2_berry
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 8786403629019160252, guid: e8beeea44a516b84b92f99313b109f34, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: e94e62eeee1202b4586eb6d6a054d7eb
+    title: v2_fern
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 6433856493633438823, guid: 7ba5d641fa2016742a5c9c520ff09b38, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 28d86c1e27d0d8a4c904206aa4f2af6f
+    title: v2_flower_pink
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 5967461153806951546, guid: 9054b44e074c50145a9898c404829da7, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: b6483c8de6e57b34aae9342dcc05f541
+    title: v2_flower_white
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 4865163550040356462, guid: 11aca6c9e82de9a4db511c8e0e2a4978, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 71e024e788b8bdc4990e6765427f51f9
+    title: v2_golden_twig
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 1732877449597309620, guid: 1721d5ec2abb2b048b9689e9d91a4b00, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: cc83ab9f0eb2f9b4abcfecf92bfe3e93
+    title: v2_low_olive
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 2912635457641321351, guid: d6948e7dc11c5324fba33f6be63427db, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: f925eed5bcb4834419db875dcb8b6193
+    title: v2_round_lush
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 8447598212062149812, guid: 0393b7ad94eee6b48b9bdeeef1474b1e, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: ce434845fc19df04281aefcff05313f0
+    title: v2_tall_juniper
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 1174337994938668159, guid: a441c3aa74c00c04aabe33a2e8a481f2, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 53af1a1c5bbdbfb4c9bba97b28447f50
+    title: v2_thorn_dark
+    category: "\u041A\u0443\u0441\u0442\u044B"
+    prefab: {fileID: 8960687855871723320, guid: 5372b027a3fdf1642917a16e46942994, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 07d9686e3009067409bc27036bc08b0c
+    title: BerryBush
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 7577234147681868171, guid: 42cf61834afa509449bc7a4e969e53bd, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: aac2b561ef600a64db78d7fd31578b0f
+    title: DeadTree
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 6681064982201330165, guid: 4d66031b96fe3794394eff467c54c85e, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 96ebdfd8b2a83ed48ae1a5a65615eece
+    title: Oak
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 5468347970578006476, guid: 62c45aa34282e1644931e4e4ea4f6c08, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 8b1a074198e2dd345bde592490c54d4e
+    title: Outpost
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 8463329690019698237, guid: eecdf77d9d6f2fe4d973da36689482bb, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 988d56050925e1c4990f8930eabb39ff
+    title: Pine
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 5269552332468579439, guid: 5b1e1b7cad78a964ca8e6f859892f871, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 20b1d09ec9ccf0f4aa8975b3e2fe5a97
+    title: Signpost
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 2999035848881625770, guid: 5116658bf8cc95343963077bfd49c2d8, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 7a38f243e9da1554f8ad9b74f77290e0
+    title: Wheat
+    category: "\u041F\u0440\u0438\u0440\u043E\u0434\u0430"
+    prefab: {fileID: 356855406530979507, guid: 8ef65b7a618320c4dbdf66bbd84d4f63, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 45943c913a755964baf53c966d5a4eeb
+    title: SM_RF_329_00
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 962501960548829219, guid: 0ef02f4bc232a5348afc8e496f72256e, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 307556fbd69d9eb4b8c5fcb3a786adcc
+    title: SM_RF_329_01
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 3717424185538065358, guid: d4ed1271cd9100947a429b327102ef31, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 2c5a84e669fe04244842c0873e4514ee
+    title: SM_RF_329_02
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 603880988477996528, guid: eae048b8b0706934c9f0058d68062896, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 7eb015d06bc9002438b1c94f3766eada
+    title: SM_RF_329_03
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 2935391342386968292, guid: 8a1ddd4aef36b9e4f9ca94e2a3b1d55e, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: b1296882da21fa244a4dfc56a9c6bb31
+    title: SM_RF_329_04
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 4775548652044561546, guid: 3fe1c990685dc3a46959326a071290ab, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  - id: 574139f855c4f6d4aad5616e0ada3df9
+    title: SM_RF_329_05
+    category: "\u0421\u043A\u0430\u043B\u044B"
+    prefab: {fileID: 6663272756032099884, guid: 5cd077fe24c004a43afb12c15f8cebee, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.4, y: 1.4}
+    building: 0
+    castle: 0
+  layers:
+  - {fileID: 8574412962073106934, guid: bf37000286511a9449d72585169deea9, type: 2}
+  - {fileID: 8574412962073106934, guid: af87ca6c48241434ab4da245ada09714, type: 2}
+  - {fileID: 8574412962073106934, guid: d7d0fb2c1341b554fb4c66bc7e22edc6, type: 2}
+  - {fileID: 8574412962073106934, guid: 39af9a2c56d310644922b047460f1aaf, type: 2}
+  - {fileID: 8574412962073106934, guid: 388b777e218673740af6191fda6ebdbd, type: 2}
+  - {fileID: 8574412962073106934, guid: e250fb248c616fb46a56da9525be77b8, type: 2}
+  - {fileID: 8574412962073106934, guid: f3df44f7df0fd7149921ca11d10d9da0, type: 2}
+  - {fileID: 8574412962073106934, guid: ee4c4e3d72096804fb11d70072483a26, type: 2}
+  - {fileID: 8574412962073106934, guid: 1cc669445c471f54785149409c356990, type: 2}
+  - {fileID: 8574412962073106934, guid: 9e763aab7c1322f4ab0a33aa9a3e194f, type: 2}
+  - {fileID: 8574412962073106934, guid: 7b71ad6357ab4864bba61d2ed8322fad, type: 2}
+  terrainMaterial: {fileID: 2100000, guid: dac0ac98ac7eb6d47806917086fac6c5, type: 2}

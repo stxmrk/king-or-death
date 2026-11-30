@@ -1,0 +1,14 @@
+PASS Runtime palette exists
+PASS Editor prefabs have no gameplay scripts
+PASS Height and five-layer mixtures round-trip exactly
+PASS Castle slots and player/bot ownership survive reload
+PASS Atomic overwrite and previous revision backup
+PASS Duplicate castle slots rejected
+PASS Duplicate human player rejected
+PASS Truncated files rejected
+PASS Attachment uses translated terrain origin
+PASS Raised ground lifts the entire castle foundation without tilting
+PASS Lowered ground lowers the castle
+PASS Decorative root keeps intentional burial offset
+No gameplay simulation or performance scenario executed.
+PASS workshop sculpt callback + Undo/Redo move castle and terrain together; user heightmap unchanged.

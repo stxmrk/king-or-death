@@ -163,7 +163,7 @@ namespace KingOrDeath.Mapping.Editor {
                 if(!MapFiles.Editable(terrain)){status="Сначала создайте копию на вкладке «Карта»";Repaint();e.Use();return;}
                 if(e.control&&tab==0){brush.targetHeight=hit.y;Repaint();e.Use();return;}
                 Undo.IncrementCurrentGroup();undoGroup=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("Map brush stroke");stroke=true;lastStamp=hit;GUIUtility.hotControl=control;
-                if(tab<2){Undo.RegisterCompleteObjectUndo(terrain.terrainData,"Terrain stroke");if(tab==0)brush.Sculpt(terrain,hit,.05f,lower);else brush.Paint(terrain,hit,.05f,smoothBlend||lower);}
+                if(tab<2){if(tab==0)TerrainAttachmentEditor.Prepare(terrain);Undo.RegisterCompleteObjectUndo(terrain.terrainData,"Terrain stroke");if(tab==0)brush.Sculpt(terrain,hit,.05f,lower);else brush.Paint(terrain,hit,.05f,smoothBlend||lower);}
                 else PlaceOrErase();e.Use();
             }
             if(e.type==EventType.MouseDrag&&stroke&&e.button==0){if(tab==2&&Vector3.Distance(lastStamp,hit)>scatterSpacing){PlaceOrErase();lastStamp=hit;}e.Use();}

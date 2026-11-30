@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-namespace KingOrDeath.Mapping.Editor {
+namespace KingOrDeath.Mapping {
     public enum BrushShape { Soft,Hard,Noise,Ridge,Square }
     public enum SculptMode { Raise,Smooth,Flatten,Noise,Terrace }
     [Serializable] public class MapBrush {

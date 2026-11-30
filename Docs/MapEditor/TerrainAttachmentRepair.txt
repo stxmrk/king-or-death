@@ -1,0 +1,1 @@
+Bound authored roots: 550; previously 550. User heightmap preserved; only object roots and attachment components changed.
