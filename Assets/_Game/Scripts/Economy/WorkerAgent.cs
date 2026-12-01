@@ -176,10 +176,13 @@ namespace KingOrDeath
                 if (Vector3.Distance(transform.position, store.Dock) < 3)
                 {
                     store.Add(cargo, carried);
-                    GameSession.I.stats.harvested += carried;
+                    if (unit.faction == Faction.Player)
+                    {
+                        GameSession.I.stats.harvested += carried;
+                        GameSession.I.Mark("harvest");
+                    }
                     carried = 0;
                     delivering = false;
-                    GameSession.I.Mark("harvest");
                     unit.Motor.Go(node.transform.position);
                 }
             }
@@ -220,7 +223,8 @@ namespace KingOrDeath
             if (Vector3.Distance(transform.position, store.Dock) < 3)
             {
                 store.Add(cargo, carried);
-                GameSession.I.stats.harvested += carried;
+                if (unit.faction == Faction.Player)
+                    GameSession.I.stats.harvested += carried;
                 carried = 0;
                 state = "ws.Exhausted";
                 return;

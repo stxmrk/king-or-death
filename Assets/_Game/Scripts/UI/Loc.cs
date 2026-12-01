@@ -202,6 +202,7 @@ namespace KingOrDeath
             ["ws.Building"] = new[] { "Building", "Строит" },
             ["name.Crown archer"] = new[] { "Crown archer", "Лучник Короны" },
             ["name.Ashen archer"] = new[] { "Ashen archer", "Пепельный лучник" },
+            ["name.Ashen worker"] = new[] { "Ashen worker", "Пепельный работник" },
             ["name.Stone Ford"] = new[] { "Stone Ford", "Каменный брод" },
 
             // The Stone Ford (Story beats: obj.<key>, obj.<key>.hint)

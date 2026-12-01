@@ -49,6 +49,15 @@ MonoBehaviour:
     stone: 0
     food: 0
     seconds: 20
+  - kind: 1
+    faction: 2
+    prefab: {fileID: 3597487613537921476, guid: dc640042f14f64043b96cea5d16b6a5c, type: 3}
+    title: Ashen worker
+    icon: unit_ashen
+    wood: 0
+    stone: 0
+    food: 50
+    seconds: 10
   - kind: 0
     faction: 2
     prefab: {fileID: 4239525319078689149, guid: ff519c5c3bb5a934d8ab46e80becfd80, type: 3}

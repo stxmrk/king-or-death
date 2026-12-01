@@ -90,22 +90,25 @@ namespace KingOrDeath.Mapping {
                     session.keep = store;
                     if (fresh && st.troops) Troops(keep.transform, map);
                 } else {
+                    // a bot: an Ashen town round its hall, run by a BotBrain on the same scenario numbers
                     var hall = Instantiate(catalog.enemyCastle, s.position, Quaternion.Euler(0, s.yaw, 0), world);
-                    var camp = hall.AddComponent<WarCamp>();
-                    var gate = new GameObject("Gate").transform;
-                    gate.SetParent(hall.transform);
-                    var toward = home - s.position;
-                    toward.y = 0;
-                    gate.position = Level.Ground(s.position + (toward.sqrMagnitude > 1 ? toward.normalized : Vector3.back) * 15);
-                    camp.gate = gate;
-                    // the first raid comes at raidStart; 0: the camp only guards
-                    camp.autoStart = st.raidStart;
-                    camp.firstDelay = 1;
-                    camp.interval = st.raidInterval;
-                    camp.firstSize = st.raidSize;
-                    camp.growth = st.raidGrowth;
-                    camp.guards = st.guards;
-                    halls.Add(hall.GetComponent<Building>());
+                    var hallBuilding = hall.GetComponent<Building>();
+                    var store = hall.AddComponent<ResourceStore>();
+                    store.title = "Ashen town " + (s.castleSlot + 1); // saves find stores by title
+                    store.owner = Faction.Enemy;
+                    store.radius = 36;
+                    store.dockingDistance = hallBuilding.footprint.y / 2 + 1.5f;
+                    store.wood = st.wood;
+                    store.stone = st.stone;
+                    store.food = st.food;
+                    var brain = hall.AddComponent<BotBrain>();
+                    brain.firstAttack = st.raidStart;
+                    brain.interval = st.raidInterval;
+                    brain.attackSize = st.raidSize;
+                    brain.growth = st.raidGrowth;
+                    brain.maxWorkers = st.difficulty == 0 ? 6 : st.difficulty == 2 ? 12 : 9;
+                    if (fresh) Garrison(hall.transform, st.guards, map);
+                    halls.Add(hallBuilding);
                 }
             }
 
@@ -135,6 +138,20 @@ namespace KingOrDeath.Mapping {
             story.hostKey = "hud.host.camps";
             string key = war ? Conquer : Sandbox;
             story.beats = new[] { new Story.Beat { key = key, goal = Story.Goal.Milestone, target = key } };
+        }
+
+        // A bot's start: four workers at the hall and its guard (every third an archer) in a ring before it.
+        static void Garrison(Transform hall, int guards, MapDocument map) {
+            Vector3 Clamp(Vector3 p) => new Vector3(Mathf.Clamp(p.x, 2, map.size.x - 2), 0, Mathf.Clamp(p.z, 2, map.size.z - 2));
+            var front = hall.position + hall.rotation * Vector3.back * 12;
+            for (int i = 0; i < 4; i++)
+                WorldBuilder.SpawnUnit(UnitKind.Worker, Faction.Enemy, Clamp(front + hall.rotation * Vector3.right * (-3 + i * 2)), UnitCatalog.I.Find(UnitKind.Worker, Faction.Enemy).title);
+            for (int i = 0; i < guards; i++) {
+                var kind = i % 3 == 2 ? UnitKind.Archer : UnitKind.Swordsman;
+                var p = Clamp(hall.position + Quaternion.Euler(0, i * 360f / Mathf.Max(1, guards), 0) * Vector3.forward * 14);
+                var u = WorldBuilder.SpawnUnit(kind, Faction.Enemy, p, UnitCatalog.I.Find(kind, Faction.Enemy).title);
+                u.GetComponent<CombatAgent>().rally = Level.Ground(p);
+            }
         }
 
         // The player's start: five workers before the keep, four swordsmen and two archers beside them.

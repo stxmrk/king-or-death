@@ -4,14 +4,14 @@ namespace KingOrDeath
 {
     public class TerritorySystem : MonoBehaviour
     {
-        public static ResourceStore At(Vector3 position, float margin = 0)
+        public static ResourceStore At(Vector3 position, float margin = 0, Faction owner = Faction.Player)
         {
             ResourceStore best = null;
             float d = float.MaxValue;
             foreach (var s in FindObjectsByType<ResourceStore>())
             {
                 float dist = Vector3.Distance(s.transform.position, position);
-                if (s.owner == Faction.Player && s.isActiveAndEnabled && dist + margin <= s.radius && dist < d)
+                if (s.owner == owner && s.isActiveAndEnabled && dist + margin <= s.radius && dist < d)
                 {
                     best = s;
                     d = dist;
@@ -22,12 +22,12 @@ namespace KingOrDeath
 
         public static bool Valid(Vector3 p, out ResourceStore store, out string reason) => Valid(p, null, out store, out reason);
 
-        // Can def go at p: inside our territory, on dry, even, open ground clear of buildings and deposits, and
+        // Can def go at p: inside the owner's territory, on dry, even, open ground clear of buildings and deposits, and
         // affordable. Without a def it is the tutorial's 6 x 6 house for 50 wood and 20 stone.
-        public static bool Valid(Vector3 p, BuildingDef def, out ResourceStore store, out string reason)
+        public static bool Valid(Vector3 p, BuildingDef def, out ResourceStore store, out string reason, Faction owner = Faction.Player)
         {
             var size = def ? def.footprint : new Vector2(6, 6);
-            store = At(p, 4);
+            store = At(p, 4, owner);
             reason = Loc.T("pl.outside");
             if (!store)
                 return false;

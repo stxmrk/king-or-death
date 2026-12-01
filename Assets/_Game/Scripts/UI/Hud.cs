@@ -1190,7 +1190,7 @@ namespace KingOrDeath
             scentLabel.text = Loc.T("hud.scent") + " " + ecology.scent.ToString("0.0") + " / " + threshold.ToString("0.0");
             int host = 0;
             foreach (var u in Unit.All)
-                host += u.faction == Faction.Enemy ? 1 : 0;
+                host += u.faction == Faction.Enemy && u.Soldier ? 1 : 0; // a bot's workers are not the host
             hostThreat.EnableInClassList("threat--active", host > 0);
             hostLabel.text = string.Format(Loc.T("hud.host"), host);
             hostDetail.text = Loc.T(host == 0 ? "hud.host.none" : session.raidCalled ? "hud.host.raid" : session.story ? session.story.hostKey : "hud.host.bridge");

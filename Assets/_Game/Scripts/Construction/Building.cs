@@ -28,6 +28,7 @@ namespace KingOrDeath
         public float trainTimer,
             produceTimer;
         float nextShot;
+        bool tinted;
         Transform model;
         Vector3 modelScale;
 
@@ -90,6 +91,15 @@ namespace KingOrDeath
             var store = GetComponent<ResourceStore>();
             if (store)
                 store.enabled = Finished;
+            // a bot's town is built from the Crown kit: an ash-red cast tells it apart
+            if (!tinted && model && owner == Faction.Enemy && def && !def.id.StartsWith("ashen"))
+            {
+                tinted = true;
+                var block = new MaterialPropertyBlock();
+                block.SetColor("_BaseColor", new Color(1, .5f, .42f));
+                foreach (var r in model.GetComponentsInChildren<Renderer>())
+                    r.SetPropertyBlock(block);
+            }
         }
 
         // A fresh foundation: barely out of the ground, a tenth of its health.
@@ -105,18 +115,24 @@ namespace KingOrDeath
         {
             if (Finished || !def || !Alive)
                 return;
+            float before = progress;
             progress = Mathf.Min(1, progress + dt / Mathf.Max(.1f, def.buildSeconds));
-            health = Mathf.Min(def.health, health + def.health * .9f * dt / Mathf.Max(.1f, def.buildSeconds));
+            // the site starts at 2% and a tenth of its health: the other nine tenths come over the remaining 98%
+            health = Mathf.Min(def.health, health + def.health * .9f * (progress - before) / .98f);
+            if (Finished && health > def.health - 1)
+                health = def.health; // float dust would keep a bar over a sound building
             Show();
             if (!Finished)
                 return;
+            if (def.territory > 0 || def.housing > 0)
+                NavGrid.I.Rebuild();
+            if (owner != Faction.Player)
+                return; // a bot's town grows quietly
             var g = GameSession.I;
             UiAudio.Play("sting_build");
             g.stats.built++;
             g.Mark("build");
             g.Notify(Loc.F("n.bld.done", Loc.T("bld." + def.id)), false, transform.position);
-            if (def.territory > 0 || def.housing > 0)
-                NavGrid.I.Rebuild();
         }
 
         public void Damage(float value)
@@ -143,7 +159,10 @@ namespace KingOrDeath
             {
                 model.localScale = new Vector3(modelScale.x * 1.05f, modelScale.y * .18f, modelScale.z * 1.05f);
                 foreach (var r in model.GetComponentsInChildren<Renderer>())
+                {
+                    r.SetPropertyBlock(null); // the ash tint would hide the rubble colour
                     r.material.color = new Color(.25f, .23f, .22f);
+                }
             }
             var store = GetComponent<ResourceStore>();
             if (store)
@@ -214,9 +233,11 @@ namespace KingOrDeath
                     {
                         var u = WorldBuilder.SpawnUnit(kind, owner, Exit, entry.title);
                         u.Move(Exit + transform.rotation * Vector3.back * 3 + new Vector3(UnityEngine.Random.Range(-2f, 2f), 0, 0));
-                        GameSession.I.stats.recruited++;
                         if (owner == Faction.Player)
+                        {
+                            GameSession.I.stats.recruited++;
                             GameSession.I.Notify(Loc.F("n.trained", Loc.Name(entry.title)), false, Exit);
+                        }
                     }
                 }
             }
@@ -230,7 +251,8 @@ namespace KingOrDeath
                     if (store)
                     {
                         store.Add(def.produces, def.produceAmount);
-                        GameSession.I.stats.harvested += def.produceAmount;
+                        if (owner == Faction.Player)
+                            GameSession.I.stats.harvested += def.produceAmount;
                     }
                 }
             }

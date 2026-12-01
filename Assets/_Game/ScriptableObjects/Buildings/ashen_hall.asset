@@ -22,7 +22,7 @@ MonoBehaviour:
   food: 0
   buildSeconds: 60
   health: 2200
-  housing: 0
+  housing: 15
   territory: 0
   onlyOne: 0
   accepts: 0

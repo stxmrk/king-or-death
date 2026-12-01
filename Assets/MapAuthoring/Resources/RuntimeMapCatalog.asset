@@ -650,6 +650,19 @@ MonoBehaviour:
     unit: 1
     unitKind: 0
     faction: 2
+  - id: dc640042f14f64043b96cea5d16b6a5c
+    title: Ashen_Worker
+    category: units
+    prefab: {fileID: 5942459371682139274, guid: 748e9c3676e12814ea8fbb5d6b3d9497, type: 3}
+    source: {fileID: 3597487613537921476, guid: dc640042f14f64043b96cea5d16b6a5c, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.2, y: 1.2}
+    building: 0
+    castle: 0
+    tree: 0
+    unit: 1
+    unitKind: 1
+    faction: 2
   - id: 953549ef5c7e2ce459876607049380d9
     title: Crown_Archer
     category: units

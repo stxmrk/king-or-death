@@ -59,7 +59,7 @@ namespace KingOrDeath.Editor
                 d.damage = 12;
                 d.interval = 1.5f;
             });
-            BuildingKit("ashen_hall", "ashen_hall", new Vector2(14, 14), 0, 0, 0, 60, 2200, 0, 0, KeyCode.None);
+            BuildingKit("ashen_hall", "ashen_hall", new Vector2(14, 14), 0, 0, 0, 60, 2200, 15, 0, KeyCode.None);
             BuildingKit("ashen_tower", "ashen_tower", new Vector2(5, 5), 0, 0, 0, 30, 800, 0, 0, KeyCode.None, d =>
             {
                 d.range = 12;
@@ -87,6 +87,7 @@ namespace KingOrDeath.Editor
             Entry(UnitKind.Swordsman, Faction.Player, UnitKit("Crown_Swordsman", "swordsman", UnitKind.Swordsman, Faction.Player, "Crown swordsman", 1.95f, Color.white), "Crown swordsman", "unit_swordsman", 20, 40, 15);
             Entry(UnitKind.Archer, Faction.Player, UnitKit("Crown_Archer", "archer", UnitKind.Archer, Faction.Player, "Crown archer", 1.95f, Color.white), "Crown archer", "unit_archer", 40, 30, 15);
             Entry(UnitKind.Wagon, Faction.Player, UnitKit("Crown_Wagon", "wagon", UnitKind.Wagon, Faction.Player, "Crown caravan", 2.6f, Color.white), "Crown caravan", "unit_wagon", 80, 0, 20);
+            Entry(UnitKind.Worker, Faction.Enemy, UnitKit("Ashen_Worker", "worker", UnitKind.Worker, Faction.Enemy, "Ashen worker", 1.8f, new Color(.62f, .42f, .38f)), "Ashen worker", "unit_ashen", 0, 50, 10);
             Entry(UnitKind.Swordsman, Faction.Enemy, UnitKit("Ashen_Raider", "ashen_raider", UnitKind.Swordsman, Faction.Enemy, "Ashen raider", 2.05f, Color.white), "Ashen raider", "unit_ashen", 0, 0, 15);
             Entry(UnitKind.Archer, Faction.Enemy, UnitKit("Ashen_Archer", "archer", UnitKind.Archer, Faction.Enemy, "Ashen archer", 1.95f, new Color(.62f, .42f, .38f)), "Ashen archer", "unit_ashen", 0, 0, 15);
             Entry(UnitKind.Wolf, Faction.Wildlife, UnitKit("Wolf", "wolf", UnitKind.Wolf, Faction.Wildlife, "Greyfang wolf", 1.2f, Color.white), "Greyfang wolf", "unit_wolf", 0, 0, 10);
