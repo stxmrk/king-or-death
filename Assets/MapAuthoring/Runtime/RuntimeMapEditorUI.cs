@@ -17,6 +17,7 @@ namespace KingOrDeath.Mapping {
         static readonly (EditorTool tool, Glyph glyph)[] Tools = {
             (EditorTool.Terrain, Glyph.Terrain), (EditorTool.Paint, Glyph.Paint), (EditorTool.Paths, Glyph.Road), (EditorTool.Objects, Glyph.Objects),
             (EditorTool.Units, Glyph.Units), (EditorTool.Players, Glyph.Players), (EditorTool.Water, Glyph.Water), (EditorTool.Select, Glyph.Select), (EditorTool.Erase, Glyph.Erase),
+            (EditorTool.Regions, Glyph.Region),
         };
 
         UIDocument ui;
@@ -93,6 +94,7 @@ namespace KingOrDeath.Mapping {
             redoButton = ToolbarButton(top, Glyph.Redo, "ed.tb.redo", "Ctrl+Y", () => History(true));
             Div(top, "ed-sep");
             ToolbarButton(top, Glyph.Scenario, "ed.tb.scenario", "", ShowScenario);
+            ToolbarButton(top, Glyph.Trigger, "ed.tb.triggers", "", ShowTriggers);
             ToolbarButton(top, Glyph.Play, "ed.tb.test", "F5", TestMap).AddToClassList("ed-tb--gold");
             ToolbarButton(top, Glyph.Exit, "ed.tb.exit", "", () => Guard(Exit));
 
@@ -103,8 +105,8 @@ namespace KingOrDeath.Mapping {
                 var b = Btn(rail, "ed-tool", () => SetTool(t));
                 b.Add(new EdIcon(glyph) { name = "icon" });
                 Text(b, "ed-tool-name", T("ed.tool." + t.ToString().ToLowerInvariant()));
-                Text(b, "ed-key", (i + 1).ToString());
-                Tip(b, T("ed.tool." + t.ToString().ToLowerInvariant() + ".tip") + "  [" + (i + 1) + "]");
+                Text(b, "ed-key", ((i + 1) % 10).ToString());
+                Tip(b, T("ed.tool." + t.ToString().ToLowerInvariant() + ".tip") + "  [" + (i + 1) % 10 + "]");
                 railButtons[t] = b;
             }
 
@@ -268,6 +270,7 @@ namespace KingOrDeath.Mapping {
                 case EditorTool.Water: WaterPanel(); break;
                 case EditorTool.Select: SelectPanel(); break;
                 case EditorTool.Erase: ErasePanel(); break;
+                case EditorTool.Regions: RegionsPanel(); break;
             }
             body.schedule.Execute(() => body.scrollOffset = new Vector2(0, scroll));
         }
@@ -276,7 +279,7 @@ namespace KingOrDeath.Mapping {
         string PanelKey() {
             string castles = string.Join(",", Enumerable.Range(0, 8).Select(s => Castle(s) ? (int)Castle(s).data.occupant : -1));
             return string.Join("|", tool, brush.sculpt, lowerMode, brush.shape, Mathf.Round(brush.radius * 10), paintLayer, mixPaint, smoothPaint,
-                selectedItem, selectedUnit, squad, category, pathKind, pathPoints.Count, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
+                selectedItem, selectedUnit, squad, category, pathKind, pathPoints.Count, document.script.regions.Length, region?.id, randomYaw, randomScale, scatter, Mathf.Round(yaw), Mathf.Round(scale * 100), slot, occupant, castles,
                 selected.Count, selection ? selection.data.instanceId : "", natureOnlyErase, Mathf.Round(eraseRadius * 10), Mathf.Round(document.waterLevel * 10),
                 Mathf.Round(brush.targetHeight * 10), document.layerIds.Length, GameSettings.Language);
         }
@@ -296,6 +299,7 @@ namespace KingOrDeath.Mapping {
             int castles = placed.Count(o => o.data.castleSlot >= 0);
             statusInfo.text = T("ed.status.info", placed.Count, castles);
             statusCoords.text = hasHit ? T("ed.status.at", hit.x.ToString("0"), hit.z.ToString("0"), hit.y.ToString("0.0")) : "";
+            UpdateRegionLabels();
             bool showToast = Time.unscaledTime < toastUntil;
             toast.EnableInClassList("ed-toast--on", showToast);
             // castle numbers over their start rings

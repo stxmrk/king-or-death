@@ -30,6 +30,7 @@ namespace KingOrDeath
         const float Home = 40,
             Think = 1.5f;
 
+        bool forced;
         Building hall,
             site;
         ResourceStore store;
@@ -282,13 +283,19 @@ namespace KingOrDeath
             }
         }
 
+        // A map trigger: the whole home army marches at the next think, whatever the timer or its size.
+        public void AttackNow() => forced = true;
+
         void Attack(List<Unit> army, Unit intruder)
         {
             var g = GameSession.I;
-            if (firstAttack <= 0 || intruder || g.playTime < nextAttack)
-                return;
             int need = Mathf.Min(14, attackSize + growth * attacks);
-            if (army.Count < need)
+            if (forced && army.Count > 0)
+            {
+                forced = false;
+                need = army.Count;
+            }
+            else if (firstAttack <= 0 || intruder || g.playTime < nextAttack || army.Count < need)
                 return;
             Vector3 target;
             if (g.keep)

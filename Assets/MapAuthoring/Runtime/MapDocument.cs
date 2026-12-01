@@ -63,6 +63,7 @@ namespace KingOrDeath.Mapping {
         public string[] layerIds;
         public MapObjectData[] objects = new MapObjectData[0];
         public MapSettings settings = new MapSettings();
+        public MapScript script = new MapScript();
         [NonSerialized] public float[] heights, splats;
 
         public void Validate(RuntimeMapCatalog catalog) {
@@ -71,6 +72,8 @@ namespace KingOrDeath.Mapping {
             if (version != 1 || !Guid.TryParseExact(id, "N", out _)) throw new InvalidDataException("Неизвестный формат карты");
             if (string.IsNullOrWhiteSpace(title) || title.Length > 80) throw new InvalidDataException("Название карты: 1–80 символов");
             if (!KnownResolution(heightResolution, alphaResolution) || !Finite(size.x) || !Finite(size.y) || !Finite(size.z) || size.x < 64 || size.x > 1024 || size.z < 64 || size.z > 1024 || size.y != 128 || !Finite(waterLevel) || waterLevel < 0 || waterLevel > 128) throw new InvalidDataException("Недопустимый размер карты");
+            if (script == null) script = new MapScript(); // maps saved before triggers
+            script.Clamp(size);
             if (layerIds == null || layerIds.Length < 5 || layerIds.Length > 32 || layerIds.Distinct().Count() != layerIds.Length || layerIds.Any(id => !catalog.layers.Any(l => l.name == id))) throw new InvalidDataException("Не найдены слои ландшафта");
             if (heights == null || heights.Length != heightResolution * heightResolution || heights.Any(v => !Finite(v) || v < 0 || v > 1)) throw new InvalidDataException("Повреждён рельеф");
             if (splats == null || splats.Length != alphaResolution * alphaResolution * layerIds.Length || splats.Any(v => !Finite(v) || v < 0 || v > 1)) throw new InvalidDataException("Повреждены текстуры");

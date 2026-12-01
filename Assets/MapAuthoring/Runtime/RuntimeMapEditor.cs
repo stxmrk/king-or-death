@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace KingOrDeath.Mapping {
-    public enum EditorTool { Terrain, Paint, Paths, Objects, Units, Players, Water, Select, Erase }
+    public enum EditorTool { Terrain, Paint, Paths, Objects, Units, Players, Water, Select, Erase, Regions }
 
     // The in-game map editor (World Editor style): terrain sculpt and paint, objects, player starts, water, select
     // and erase, with undo, a minimap and a test match. This half is the world and input; RuntimeMapEditorUI the panels.
@@ -602,6 +602,7 @@ namespace KingOrDeath.Mapping {
             if (Input.GetKeyDown(KeyCode.F5)) TestMap();
             for (int i = 0; i < 9; i++)
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i)) SetTool((EditorTool)i);
+            if (Input.GetKeyDown(KeyCode.Alpha0)) SetTool(EditorTool.Regions);
             float grow = Input.GetKeyDown(KeyCode.RightBracket) ? 1.25f : Input.GetKeyDown(KeyCode.LeftBracket) ? .8f : 1;
             if (grow != 1) {
                 if (tool == EditorTool.Objects || tool == EditorTool.Units) scale = Mathf.Clamp(scale * grow, .2f, 3);
@@ -621,7 +622,10 @@ namespace KingOrDeath.Mapping {
                 randomYaw = !randomYaw;
                 Refresh();
             }
-            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace) && tool != EditorTool.Paths) DeleteSelection();
+            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace) && tool != EditorTool.Paths) {
+                if (tool == EditorTool.Regions) DeleteRegion(region);
+                else DeleteSelection();
+            }
             if (Input.GetKeyDown(KeyCode.G)) StartMove();
             if (Input.GetKeyDown(KeyCode.F)) FocusOn(selected.Count > 0 ? SelectionCentre() : Castle(slot) ? Castle(slot).transform.position : focus);
             if (Input.GetKeyDown(KeyCode.H)) ToggleUI();
@@ -747,10 +751,15 @@ namespace KingOrDeath.Mapping {
                     if (down) BeginChange();
                     if (stroke && held) Erase(hit);
                     break;
+                case EditorTool.Regions:
+                    if (down) RegionClick(hit);
+                    else if (held) RegionFollow(hit);
+                    break;
             }
         }
 
         void Release() {
+            regionDrag = false;
             if (dragging && Moved) CommitMove();
             else if (dragging) origins.Clear();
             dragging = false;
@@ -773,7 +782,7 @@ namespace KingOrDeath.Mapping {
         }
 
         void Preview() {
-            bool brushTool = tool == EditorTool.Terrain || tool == EditorTool.Paint || tool == EditorTool.Erase;
+            bool brushTool = tool == EditorTool.Terrain || tool == EditorTool.Paint || tool == EditorTool.Erase || tool == EditorTool.Regions && RegionAt(hit) == null;
             bool objectTool = (tool == EditorTool.Objects || tool == EditorTool.Units) && SelectedItem != null || tool == EditorTool.Players;
             ring.enabled = hasHit && (brushTool || objectTool) && !moving;
             if (!ring.enabled) {
@@ -784,11 +793,11 @@ namespace KingOrDeath.Mapping {
             bool valid = true;
             if (tool == EditorTool.Objects || tool == EditorTool.Units) valid = CanPlace(hit, out _);
             if (tool == EditorTool.Players) valid = Placement(hit, item, 0, 1, Castle(slot), slot, Castle(slot) ? Castle(slot).data.occupant : occupant, out _);
-            var color = !valid ? new Color(1, .3f, .2f) : tool == EditorTool.Erase ? new Color(1, .45f, .3f) : tool == EditorTool.Paint ? new Color(.55f, .9f, .6f) : new Color(.95f, .8f, .45f);
+            var color = !valid ? new Color(1, .3f, .2f) : tool == EditorTool.Erase ? new Color(1, .45f, .3f) : tool == EditorTool.Regions ? new Color(.45f, .72f, 1f) : tool == EditorTool.Paint ? new Color(.55f, .9f, .6f) : new Color(.95f, .8f, .45f);
             ringMaterial.SetColor("_BaseColor", color);
             ring.widthMultiplier = (.1f + .03f * Mathf.Sin(Time.unscaledTime * 5)) * Mathf.Max(1, distance / 120);
-            float radius = tool == EditorTool.Erase ? eraseRadius : objectTool ? Mathf.Max(.6f, Mathf.Max(item.footprint.x, item.footprint.y) * (tool == EditorTool.Players ? 1 : scale) * .5f) : brush.radius;
-            bool square = brushTool && tool != EditorTool.Erase && brush.shape == BrushShape.Square;
+            float radius = tool == EditorTool.Erase ? eraseRadius : tool == EditorTool.Regions ? regionRadius : objectTool ? Mathf.Max(.6f, Mathf.Max(item.footprint.x, item.footprint.y) * (tool == EditorTool.Players ? 1 : scale) * .5f) : brush.radius;
+            bool square = brushTool && tool != EditorTool.Erase && tool != EditorTool.Regions && brush.shape == BrushShape.Square;
             for (int i = 0; i < 97; i++) {
                 float a = i * Mathf.PI * 2 / 96;
                 var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));

@@ -11,7 +11,7 @@ namespace KingOrDeath.Mapping {
         ShapeSoft, ShapeHard, ShapeNoise, ShapeRidge, ShapeSquare,
         Move, RotateLeft, RotateRight, Copy, Delete, Focus,
         Grid, House, Ore, Crate, Bush, Rock,
-        Units, Scenario, Road, River, Dice, Eye, GridLines,
+        Units, Scenario, Road, River, Dice, Eye, GridLines, Region, Trigger,
     }
 
     // Line icons drawn in the element's text colour, so hover and active states recolour them from USS.
@@ -229,6 +229,14 @@ namespace KingOrDeath.Mapping {
                     Circle(.5f, .36f, .2f);
                     Line(P(.1f, .9f), P(.9f, .9f));
                     break;
+                case Glyph.Region:
+                    for (int i = 0; i < 12; i += 2) Arc(.5f, .54f, .36f, i * 30, i * 30 + 30);
+                    Line(P(.5f, .54f), P(.5f, .08f));
+                    Shape(true, P(.5f, .08f), P(.8f, .17f), P(.5f, .27f));
+                    break;
+                case Glyph.Trigger:
+                    Shape(true, P(.6f, .04f), P(.2f, .56f), P(.46f, .56f), P(.36f, .96f), P(.8f, .4f), P(.54f, .4f));
+                    break;
                 case Glyph.Units:
                     Circle(.5f, .26f, .15f);
                     Line(P(.2f, .9f), P(.24f, .6f), P(.36f, .48f), P(.64f, .48f), P(.76f, .6f), P(.8f, .9f));
@@ -434,6 +442,14 @@ namespace KingOrDeath.Mapping {
                 Ring(p, cam, o.transform.position, item.unitKind == UnitKind.Wagon ? 1.8f : .9f, c, 2, 16);
             }
             if (editor.ShowGrid) DrawGrid(p, cam);
+            // regions: faint everywhere, clear in the Regions tool, the picked one in gold
+            bool regions = editor.tool == EditorTool.Regions;
+            foreach (var r in editor.Script.regions) {
+                var at = r.Centre;
+                if (cam.WorldToScreenPoint(at).z <= 0) continue;
+                var c = r == editor.SelectedRegion && regions ? new Color(.95f, .8f, .45f, 1) : new Color(.45f, .72f, 1f, regions ? .9f : .35f);
+                Ring(p, cam, at, r.radius, c, regions ? 2.2f : 1.4f);
+            }
             DrawPath(p, cam);
             for (int s = 0; s < 8; s++) {
                 var castle = editor.Castle(s);

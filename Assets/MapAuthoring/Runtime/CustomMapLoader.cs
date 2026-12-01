@@ -11,9 +11,8 @@ namespace KingOrDeath.Mapping {
     // troops, or a bot's Ashen hall with a war camp that sends raids. Razing every hall wins.
     [DefaultExecutionOrder(-95)]
     public sealed class CustomMapLoader : MonoBehaviour {
-        public const string Conquer = "cm_conquer", Sandbox = "cm_sandbox";
+        public const string Conquer = MapScriptRunner.Conquer, Sandbox = "cm_sandbox";
         readonly List<Building> halls = new List<Building>();
-        float next;
 
         void Awake() {
             MapEditorText.Register();
@@ -136,8 +135,17 @@ namespace KingOrDeath.Mapping {
             story.goalKeys = war ? new[] { "brief.custom.goal.1", "brief.custom.goal.2", "brief.custom.goal.3" } : new[] { "brief.custom.goal.1" };
             story.voice = null;
             story.hostKey = "hud.host.camps";
-            string key = war ? Conquer : Sandbox;
-            story.beats = new[] { new Story.Beat { key = key, goal = Story.Goal.Milestone, target = key } };
+            story.startKey = "n.cm.start";
+            // the map's own objectives, or by default: raze every town (or build freely without bots)
+            var runner = gameObject.AddComponent<MapScriptRunner>();
+            runner.Init(map, halls);
+            if (map.script.objectives.Length > 0) {
+                story.beats = runner.Beats();
+                story.goalKeys = story.beats.Take(4).Select(b => "obj." + b.key).ToArray();
+            } else {
+                string key = war ? Conquer : Sandbox;
+                story.beats = new[] { new Story.Beat { key = key, goal = Story.Goal.Milestone, target = key } };
+            }
         }
 
         // A bot's start: four workers at the hall and its guard (every third an archer) in a ring before it.
@@ -210,11 +218,5 @@ namespace KingOrDeath.Mapping {
             return terrain;
         }
 
-        void Update() {
-            if (halls.Count == 0 || Time.time < next) return;
-            next = Time.time + 1;
-            var g = GameSession.I;
-            if (g && !g.milestones.Contains(Conquer) && halls.TrueForAll(h => !h || !h.Alive)) g.Mark(Conquer);
-        }
     }
 }

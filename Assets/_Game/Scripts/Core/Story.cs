@@ -52,6 +52,9 @@ namespace KingOrDeath
         [Tooltip("HUD threats line under the Ashen host while no raid is on (Loc key).")]
         public string hostKey = "hud.host.bridge";
 
+        [Tooltip("First event log line of a fresh match (Loc key).")]
+        public string startKey = "n.start";
+
         [Tooltip("Narrator line under Resources/Audio, without the _en/_ru suffix; empty for none.")]
         public string voice;
 

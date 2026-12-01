@@ -97,7 +97,7 @@ namespace KingOrDeath
                 Notify(Loc.F("n.loaded", pending.SavedAt.ToString("g", SaveSlotsView.Culture)));
             }
             else
-                Notify(Loc.T("n.start"));
+                Notify(Loc.T(story ? story.startKey : "n.start"));
             nextAutosave = playTime + AutosaveSeconds;
         }
 
@@ -124,7 +124,8 @@ namespace KingOrDeath
             }
         }
 
-        void End(Outcome result)
+        // Victory or defeat now; map triggers can call it too.
+        public void End(Outcome result)
         {
             outcome = result;
             Time.timeScale = 0;
