@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace KingOrDeath.Mapping {
-    public enum PathKind { Road, River }
+    public enum PathKind { Road, River, Wall }
 
     // The Paths tool: click points, then Enter (or a double click) lays a road or carves a river along a smooth
     // curve through them. A road levels the ground along its course and paints the road layer; a river cuts a bed
@@ -48,9 +48,9 @@ namespace KingOrDeath.Mapping {
             Remember();
             var path = Curve(pathPoints, .5f);
             if (pathKind == PathKind.Road) Road(path);
-            else River(path);
+            else if (pathKind == PathKind.River) River(path);
             // the path clears its lane of scenery; starting castles stay (and get a warning)
-            float lane = (pathKind == PathKind.Road ? roadWidth : riverWidth) / 2 + 1;
+            float lane = pathKind == PathKind.Wall ? 1.6f : (pathKind == PathKind.Road ? roadWidth : riverWidth) / 2 + 1;
             bool castleHit = false;
             foreach (var o in placed.ToArray()) {
                 if (!o) continue;
@@ -65,12 +65,34 @@ namespace KingOrDeath.Mapping {
                 if (o.data.castleSlot >= 0) castleHit = true;
                 else Remove(o);
             }
+            int pieces = pathKind == PathKind.Wall ? Walls(path) : 0;
             pathPoints.Clear();
             terrain.terrainData.SyncHeightmap();
             FollowTerrain();
             MarkMinimap();
-            Toast(castleHit ? T("ed.n.pathcastle") : T(pathKind == PathKind.Road ? "ed.n.road" : "ed.n.river"), castleHit);
+            Toast(castleHit ? T("ed.n.pathcastle") : pathKind == PathKind.Wall ? T("ed.n.wall", pieces) : T(pathKind == PathKind.Road ? "ed.n.road" : "ed.n.river"), castleHit);
             Refresh();
+        }
+
+        // A palisade along the course: one piece per 2 m cell it crosses (on cell centres, as the game lays them),
+        // each running the way the course goes; pieces on water or over other objects are skipped.
+        int Walls(List<Vector3> path) {
+            var item = Array.Find(catalog.items, i => i.title == "wall");
+            if (item == null) return 0;
+            var done = new HashSet<Vector2Int>();
+            int laid = 0;
+            for (int k = 0; k < path.Count; k++) {
+                var cell = new Vector2Int(Mathf.FloorToInt(path[k].x / 2), Mathf.FloorToInt(path[k].z / 2));
+                if (!done.Add(cell)) continue;
+                var p = new Vector3(cell.x * 2 + 1, 0, cell.y * 2 + 1);
+                p.y = terrain.SampleHeight(p);
+                var d = path[Mathf.Min(path.Count - 1, k + 2)] - path[Mathf.Max(0, k - 2)];
+                float yaw = Mathf.Round(-Mathf.Atan2(d.z, d.x) * Mathf.Rad2Deg / 45) * 45;
+                if (placed.Count >= 12000 || !Placement(p, item, 0, 1, null, -1, CastleOccupant.Player, out _)) continue;
+                Spawn(new MapObjectData { instanceId = Guid.NewGuid().ToString("N"), assetId = item.id, position = p, yaw = yaw });
+                laid++;
+            }
+            return laid;
         }
 
         // Catmull-Rom through the points, one sample every step metres, on the ground.

@@ -58,6 +58,25 @@ namespace KingOrDeath.Tests
             Assert.IsNull(grid.Path(new Vector3(-20, 0, 20), new Vector3(30, 0, 20)));
         }
 
+        // A gate opens a wall to its owner only; others find no way, or with a partial path stop at the wall.
+        [Test]
+        public void GateLetsOnlyItsOwnerThrough()
+        {
+            float wall = NavGrid.Center(NavGrid.CellAt(new Vector3(-31, 0, 0))).x;
+            grid.Block(new Vector3(wall, 0, 0), new Vector2(1.9f, 200));
+            grid.Block(NavGrid.Center(NavGrid.CellAt(new Vector3(wall, 0, 1))), new Vector2(1.9f, 1.9f), 0, Faction.Player);
+            Vector3 from = new Vector3(-50, 0, 1),
+                to = new Vector3(-10, 0, 1);
+            Assert.IsNotNull(grid.Path(from, to, Faction.Player));
+            Assert.IsNull(grid.Path(from, to, Faction.Enemy));
+            var stop = grid.Path(from, to, Faction.Enemy, true);
+            Assert.IsNotNull(stop);
+            Assert.Less(stop[stop.Count - 1].x, wall);
+            // a one-cell piece blocks exactly one cell
+            Assert.IsTrue(grid.Walkable(new Vector3(wall - NavGrid.Cell, 0, 30)));
+            Assert.IsTrue(grid.Walkable(new Vector3(wall + NavGrid.Cell, 0, 30)));
+        }
+
         // A path to a blocked cell (a tree trunk) ends on the open neighbour nearest the target, not a far corner.
         [Test]
         public void PathToBlockedCellEndsBesideIt()

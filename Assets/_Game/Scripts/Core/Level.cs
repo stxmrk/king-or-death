@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 namespace KingOrDeath
@@ -38,6 +39,10 @@ namespace KingOrDeath
             I = this;
             if (!terrain)
                 terrain = Terrain.activeTerrain;
+            // walls and gates join every level's build menu without editing its scene
+            var forts = Resources.LoadAll<BuildingDef>("Fortifications");
+            if (buildings != null && buildings.Length > 0)
+                buildings = buildings.Concat(forts.Where(f => !buildings.Contains(f)).OrderBy(f => f.gate)).ToArray();
         }
 
         void OnDestroy()

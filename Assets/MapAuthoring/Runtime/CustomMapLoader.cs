@@ -64,6 +64,10 @@ namespace KingOrDeath.Mapping {
                 var go = Instantiate(item.source ? item.source : item.prefab, o.position, Quaternion.Euler(0, o.yaw, 0), world);
                 go.transform.localScale *= o.scale;
                 var building = go.GetComponent<Building>();
+                if (building && building.def && building.def.fortification && building.def.footprint.x < NavGrid.Cell * 1.5f) {
+                    go.transform.rotation = Quaternion.identity; // one nav cell, whichever way it runs
+                    building.Face(o.yaw);
+                }
                 // a town building belongs to the nearest start; Ashen ones stay Ashen
                 if (building && building.def && building.owner == Faction.Player) {
                     var near = starts.OrderBy(s => (s.position - o.position).sqrMagnitude).FirstOrDefault();

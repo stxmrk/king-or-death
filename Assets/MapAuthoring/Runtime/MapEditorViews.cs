@@ -11,7 +11,7 @@ namespace KingOrDeath.Mapping {
         ShapeSoft, ShapeHard, ShapeNoise, ShapeRidge, ShapeSquare,
         Move, RotateLeft, RotateRight, Copy, Delete, Focus,
         Grid, House, Ore, Crate, Bush, Rock,
-        Units, Scenario, Road, River, Dice, Eye, GridLines, Region, Trigger,
+        Units, Scenario, Road, River, Dice, Eye, GridLines, Region, Trigger, Wall,
     }
 
     // Line icons drawn in the element's text colour, so hover and active states recolour them from USS.
@@ -229,6 +229,13 @@ namespace KingOrDeath.Mapping {
                     Circle(.5f, .36f, .2f);
                     Line(P(.1f, .9f), P(.9f, .9f));
                     break;
+                case Glyph.Wall:
+                    for (int i = 0; i < 4; i++) {
+                        float x = .14f + i * .24f;
+                        Shape(false, P(x - .08f, .9f), P(x - .08f, .3f), P(x, .12f), P(x + .08f, .3f), P(x + .08f, .9f));
+                    }
+                    Line(P(.04f, .52f), P(.96f, .52f));
+                    break;
                 case Glyph.Region:
                     for (int i = 0; i < 12; i += 2) Arc(.5f, .54f, .36f, i * 30, i * 30 + 30);
                     Line(P(.5f, .54f), P(.5f, .08f));
@@ -390,7 +397,7 @@ namespace KingOrDeath.Mapping {
         void DrawPath(Painter2D p, Camera cam) {
             var points = editor.PathPoints;
             if (editor.tool != EditorTool.Paths || points.Count == 0) return;
-            var color = editor.CurrentPath == PathKind.Road ? new Color(.95f, .78f, .45f, .95f) : new Color(.35f, .7f, 1f, .95f);
+            var color = editor.CurrentPath == PathKind.Road ? new Color(.95f, .78f, .45f, .95f) : editor.CurrentPath == PathKind.Wall ? new Color(.85f, .55f, .3f, .95f) : new Color(.35f, .7f, 1f, .95f);
             Vector2 Screen(Vector3 w) => RuntimePanelUtils.CameraTransformWorldToPanel(panel, w + Vector3.up * .3f, cam);
             if (points.Count >= 2) {
                 var curve = editor.Curve(points, 2);

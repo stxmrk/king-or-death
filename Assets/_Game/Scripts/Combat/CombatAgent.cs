@@ -108,17 +108,10 @@ namespace KingOrDeath
                 if (target)
                     building = null;
             }
-            // nothing alive to fight: an attack move or a raiding party turns on buildings
+            // nothing alive to fight: an attack move or a raiding party turns on buildings; on walls and gates only
+            // while they bar the way (through a breach it walks on)
             if (!target && !building && allowed && (aggressive || unit.faction == Faction.Enemy))
-            {
-                float nearest = awareness * 1.5f;
-                foreach (var b in Building.All)
-                    if (Hostile(b) && Gap(b) < nearest)
-                    {
-                        nearest = Gap(b);
-                        building = b;
-                    }
-            }
+                building = NearestHostile(awareness * 1.5f, unit.Motor.Short);
             if (building && !Hostile(building))
                 building = null;
             if (target)
@@ -126,6 +119,14 @@ namespace KingOrDeath
                 float d = Vector3.Distance(transform.position, target.transform.position);
                 if (!commanded && d > awareness * 2)
                     target = null;
+                else if (d > range && unit.Motor.Arrived && unit.Motor.Short)
+                {
+                    // the quarry is out of reach, behind a wall: break the nearest one in the way, or let it go
+                    target = null;
+                    building = NearestHostile(awareness * 2);
+                    if (!building)
+                        commanded = false;
+                }
                 // re-path only when the quarry has moved, so the chase does not restart every think
                 else if (d > range && (unit.Motor.Arrived || (unit.Motor.destination - target.transform.position).sqrMagnitude > 1))
                     unit.Motor.Go(target.transform.position);
@@ -140,6 +141,18 @@ namespace KingOrDeath
                 unit.Motor.Go(goal); // the fight is over: back on the attack move
             else if (unit.faction == Faction.Enemy && rally != Vector3.zero && unit.Motor.Arrived)
                 unit.Motor.Go(rally);
+        }
+
+        Building NearestHostile(float within, bool walls = true)
+        {
+            Building best = null;
+            foreach (var b in Building.All)
+                if (Hostile(b) && (walls || !b.def.line && !b.def.gate) && Gap(b) < within)
+                {
+                    within = Gap(b);
+                    best = b;
+                }
+            return best;
         }
 
         void Strike(Vector3 at, Unit victim, Building wall)

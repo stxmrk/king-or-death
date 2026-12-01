@@ -81,6 +81,14 @@ namespace KingOrDeath
         // Where trained units step out: in front of the door (the -Z side faces the camera).
         public Vector3 Exit => Level.Ground(transform.position + transform.rotation * Vector3.back * (footprint.y / 2 + 2));
 
+        // Turns the model, not the footprint: walls and gates stay square on the grid whichever way they run.
+        public void Face(float yaw)
+        {
+            var m = transform.Find("Model");
+            if (m)
+                m.localRotation = Quaternion.Euler(0, yaw, 0);
+        }
+
         // Re-applies progress and store state after a load changed them.
         public void Refresh() => Show();
 
@@ -124,7 +132,7 @@ namespace KingOrDeath
             Show();
             if (!Finished)
                 return;
-            if (def.territory > 0 || def.housing > 0)
+            if (def.territory > 0 || def.housing > 0 || def.gate)
                 NavGrid.I.Rebuild();
             if (owner != Faction.Player)
                 return; // a bot's town grows quietly

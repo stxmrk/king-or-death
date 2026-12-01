@@ -11,6 +11,11 @@ namespace KingOrDeath
         public bool Arrived => path == null || index >= path.Count;
         public bool blocked;
         public Vector3 destination;
+
+        // The last path stops short of the destination (behind a wall or water): it was the nearest reachable spot.
+        public bool Short { get; private set; }
+        Unit unit;
+        Faction Side => unit ? unit.faction : Faction.Neutral;
         List<Vector3> path;
         int index,
             revision;
@@ -19,10 +24,13 @@ namespace KingOrDeath
         public bool Go(Vector3 point)
         {
             destination = point;
-            path = Smooth(NavGrid.I.Path(transform.position, point));
+            path = Smooth(NavGrid.I.Path(transform.position, point, Side, true));
+            var end = path != null ? path[path.Count - 1] - point : Vector3.zero;
+            end.y = 0;
+            Short = end.magnitude > NavGrid.Cell * 1.5f;
             // the first point is the centre of the cell the unit stands in; walking back to it on every re-path
             // makes chasers stall, so start at the next one when it is in plain sight
-            index = path != null && path.Count > 1 && NavGrid.I.Clear(transform.position, path[1]) ? 1 : 0;
+            index = path != null && path.Count > 1 && NavGrid.I.Clear(transform.position, path[1], Side) ? 1 : 0;
             revision = NavGrid.I.revision;
             blocked = path == null;
             retry = Time.time + 2;
@@ -41,7 +49,7 @@ namespace KingOrDeath
             {
                 int far = i + 1;
                 for (int j = Mathf.Min(raw.Count - 1, i + 12); j > i + 1; j--)
-                    if (NavGrid.I.Clear(raw[i], raw[j]))
+                    if (NavGrid.I.Clear(raw[i], raw[j], Side))
                     {
                         far = j;
                         break;
@@ -60,7 +68,7 @@ namespace KingOrDeath
 
         void Awake()
         {
-            var unit = GetComponent<Unit>();
+            unit = GetComponent<Unit>();
             if (unit && unit.kind == UnitKind.Wagon)
                 radius = 1.4f;
         }
@@ -99,7 +107,7 @@ namespace KingOrDeath
             var next =
                 transform.position
                 + Vector3.ClampMagnitude(push * .5f, speed * .5f * Time.deltaTime);
-            if (NavGrid.I.Walkable(next))
+            if (NavGrid.I.Walkable(next, Side))
                 transform.position = Level.Ground(next);
         }
 

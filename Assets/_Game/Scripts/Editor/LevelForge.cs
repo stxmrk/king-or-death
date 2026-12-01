@@ -128,12 +128,77 @@ namespace KingOrDeath.Editor
             Decor("Wheat", "wheat", 4, false);
             BridgeKit("StoneBridge", "stone_bridge", 24);
             OutpostKit();
+            Fortifications();
 
             foreach (var layer in new[] { ("grass", 12f), ("meadow", 12f), ("flowers", 12f), ("dirt", 10f), ("road", 6f), ("rock", 10f), ("sand", 8f), ("forest", 10f), ("field", 8f) })
                 TerrainLayerFor(layer.Item1, layer.Item2);
             WaterMaterial();
             AssetDatabase.SaveAssets();
             Debug.Log("LEVEL KIT FORGED: catalog " + catalog.entries.Length + " units");
+        }
+
+        // Walls and gates: one-cell pieces (1.9 m, so each blocks exactly one 2 m nav cell) whose defs live under
+        // Resources/Fortifications, where every level's build menu picks them up. Towers may stand flush against them.
+        // Safe to run alone: it touches only these assets.
+        public const string FortDefs = "Assets/_Game/Resources/Fortifications";
+
+        public static void Fortifications()
+        {
+            Directory.CreateDirectory(FortDefs);
+            AssetDatabase.Refresh();
+            FortKit("wall", "palisade", 4, 4, 300, KeyCode.U, false);
+            FortKit("gate", "fence", 20, 10, 500, KeyCode.I, true);
+            var tower = AssetDatabase.LoadAssetAtPath<BuildingDef>(Defs + "/tower.asset");
+            if (tower && !tower.fortification)
+            {
+                tower.fortification = true;
+                EditorUtility.SetDirty(tower);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        static void FortKit(string id, string model, int wood, float seconds, float health, KeyCode key, bool gate)
+        {
+            var def = LoadOrCreate<BuildingDef>(FortDefs + "/" + id + ".asset", out bool created);
+            if (created)
+            {
+                def.id = id;
+                def.icon = "bld_" + id;
+                def.hotkey = key;
+                def.footprint = new Vector2(1.9f, 1.9f);
+                def.wood = wood;
+                def.stone = 0;
+                def.food = 0;
+                def.buildSeconds = seconds;
+                def.health = health;
+                def.fortification = true;
+                def.gate = gate;
+                def.line = !gate;
+            }
+            var root = new GameObject(id);
+            // "Model" is squeezed to one cell along its length; the piece turns it (Building.Face), not the root
+            var outer = new GameObject("Model");
+            outer.transform.SetParent(root.transform, false);
+            var holder = Model(outer.transform, model, 6, false, Color.white);
+            var b = Bounds(outer);
+            if (b.size.z > b.size.x)
+            {
+                holder.transform.localRotation = Quaternion.Euler(0, 90, 0) * holder.transform.localRotation;
+                b = Bounds(outer);
+            }
+            outer.transform.localScale = new Vector3(2.3f / Mathf.Max(b.size.x, .01f), 1, 1);
+            var building = root.AddComponent<Building>();
+            building.def = def;
+            building.footprint = def.footprint;
+            building.title = id;
+            building.owner = Faction.Player;
+            var col = root.AddComponent<BoxCollider>();
+            col.center = new Vector3(0, Mathf.Max(1, b.size.y) / 2, 0);
+            col.size = new Vector3(def.footprint.x, Mathf.Max(1, b.size.y), def.footprint.y);
+            string path = Kit + "/Buildings/" + id + ".prefab";
+            SaveKit(root, path);
+            def.prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            EditorUtility.SetDirty(def);
         }
 
         static T LoadOrCreate<T>(string path, out bool created) where T : ScriptableObject

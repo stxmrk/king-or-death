@@ -351,7 +351,9 @@ namespace KingOrDeath.Mapping {
             reason = "";
             var size = item.footprint * objectScale;
             float min = float.MaxValue, max = float.MinValue;
-            int n = item.building ? 10 : 0;
+            // walls follow the land: only the strict buildings need a level, gentle site
+            bool strict = item.building && !(item.source && item.source.GetComponent<Building>() && item.source.GetComponent<Building>().def && item.source.GetComponent<Building>().def.fortification);
+            int n = strict ? 10 : 0;
             for (int z = 0; z <= n; z++)
                 for (int x = 0; x <= n; x++) {
                     var q = n == 0 ? p : p + Quaternion.Euler(0, objectYaw, 0) * new Vector3((x / (float)n - .5f) * size.x, 0, (z / (float)n - .5f) * size.y);
@@ -362,7 +364,7 @@ namespace KingOrDeath.Mapping {
                     float h = terrain.SampleHeight(q);
                     min = Mathf.Min(h, min);
                     max = Mathf.Max(h, max);
-                    if (item.building && terrain.terrainData.GetSteepness(q.x / document.size.x, q.z / document.size.z) > 7) {
+                    if (strict && terrain.terrainData.GetSteepness(q.x / document.size.x, q.z / document.size.z) > 7) {
                         reason = T("ed.r.slope");
                         return false;
                     }
@@ -371,7 +373,7 @@ namespace KingOrDeath.Mapping {
                 reason = T("ed.r.water");
                 return false;
             }
-            if (item.building && max - min > .45f) {
+            if (strict && max - min > .45f) {
                 reason = T("ed.r.level");
                 return false;
             }

@@ -49,11 +49,15 @@ namespace KingOrDeath
             if (high - low > 2.5f)
                 return false; // too uneven to set a building on
             foreach (var b in FindObjectsByType<Building>())
+            {
+                // fortifications stand flush against each other; anything else keeps a metre of room
+                float gap = def && def.fortification && b.def && b.def.fortification ? -.01f : 1;
                 if (
-                    Mathf.Abs(p.x - b.transform.position.x) < (b.footprint.x + size.x) / 2 + 1
-                    && Mathf.Abs(p.z - b.transform.position.z) < (b.footprint.y + size.y) / 2 + 1
+                    Mathf.Abs(p.x - b.transform.position.x) < (b.footprint.x + size.x) / 2 + gap
+                    && Mathf.Abs(p.z - b.transform.position.z) < (b.footprint.y + size.y) / 2 + gap
                 )
                     return false;
+            }
             foreach (var n in FindObjectsByType<ResourceNode>())
                 if (!n.tree && Vector3.Distance(p, n.transform.position) < Mathf.Max(size.x, size.y) / 2 + n.reach)
                     return false;

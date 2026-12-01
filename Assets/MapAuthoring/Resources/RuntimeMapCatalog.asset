@@ -78,6 +78,19 @@ MonoBehaviour:
     unit: 0
     unitKind: 0
     faction: 0
+  - id: 24bab68bd9aa07d4fb27285af042c860
+    title: gate
+    category: buildings
+    prefab: {fileID: 4673191241384075498, guid: d6a5a97846d8e6e409f08fd556d3c8a4, type: 3}
+    source: {fileID: 4896211601258887982, guid: 24bab68bd9aa07d4fb27285af042c860, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.9, y: 1.9}
+    building: 1
+    castle: 0
+    tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
   - id: 240feacafdd6e2141aea6a1c6c85b3e8
     title: house
     category: buildings
@@ -137,6 +150,19 @@ MonoBehaviour:
     source: {fileID: 7726740823231867946, guid: d0574acc0cbe5ab4392ae61a19dff2f2, type: 3}
     thumbnail: {fileID: 0}
     footprint: {x: 4, y: 4}
+    building: 1
+    castle: 0
+    tree: 0
+    unit: 0
+    unitKind: 0
+    faction: 0
+  - id: 0a2556292f693584cbb6758ab9f7a590
+    title: wall
+    category: buildings
+    prefab: {fileID: 5848836505885977338, guid: bd2d96c8a0d84e44ba5923a1a4f35623, type: 3}
+    source: {fileID: 6875023084163678966, guid: 0a2556292f693584cbb6758ab9f7a590, type: 3}
+    thumbnail: {fileID: 0}
+    footprint: {x: 1.9, y: 1.9}
     building: 1
     castle: 0
     tree: 0

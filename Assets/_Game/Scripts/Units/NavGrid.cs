@@ -16,6 +16,9 @@ namespace KingOrDeath
         public int revision;
         bool[] blocked = new bool[64 * 48];
 
+        // The faction whose gate stands on a blocked cell (it walks through), -1 for none.
+        sbyte[] gates = new sbyte[64 * 48];
+
         // Water and steep ground per cell, measured once per map: felling a tree or raising a wall only redoes
         // trees and footprints.
         bool[] ground;
@@ -52,6 +55,11 @@ namespace KingOrDeath
 
         public bool Walkable(Vector3 p) => Walkable(CellAt(p));
 
+        // For units of faction f: open ground, or a gate of theirs.
+        public bool Walkable(Vector2Int c, Faction f) => InBounds(c) && (!blocked[c.x + c.y * Width] || gates[c.x + c.y * Width] == (sbyte)f);
+
+        public bool Walkable(Vector3 p, Faction f) => Walkable(CellAt(p), f);
+
         // The tutorial map's river, crossable only at the bridge.
         public static bool River(Vector3 p) => p.x > 5 && p.x < 13 && Mathf.Abs(p.z + 5) > 4;
 
@@ -65,8 +73,11 @@ namespace KingOrDeath
             if (blocked.Length != n)
             {
                 blocked = new bool[n];
+                gates = new sbyte[n];
                 cost = null;
             }
+            for (int i = 0; i < n; i++)
+                gates[i] = -1;
             var level = Level.I;
             if (ground == null || ground.Length != n || groundFor != b)
             {
@@ -97,12 +108,17 @@ namespace KingOrDeath
             }
             foreach (var building in FindObjectsByType<Building>())
                 if (building.isActiveAndEnabled)
-                    Block(building.transform.position, building.footprint, building.transform.eulerAngles.y);
+                {
+                    // a finished gate lets its owner through; a gate site blocks everyone
+                    var gate = building.def && building.def.gate && building.Finished ? building.owner : (Faction?)null;
+                    Block(building.transform.position, building.footprint, building.transform.eulerAngles.y, gate);
+                }
             revision++;
         }
 
-        // Blocks the footprint size (x across, y along) turned by yaw degrees; every cell it touches.
-        public void Block(Vector3 p, Vector2 size, float yaw = 0)
+        // Blocks the footprint size (x across, y along) turned by yaw degrees; every cell it touches. A gate's
+        // cells stay open to its owner.
+        public void Block(Vector3 p, Vector2 size, float yaw = 0, Faction? gate = null)
         {
             var turn = Quaternion.Euler(0, yaw, 0);
             float c = Mathf.Abs(Mathf.Cos(yaw * Mathf.Deg2Rad)),
@@ -124,31 +140,34 @@ namespace KingOrDeath
                         continue;
                 }
                 blocked[x + z * Width] = true;
+                gates[x + z * Width] = gate.HasValue ? (sbyte)gate.Value : (sbyte)-1;
             }
         }
 
         // Straight walk from a to b stays on walkable cells (sampled every half cell); units use it to skip
         // the grid's zigzag.
-        public bool Clear(Vector3 a, Vector3 b)
+        public bool Clear(Vector3 a, Vector3 b, Faction f = Faction.Neutral)
         {
             a.y = b.y = 0;
             float length = Vector3.Distance(a, b);
             int steps = Mathf.CeilToInt(length / (Cell * .25f));
             for (int i = 1; i <= steps; i++)
-                if (!Walkable(Vector3.Lerp(a, b, i / (float)steps)))
+                if (!Walkable(Vector3.Lerp(a, b, i / (float)steps), f))
                     return false;
             return true;
         }
 
-        public List<Vector3> Path(Vector3 from, Vector3 to)
+        // A path for a unit of faction f (through its own gates). partial: when `to` cannot be reached, the path
+        // to the reachable cell nearest it instead of none (a unit walks up to the wall in its way).
+        public List<Vector3> Path(Vector3 from, Vector3 to, Faction f = Faction.Neutral, bool partial = false)
         {
             var start = CellAt(from);
             var end = CellAt(to);
-            if (!Walkable(start))
-                start = Nearest(start, from);
-            if (!Walkable(end))
-                end = Nearest(end, to);
-            if (!Walkable(start) || !Walkable(end))
+            if (!Walkable(start, f))
+                start = Nearest(start, from, f);
+            if (!Walkable(end, f))
+                end = Nearest(end, to, f);
+            if (!Walkable(start, f) || !Walkable(end, f) && !partial)
                 return null;
             int n = Width * Height;
             if (cost == null || cost.Length != n)
@@ -166,17 +185,18 @@ namespace KingOrDeath
             keys.Clear();
             Touch(s, 0, -1);
             Push(s, Heuristic(s, e));
+            int best = s;
+            float bestH = Heuristic(s, e);
             while (heap.Count > 0)
             {
                 int current = Pop();
                 if (current == e)
+                    return Trace(s, e, start);
+                float h = Heuristic(current, e);
+                if (h < bestH)
                 {
-                    var result = new List<Vector3>();
-                    for (int c = e; c != s; c = parent[c])
-                        result.Add(Center(new Vector2Int(c % Width, c / Width)));
-                    result.Add(Center(start));
-                    result.Reverse();
-                    return result;
+                    best = current;
+                    bestH = h;
                 }
                 if (closedAt[current] == search)
                     continue;
@@ -189,9 +209,9 @@ namespace KingOrDeath
                     if (dx == 0 && dz == 0)
                         continue;
                     var next = new Vector2Int(cx + dx, cz + dz);
-                    if (!Walkable(next))
+                    if (!Walkable(next, f))
                         continue;
-                    if (dx != 0 && dz != 0 && (!Walkable(new Vector2Int(cx + dx, cz)) || !Walkable(new Vector2Int(cx, cz + dz))))
+                    if (dx != 0 && dz != 0 && (!Walkable(new Vector2Int(cx + dx, cz), f) || !Walkable(new Vector2Int(cx, cz + dz), f)))
                         continue;
                     int i = next.x + next.y * Width;
                     if (closedAt[i] == search)
@@ -204,7 +224,17 @@ namespace KingOrDeath
                     }
                 }
             }
-            return null;
+            return partial && best != s ? Trace(s, best, start) : null;
+        }
+
+        List<Vector3> Trace(int s, int e, Vector2Int start)
+        {
+            var result = new List<Vector3>();
+            for (int c = e; c != s; c = parent[c])
+                result.Add(Center(new Vector2Int(c % Width, c / Width)));
+            result.Add(Center(start));
+            result.Reverse();
+            return result;
         }
 
         void Touch(int i, float g, int from)
@@ -269,7 +299,7 @@ namespace KingOrDeath
 
         // The open cell closest to the point p in blocked cell c (a tree, a deposit): searched ring by ring, and
         // within a ring the one nearest p, so a worker stands right beside the trunk, not at a far corner.
-        Vector2Int Nearest(Vector2Int c, Vector3 p)
+        Vector2Int Nearest(Vector2Int c, Vector3 p, Faction f)
         {
             for (int r = 1; r < 8; r++)
             {
@@ -279,7 +309,7 @@ namespace KingOrDeath
                 for (int z = -r; z <= r; z++)
                 {
                     var n = c + new Vector2Int(x, z);
-                    if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) != r || !Walkable(n))
+                    if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) != r || !Walkable(n, f))
                         continue;
                     float dx = origin.x + (n.x + .5f) * Cell - p.x,
                         dz = origin.y + (n.y + .5f) * Cell - p.z,

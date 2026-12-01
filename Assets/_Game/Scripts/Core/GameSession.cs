@@ -115,13 +115,20 @@ namespace KingOrDeath
             nextCheck = Time.time + 1;
             if (Array.TrueForAll(Objectives, milestones.Contains))
                 End(Outcome.Victory);
-            else if (!Unit.All.Exists(u => u.faction == Faction.Player && u.kind != UnitKind.Wagon) || Level.I && !keep)
-                End(Outcome.Defeat); // everyone fell, or on a level map the keep was razed
+            else if (!Unit.All.Exists(u => u.faction == Faction.Player && u.kind != UnitKind.Wagon) && !CanRecruit() || Level.I && !keep)
+                End(Outcome.Defeat); // everyone fell with no keep able to train more, or on a level map the keep was razed
             else if (playTime >= nextAutosave)
             {
                 nextAutosave = playTime + AutosaveSeconds;
                 TrySave(SaveSystem.Auto, SaveSlotsView.Kind(SaveSystem.Auto));
             }
+        }
+
+        // A standing keep with food for a worker can start the town over (a map may begin with the keep alone).
+        bool CanRecruit()
+        {
+            var worker = UnitCatalog.I ? UnitCatalog.I.Find(UnitKind.Worker, Faction.Player) : null;
+            return keep && keep.isActiveAndEnabled && worker != null && keep.Amount(ResourceKind.Food) >= worker.food;
         }
 
         // Victory or defeat now; map triggers can call it too.

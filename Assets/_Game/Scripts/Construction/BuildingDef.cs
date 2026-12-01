@@ -45,6 +45,16 @@ namespace KingOrDeath
         public float damage = 10,
             interval = 1.5f;
 
+        [Header("Fortifies")]
+        [Tooltip("Wall, gate or tower: may stand flush against other fortifications.")]
+        public bool fortification;
+
+        [Tooltip("Laid by dragging a line, one piece per 2 m cell (walls).")]
+        public bool line;
+
+        [Tooltip("Its owner's units walk through; everyone else has to break it.")]
+        public bool gate;
+
         public bool Shoots => range > 0;
     }
 }

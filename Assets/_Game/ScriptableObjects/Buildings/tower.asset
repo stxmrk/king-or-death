@@ -33,3 +33,6 @@ MonoBehaviour:
   range: 14
   damage: 12
   interval: 1.5
+  fortification: 1
+  line: 0
+  gate: 0

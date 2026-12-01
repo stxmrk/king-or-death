@@ -1,1 +1,1 @@
-55 inert visual prefabs, each with its game prefab for matches; 20 terrain layers (9 for new maps).
+57 inert visual prefabs, each with its game prefab for matches; 20 terrain layers (9 for new maps).

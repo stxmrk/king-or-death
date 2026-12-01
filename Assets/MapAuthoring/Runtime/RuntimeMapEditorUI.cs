@@ -429,9 +429,11 @@ namespace KingOrDeath.Mapping {
 
         void PathsPanel() {
             Section("ed.sec.path");
-            Tiles(body, new[] { (PathKind.Road, Glyph.Road, "ed.path.road"), (PathKind.River, Glyph.River, "ed.path.river") }, pathKind, v => pathKind = v);
+            Tiles(body, new[] { (PathKind.Road, Glyph.Road, "ed.path.road"), (PathKind.River, Glyph.River, "ed.path.river"), (PathKind.Wall, Glyph.Wall, "ed.path.wall") }, pathKind, v => pathKind = v);
             Section("ed.sec.brush");
-            if (pathKind == PathKind.Road) {
+            if (pathKind == PathKind.Wall)
+                Note(T("ed.note.wall"));
+            else if (pathKind == PathKind.Road) {
                 SliderRow("ed.s.width", 2, 16, roadWidth, v => roadWidth = v);
                 SliderRow("ed.s.flatten", 0, 1, roadFlatten, v => roadFlatten = v);
             } else {

@@ -826,6 +826,8 @@
 .icon-cmd_escort { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_escort.png"); }
 .icon-cmd_route { background-image: url("project://database/Assets/_Game/Art/UI/Icons/cmd_route.png"); }
 .icon-bld_house { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_house.png"); }
+.icon-bld_wall { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_wall.png"); }
+.icon-bld_gate { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_gate.png"); }
 .icon-bld_farm { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_farm.png"); }
 .icon-bld_storehouse { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_storehouse.png"); }
 .icon-bld_lumbermill { background-image: url("project://database/Assets/_Game/Art/UI/Icons/bld_lumbermill.png"); }
